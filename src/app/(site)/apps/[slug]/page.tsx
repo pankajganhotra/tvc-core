@@ -34,22 +34,22 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
 
       <div className="mt-8 flex flex-wrap gap-3">
         {app.status === "production" && (
-          <a href={playStoreUrl(app)} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white">
+          <a href={playStoreUrl(app)} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white">
             Get it on Google Play
           </a>
         )}
         {testing && (
           <>
-            <a href={playTestingUrl(app)} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white">
+            <a href={playTestingUrl(app)} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white">
               Join the test on Google Play
             </a>
-            <a href={playStoreUrl(app)} className="rounded-lg border border-line px-4 py-2 text-sm">
+            <a href={playStoreUrl(app)} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-line px-4 py-2 text-sm">
               Open in Google Play
             </a>
           </>
         )}
         {app.web.url && (
-          <a href={app.web.url} className="rounded-lg border border-line px-4 py-2 text-sm">
+          <a href={app.web.url} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-line px-4 py-2 text-sm">
             Open web app
           </a>
         )}

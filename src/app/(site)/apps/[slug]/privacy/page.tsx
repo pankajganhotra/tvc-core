@@ -89,7 +89,7 @@ export default async function PrivacyPage({ params }: PageProps<"/apps/[slug]/pr
       <ul>
         {thirdParties.map((tp) => (
           <li key={tp.id}>
-            <a href={tp.policyUrl}>{tp.name}</a> — {tp.purpose}
+            <a href={tp.policyUrl} target="_blank" rel="noopener noreferrer">{tp.name}</a> — {tp.purpose}
           </li>
         ))}
       </ul>

@@ -183,12 +183,12 @@ export default function Home() {
                     <p className="mt-1.5 flex-1 leading-7 text-muted">{app.tagline}</p>
                     <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                       {app.status === "production" && (
-                        <a href={playStoreUrl(app)} className="font-medium text-accent hover:underline">Get it on Google Play</a>
+                        <a href={playStoreUrl(app)} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">Get it on Google Play</a>
                       )}
                       {onPlay(app) && app.status !== "production" && (
                         <>
-                          <a href={playTestingUrl(app)} className="font-medium text-accent hover:underline">Join the test</a>
-                          <a href={playStoreUrl(app)} className="hover:text-accent">Google Play</a>
+                          <a href={playTestingUrl(app)} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">Join the test</a>
+                          <a href={playStoreUrl(app)} target="_blank" rel="noopener noreferrer" className="hover:text-accent">Google Play</a>
                         </>
                       )}
                       <Link href={urls.page} className="hover:text-accent">Details</Link>
