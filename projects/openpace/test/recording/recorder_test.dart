@@ -8,11 +8,29 @@ import 'package:openpace/domain/track_point.dart';
 import 'package:openpace/recording/location_source.dart';
 import 'package:openpace/recording/recorder.dart';
 
+class FlakyRepo extends ActivityRepository {
+  FlakyRepo(super.db);
+  int failuresLeft = 0;
+  @override
+  Future<void> appendPoint(String id, TrackPoint p) {
+    if (failuresLeft > 0) {
+      failuresLeft--;
+      return Future.error(StateError('disk'));
+    }
+    return super.appendPoint(id, p);
+  }
+}
+
 class FakeLocationSource implements LocationSource {
   final pos = StreamController<TrackPoint>.broadcast();
   final prob = StreamController<LocationProblem>.broadcast();
+  int listens = 0;
   @override
-  Stream<TrackPoint> positions() => pos.stream;
+  Stream<TrackPoint> positions() {
+    listens++;
+    return pos.stream;
+  }
+
   @override
   Stream<LocationProblem> problems() => prob.stream;
 }
@@ -58,7 +76,10 @@ void main() {
     await flush(rec);
     final un = await repo.unfinished();
     expect(un, isNotNull);
-    expect((await repo.points(un!.id)).length, 5);
+    final saved = await repo.points(un!.id);
+    expect(saved.length, 5);
+    expect(saved.map((p) => p.timeMs).toList(),
+        [for (var i = 0; i < 5; i++) pt(i).timeMs]);
     final s = await rec.stop();
     expect(s.endedAt, isNotNull);
     expect(rec.state, RecorderState.idle);
@@ -147,6 +168,77 @@ void main() {
     expect(rec.state, RecorderState.recording);
     final id = (await repo.unfinished())!.id;
     expect((await repo.points(id)).length, 5);
+    await rec.stop();
+  });
+
+  test('double start creates one activity, points stored once', () async {
+    final a = rec.start(Sport.run);
+    final b = rec.start(Sport.run);
+    await Future.wait([a, b]);
+    expect(src.listens, 1);
+    for (var i = 0; i < 3; i++) {
+      src.pos.add(pt(i));
+    }
+    await flush(rec);
+    final all = await db.select(db.activities).get();
+    expect(all.length, 1);
+    expect((await repo.points(all.single.id)).length, 3);
+    await rec.stop();
+  });
+
+  test('failed appendPoint is retried and flushed on stop', () async {
+    final frepo = FlakyRepo(db);
+    final r = Recorder(frepo, src);
+    await r.start(Sport.run);
+    src.pos.add(pt(0));
+    await flush(r);
+    frepo.failuresLeft = 1;
+    src.pos.add(pt(1));
+    await flush(r);
+    expect(r.failedWrites, 1);
+    src.pos.add(pt(2));
+    await flush(r);
+    expect(r.failedWrites, 0);
+    src.pos.add(pt(3));
+    await flush(r);
+    final id = (await frepo.unfinished())!.id;
+    await r.stop();
+    final saved = await frepo.points(id);
+    expect(saved.map((p) => p.timeMs).toList(),
+        [for (var i = 0; i < 4; i++) pt(i).timeMs]);
+    expect(r.failedWrites, 0);
+  });
+
+  test('stop throws and keeps state if flush still fails', () async {
+    final frepo = FlakyRepo(db);
+    final r = Recorder(frepo, src);
+    await r.start(Sport.run);
+    frepo.failuresLeft = 2;
+    src.pos.add(pt(0));
+    await flush(r);
+    expect(r.failedWrites, 1);
+    await expectLater(r.stop(), throwsStateError);
+    expect(r.state, RecorderState.recording);
+    final s = await r.stop();
+    expect(s.endedAt, isNotNull);
+    expect((await frepo.points(s.id)).length, 1);
+  });
+
+  test('serviceDisabled then serviceRestored re-listens', () async {
+    await rec.start(Sport.run);
+    expect(src.listens, 1);
+    src.prob.add(LocationProblem.serviceDisabled);
+    await flush(rec);
+    expect(rec.state, RecorderState.problem);
+    src.prob.add(LocationProblem.serviceRestored);
+    await flush(rec);
+    expect(src.listens, 2);
+    expect(rec.state, RecorderState.recording);
+    expect(rec.problem, isNull);
+    src.pos.add(pt(0));
+    await flush(rec);
+    final id = (await repo.unfinished())!.id;
+    expect((await repo.points(id)).length, 1);
     await rec.stop();
   });
 }

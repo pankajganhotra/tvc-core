@@ -4,7 +4,9 @@ import 'package:geolocator/geolocator.dart';
 
 import '../domain/track_point.dart';
 
-enum LocationProblem { permissionRevoked, serviceDisabled }
+/// serviceRestored is an event, not a problem: location services came back
+/// on, so the consumer must re-subscribe to positions().
+enum LocationProblem { permissionRevoked, serviceDisabled, serviceRestored }
 
 abstract class LocationSource {
   Stream<TrackPoint> positions();
@@ -56,8 +58,9 @@ class GeolocatorLocationSource implements LocationSource {
   @override
   Stream<LocationProblem> problems() {
     final status = Geolocator.getServiceStatusStream()
-        .where((s) => s == ServiceStatus.disabled)
-        .map((_) => LocationProblem.serviceDisabled);
+        .map((s) => s == ServiceStatus.disabled
+            ? LocationProblem.serviceDisabled
+            : LocationProblem.serviceRestored);
     return _merge(status, _problems.stream);
   }
 
