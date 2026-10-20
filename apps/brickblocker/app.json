@@ -2,9 +2,9 @@
   "slug": "brickblocker",
   "name": "Brick Blocker",
   "packageName": "in.co.thevibecoder.brickblocker",
-  "status": "idea",
-  "tagline": "Classic brick breaker, built with Flame",
-  "description": "A brick breaker game built with Flutter and Flame.",
+  "status": "development",
+  "tagline": "Drag the paddle, bounce the ball, break every brick. One-thumb brick breaker.",
+  "description": "Brick Blocker is a classic brick breaker made for one thumb. Drag anywhere on the screen to slide the paddle, tap to launch the ball and smash through every wall of glossy bricks.\n\nHOW TO PLAY\n• Drag anywhere to move the paddle. Your finger never covers the action\n• Tap to launch the ball\n• Where the ball hits the paddle sets its angle, so aim your shots\n• Grey bricks are armoured and take two hits\n• Clear the wall to reach the next level. Every level is a little faster\n\nWHY YOU'LL KEEP PLAYING\n• Six hand-made layouts that get harder each time round\n• Satisfying sparks, crunchy sounds and retro 8-bit jingles\n• Three lives per run and your best score is saved on your phone\n\nPLAYS ANYWHERE\n• Works fully offline, no internet needed\n• No ads, no accounts, no in-app purchases\n• No personal data collected\n\nMade by TVC - TheVibeCoder. Art and sound effects by Kenney (kenney.nl, CC0).",
   "category": "Game",
   "platforms": [
     "android"
@@ -21,7 +21,12 @@
     "thirdParties": [],
     "extra": ""
   },
-  "signing": {},
+  "signing": {
+    "uploadKeySha1": "6F:9F:40:DD:B2:D8:43:2C:A8:52:E9:78:30:4A:7A:26:AC:A1:EC:CF",
+    "uploadKeySha256": "13:F0:E4:97:A5:EC:E6:7B:11:6C:90:6D:2D:1B:4A:9B:2B:51:1F:83:C0:B7:3E:F3:2E:A5:89:A6:FF:DD:47:BC",
+    "keyAlias": "upload",
+    "createdAt": "2026-10-21"
+  },
   "appLinks": false,
   "web": {
     "subdomain": false,

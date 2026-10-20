@@ -1,1 +1,20 @@
+Brick Blocker is a classic brick breaker made for one thumb. Drag anywhere on the screen to slide the paddle, tap to launch the ball and smash through every wall of glossy bricks.
 
+HOW TO PLAY
+• Drag anywhere to move the paddle. Your finger never covers the action
+• Tap to launch the ball
+• Where the ball hits the paddle sets its angle, so aim your shots
+• Grey bricks are armoured and take two hits
+• Clear the wall to reach the next level. Every level is a little faster
+
+WHY YOU'LL KEEP PLAYING
+• Six hand-made layouts that get harder each time round
+• Satisfying sparks, crunchy sounds and retro 8-bit jingles
+• Three lives per run and your best score is saved on your phone
+
+PLAYS ANYWHERE
+• Works fully offline, no internet needed
+• No ads, no accounts, no in-app purchases
+• No personal data collected
+
+Made by TVC - TheVibeCoder. Art and sound effects by Kenney (kenney.nl, CC0).
