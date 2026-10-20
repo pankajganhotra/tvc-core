@@ -22,7 +22,7 @@
     "statsBucket": "",
     "defaultTrack": "internal",
     "testerGroups": [
-      "tvc-testers@googlegroups.com"
+      "tvc-app-testers@googlegroups.com"
     ]
   },
   "ads": {
@@ -106,7 +106,7 @@
     }
   },
   "testers": {
-    "group": "tvc-testers@googlegroups.com",
-    "joinUrl": "https://groups.google.com/g/tvc-testers"
+    "group": "tvc-app-testers@googlegroups.com",
+    "joinUrl": "https://groups.google.com/g/tvc-app-testers"
   }
 }
