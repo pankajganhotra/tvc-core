@@ -10,6 +10,10 @@ final repositoryProvider = Provider<ActivityRepository>(
   (ref) => ActivityRepository(AppDatabase()),
 );
 
+final historyProvider = StreamProvider<List<ActivitySummary>>(
+  (ref) => ref.watch(repositoryProvider).watchHistory(),
+);
+
 final locationSourceProvider = Provider<LocationSource>(
   (ref) => GeolocatorLocationSource(),
 );

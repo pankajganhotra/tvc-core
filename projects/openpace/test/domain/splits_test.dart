@@ -5,15 +5,15 @@ import 'package:openpace/domain/track_point.dart';
 const _degPer100m = 100 / 111194.93;
 
 List<TrackPoint> _track(int n, {bool alt = false}) => [
-      for (var i = 0; i < n; i++)
-        TrackPoint(
-          timeMs: i * 10000,
-          lat: i * _degPer100m,
-          lng: 0,
-          altitude: alt ? i * 1.0 : null,
-          accuracy: 5,
-        ),
-    ];
+  for (var i = 0; i < n; i++)
+    TrackPoint(
+      timeMs: i * 10000,
+      lat: i * _degPer100m,
+      lng: 0,
+      altitude: alt ? i * 1.0 : null,
+      accuracy: 5,
+    ),
+];
 
 void main() {
   test('2.5 km track gives 3 splits [1000,1000,500]', () {

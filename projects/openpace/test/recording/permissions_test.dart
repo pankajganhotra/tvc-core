@@ -29,15 +29,19 @@ class FakeHandler implements PermissionHandlerApi {
 void main() {
   test('permanentlyDenied location', () async {
     final h = FakeHandler(location: PermissionOutcome.permanentlyDenied);
-    expect(await LocationPermissionGate(h).ensure(),
-        PermissionOutcome.permanentlyDenied);
+    expect(
+      await LocationPermissionGate(h).ensure(),
+      PermissionOutcome.permanentlyDenied,
+    );
     expect(h.calls, ['location']);
   });
 
   test('service off', () async {
     final h = FakeHandler(serviceOn: false);
     expect(
-        await LocationPermissionGate(h).ensure(), PermissionOutcome.serviceOff);
+      await LocationPermissionGate(h).ensure(),
+      PermissionOutcome.serviceOff,
+    );
   });
 
   test('granted requests location then notification', () async {

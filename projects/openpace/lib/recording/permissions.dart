@@ -34,7 +34,7 @@ class PermissionHandlerPlugin implements PermissionHandlerApi {
 class LocationPermissionGate {
   final PermissionHandlerApi _api;
   LocationPermissionGate([PermissionHandlerApi? api])
-      : _api = api ?? PermissionHandlerPlugin();
+    : _api = api ?? PermissionHandlerPlugin();
 
   Future<PermissionOutcome> ensure() async {
     final loc = await _api.requestFineLocation();

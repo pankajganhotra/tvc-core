@@ -9,8 +9,7 @@ class AutoPauseDetector {
   int? _belowSinceMs;
   TrackPoint? _prev;
 
-  AutoPauseDetector(Sport sport)
-      : pauseSpeed = sport == Sport.ride ? 1.5 : 0.5;
+  AutoPauseDetector(Sport sport) : pauseSpeed = sport == Sport.ride ? 1.5 : 0.5;
 
   bool get paused => _paused;
 
@@ -20,7 +19,8 @@ class AutoPauseDetector {
 
     double? speed = p.speed;
     if (speed == null && prev != null && p.timeMs > prev.timeMs) {
-      speed = haversineMeters(prev.lat, prev.lng, p.lat, p.lng) /
+      speed =
+          haversineMeters(prev.lat, prev.lng, p.lat, p.lng) /
           ((p.timeMs - prev.timeMs) / 1000);
     }
     if (speed == null) return _paused; // no information yet

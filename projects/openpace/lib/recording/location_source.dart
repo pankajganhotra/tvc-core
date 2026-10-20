@@ -57,10 +57,11 @@ class GeolocatorLocationSource implements LocationSource {
 
   @override
   Stream<LocationProblem> problems() {
-    final status = Geolocator.getServiceStatusStream()
-        .map((s) => s == ServiceStatus.disabled
-            ? LocationProblem.serviceDisabled
-            : LocationProblem.serviceRestored);
+    final status = Geolocator.getServiceStatusStream().map(
+      (s) => s == ServiceStatus.disabled
+          ? LocationProblem.serviceDisabled
+          : LocationProblem.serviceRestored,
+    );
     return _merge(status, _problems.stream);
   }
 

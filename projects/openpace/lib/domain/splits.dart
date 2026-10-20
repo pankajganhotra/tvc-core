@@ -15,7 +15,8 @@ class Split {
   });
 
   @override
-  String toString() => 'Split($index, ${meters}m, ${seconds}s, d$elevationDelta)';
+  String toString() =>
+      'Split($index, ${meters}m, ${seconds}s, d$elevationDelta)';
 }
 
 /// Splits the track every [splitMeters]; crossing time and altitude are
@@ -40,13 +41,16 @@ List<Split> computeSplits(List<TrackPoint> pts, {double splitMeters = 1000}) {
       final alt = (a.altitude != null && b.altitude != null)
           ? a.altitude! + (b.altitude! - a.altitude!) * f
           : null;
-      out.add(Split(
-        index: out.length + 1,
-        meters: next - startCum,
-        seconds: ((t - startTime) / 1000).round(),
-        elevationDelta:
-            (alt != null && startAlt != null) ? alt - startAlt : 0,
-      ));
+      out.add(
+        Split(
+          index: out.length + 1,
+          meters: next - startCum,
+          seconds: ((t - startTime) / 1000).round(),
+          elevationDelta: (alt != null && startAlt != null)
+              ? alt - startAlt
+              : 0,
+        ),
+      );
       startCum = next;
       startTime = t;
       startAlt = alt;
@@ -58,14 +62,16 @@ List<Split> computeSplits(List<TrackPoint> pts, {double splitMeters = 1000}) {
   final rest = cum - startCum;
   if (rest > 0.01) {
     final last = pts.last;
-    out.add(Split(
-      index: out.length + 1,
-      meters: rest,
-      seconds: ((last.timeMs - startTime) / 1000).round(),
-      elevationDelta: (last.altitude != null && startAlt != null)
-          ? last.altitude! - startAlt
-          : 0,
-    ));
+    out.add(
+      Split(
+        index: out.length + 1,
+        meters: rest,
+        seconds: ((last.timeMs - startTime) / 1000).round(),
+        elevationDelta: (last.altitude != null && startAlt != null)
+            ? last.altitude! - startAlt
+            : 0,
+      ),
+    );
   }
   return out;
 }

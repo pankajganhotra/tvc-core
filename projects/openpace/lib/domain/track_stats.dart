@@ -37,8 +37,9 @@ TrackStats computeStats(List<TrackPoint> pts, {int gapSeconds = 30}) {
     if (s > maxSpeed) maxSpeed = s;
   }
   final movingSeconds = movingMs ~/ 1000;
-  final elapsed =
-      pts.length < 2 ? 0 : (pts.last.timeMs - pts.first.timeMs) ~/ 1000;
+  final elapsed = pts.length < 2
+      ? 0
+      : (pts.last.timeMs - pts.first.timeMs) ~/ 1000;
   return TrackStats(
     distanceMeters: distance,
     movingSeconds: movingSeconds,
@@ -52,7 +53,7 @@ TrackStats computeStats(List<TrackPoint> pts, {int gapSeconds = 30}) {
 double _elevationGain(List<TrackPoint> pts) {
   final alts = [
     for (final p in pts)
-      if (p.altitude != null) p.altitude!
+      if (p.altitude != null) p.altitude!,
   ];
   if (alts.length < 2) return 0;
   const half = _smoothWindow ~/ 2;

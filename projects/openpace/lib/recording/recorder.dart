@@ -39,9 +39,11 @@ class Recorder extends ChangeNotifier {
   RecorderState get state => _state;
   LocationProblem? get problem => _problem;
   TrackStats get live => _live;
+
   /// Number of points whose write failed and are awaiting retry.
   int get failedWrites => _failedWrites;
   String? get activityId => _activityId;
+
   /// Sport of the active recording; null when idle.
   Sport? get sport => _sport;
 
@@ -104,8 +106,8 @@ class Recorder extends ChangeNotifier {
   RecorderState get _activeState => _manualPaused
       ? RecorderState.paused
       : (_detector!.paused
-          ? RecorderState.autoPaused
-          : RecorderState.recording);
+            ? RecorderState.autoPaused
+            : RecorderState.recording);
 
   /// Writes queued points in order; stops at the first failure.
   Future<void> _drain() async {

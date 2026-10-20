@@ -78,8 +78,9 @@ void main() {
     expect(un, isNotNull);
     final saved = await repo.points(un!.id);
     expect(saved.length, 5);
-    expect(saved.map((p) => p.timeMs).toList(),
-        [for (var i = 0; i < 5; i++) pt(i).timeMs]);
+    expect(saved.map((p) => p.timeMs).toList(), [
+      for (var i = 0; i < 5; i++) pt(i).timeMs,
+    ]);
     final s = await rec.stop();
     expect(s.endedAt, isNotNull);
     expect(rec.state, RecorderState.idle);
@@ -149,21 +150,27 @@ void main() {
   test('autopause transitions and still stores points', () async {
     await rec.start(Sport.run);
     for (var i = 0; i < 4; i++) {
-      src.pos.add(TrackPoint(
+      src.pos.add(
+        TrackPoint(
           timeMs: 1000000 + i * 5000,
           lat: 12.9,
           lng: 77.6,
           accuracy: 5,
-          speed: 0));
+          speed: 0,
+        ),
+      );
     }
     await flush(rec);
     expect(rec.state, RecorderState.autoPaused);
-    src.pos.add(TrackPoint(
+    src.pos.add(
+      TrackPoint(
         timeMs: 1000000 + 4 * 5000,
         lat: 12.9003,
         lng: 77.6,
         accuracy: 5,
-        speed: 3));
+        speed: 3,
+      ),
+    );
     await flush(rec);
     expect(rec.state, RecorderState.recording);
     final id = (await repo.unfinished())!.id;
@@ -204,8 +211,9 @@ void main() {
     final id = (await frepo.unfinished())!.id;
     await r.stop();
     final saved = await frepo.points(id);
-    expect(saved.map((p) => p.timeMs).toList(),
-        [for (var i = 0; i < 4; i++) pt(i).timeMs]);
+    expect(saved.map((p) => p.timeMs).toList(), [
+      for (var i = 0; i < 4; i++) pt(i).timeMs,
+    ]);
     expect(r.failedWrites, 0);
   });
 

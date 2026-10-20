@@ -5,7 +5,12 @@ import 'package:openpace/domain/track_stats.dart';
 const _m = 1 / 111195.08;
 
 TrackPoint p(int tSec, double metersNorth, {double? alt}) => TrackPoint(
-    timeMs: tSec * 1000, lat: metersNorth * _m, lng: 0, altitude: alt, accuracy: 5);
+  timeMs: tSec * 1000,
+  lat: metersNorth * _m,
+  lng: 0,
+  altitude: alt,
+  accuracy: 5,
+);
 
 void main() {
   test('11 points 100 m apart, 30 s apart', () {
@@ -30,7 +35,10 @@ void main() {
     expect(s.avgSpeedMps, 0);
   });
   test('noisy altitude gives no gain', () {
-    final pts = [for (var i = 0; i < 40; i++) p(i, i * 3.0, alt: 100.0 + (i.isEven ? 0 : 1))];
+    final pts = [
+      for (var i = 0; i < 40; i++)
+        p(i, i * 3.0, alt: 100.0 + (i.isEven ? 0 : 1)),
+    ];
     expect(computeStats(pts).elevationGainMeters, 0);
   });
   test('steady climb 100 to 130', () {

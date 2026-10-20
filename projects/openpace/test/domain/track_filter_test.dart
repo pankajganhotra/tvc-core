@@ -10,7 +10,11 @@ TrackPoint p(int t, double metersNorth, {double acc = 5}) =>
 
 void main() {
   test('drops poor accuracy', () {
-    final out = filterTrack([p(0, 0), p(1000, 10, acc: 40), p(2000, 10)], Sport.run);
+    final out = filterTrack([
+      p(0, 0),
+      p(1000, 10, acc: 40),
+      p(2000, 10),
+    ], Sport.run);
     expect(out.length, 2);
     expect(out.last.timeMs, 2000);
   });

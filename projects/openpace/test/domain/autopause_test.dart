@@ -38,7 +38,8 @@ void main() {
     var paused = false;
     for (var t = 1; t <= 12; t++) {
       paused = d.update(
-          TrackPoint(timeMs: t * 1000, lat: 0, lng: 0, accuracy: 5));
+        TrackPoint(timeMs: t * 1000, lat: 0, lng: 0, accuracy: 5),
+      );
     }
     expect(paused, true);
   });

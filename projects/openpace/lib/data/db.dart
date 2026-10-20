@@ -12,8 +12,7 @@ class Activities extends Table {
   IntColumn get movingSeconds => integer().withDefault(const Constant(0))();
   IntColumn get elapsedSeconds => integer().withDefault(const Constant(0))();
   RealColumn get distanceMeters => real().withDefault(const Constant(0))();
-  RealColumn get elevationGainMeters =>
-      real().withDefault(const Constant(0))();
+  RealColumn get elevationGainMeters => real().withDefault(const Constant(0))();
   RealColumn get avgSpeedMps => real().withDefault(const Constant(0))();
   RealColumn get maxSpeedMps => real().withDefault(const Constant(0))();
   TextColumn get title => text().withDefault(const Constant(''))();
@@ -48,8 +47,8 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        beforeOpen: (details) async {
-          await customStatement('PRAGMA foreign_keys = ON');
-        },
-      );
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
 }

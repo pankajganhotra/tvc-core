@@ -1,0 +1,57 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:openpace/data/activity_repository.dart';
+import 'package:openpace/domain/track_point.dart';
+import 'package:openpace/ui/history_screen.dart';
+import 'package:openpace/ui/providers.dart';
+
+Widget host(List<ActivitySummary> items) => ProviderScope(
+  overrides: [historyProvider.overrideWith((ref) => Stream.value(items))],
+  child: MaterialApp(
+    home: HistoryScreen(clock: () => DateTime(2026, 10, 20, 12)),
+  ),
+);
+
+void main() {
+  testWidgets('empty state', (tester) async {
+    await tester.pumpWidget(host([]));
+    await tester.pump();
+    expect(
+      find.text('No activities yet — tap Record to start'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('row shows title, date, distance, time, pace', (tester) async {
+    final run = ActivitySummary(
+      id: 'r1',
+      sport: Sport.run,
+      startedAt: DateTime(2026, 10, 20, 7).toUtc(),
+      distanceMeters: 5000,
+      movingSeconds: 1500,
+      avgSpeedMps: 5000 / 1500,
+      title: 'Morning run',
+    );
+    final ride = ActivitySummary(
+      id: 'r2',
+      sport: Sport.ride,
+      startedAt: DateTime(2026, 10, 19, 7).toUtc(),
+      distanceMeters: 20000,
+      movingSeconds: 3600,
+      avgSpeedMps: 20000 / 3600,
+      title: 'Evening ride',
+    );
+    await tester.pumpWidget(host([run, ride]));
+    await tester.pump();
+    expect(find.text('Morning run'), findsOneWidget);
+    expect(find.textContaining('Tue 20 Oct'), findsOneWidget);
+    expect(find.textContaining('5.00 km'), findsWidgets);
+    expect(find.textContaining('25:00'), findsWidgets);
+    expect(find.textContaining('5:00 /km'), findsOneWidget);
+    expect(find.textContaining('20.0 km/h'), findsOneWidget);
+    expect(find.text('This week'), findsOneWidget);
+    expect(find.textContaining('25.00 km'), findsWidgets);
+    expect(find.textContaining('2 activities'), findsOneWidget);
+  });
+}
