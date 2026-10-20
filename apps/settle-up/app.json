@@ -2,7 +2,7 @@
   "slug": "settle-up",
   "name": "Settle Up",
   "packageName": "com.settle.up",
-  "status": "development",
+  "status": "internal",
   "tagline": "Split expenses and settle up with friends",
   "description": "Split expenses and settle balances with friends and groups.",
   "category": "",
