@@ -40,6 +40,8 @@ export const sharedSchema = z.object({
     testerGroups: z.array(z.email()).default([]),
   }),
   ads: z.object({ admobPublisherId: z.string().default("") }),
+  // One Google Group gives testers access to every TVC app's testing track.
+  testers: z.object({ group: z.email(), joinUrl: z.url() }),
   policy: z.object({
     effectiveDate: z.iso.date(),
     minimumAge: z.number().int(),

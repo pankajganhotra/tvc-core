@@ -69,16 +69,7 @@ body {
   border-radius: 4px;
 }
 
-/* Homepage reads like a deck: each slide is a full-height band, gently snapped. */
-html:has(.deck) {
-  scroll-snap-type: y proximity;
-}
-.slide {
-  scroll-snap-align: start;
-  min-height: 100svh;
-}
-
-/* The one orchestrated moment: release-board cards settle into their stage on load. */
+/* The one orchestrated moment: hero proof chips settle in on load. */
 @keyframes settle {
   from {
     opacity: 0;

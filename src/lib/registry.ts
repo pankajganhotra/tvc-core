@@ -81,6 +81,11 @@ export function supportEmail(): string {
   return getShared().developer.supportEmail;
 }
 
+/** Play's opt-in page for a testing track; works once the group is added to that track. */
+export function playTestingUrl(app: App): string {
+  return `https://play.google.com/apps/testing/${app.packageName}`;
+}
+
 export function playStoreUrl(app: App): string {
   return `https://play.google.com/store/apps/details?id=${app.packageName}`;
 }

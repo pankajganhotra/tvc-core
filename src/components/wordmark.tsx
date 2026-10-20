@@ -4,7 +4,7 @@ import Link from "next/link";
 export function Wordmark({ invert = false }: { invert?: boolean }) {
   return (
     <Link href="/" className="group flex items-baseline gap-2" aria-label="TVC — TheVibeCoder, home">
-      <span className="font-display text-2xl font-extrabold leading-none tracking-[-0.04em] [font-stretch:80%]">
+      <span className="font-display text-2xl font-extrabold leading-none tracking-[-0.04em]">
         tvc<span className="text-signal">.</span>
       </span>
       <span className={`text-sm ${invert ? "text-navy-muted" : "text-muted"} group-hover:text-current`}>

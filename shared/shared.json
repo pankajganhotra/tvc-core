@@ -21,7 +21,9 @@
     "serviceAccountKey": "~/.tvc/play-service-account.json",
     "statsBucket": "",
     "defaultTrack": "internal",
-    "testerGroups": []
+    "testerGroups": [
+      "tvc-testers@googlegroups.com"
+    ]
   },
   "ads": {
     "admobPublisherId": ""
@@ -102,5 +104,9 @@
       "purpose": "On-device image processing (images are not uploaded)",
       "policyUrl": "https://developers.google.com/ml-kit/terms"
     }
+  },
+  "testers": {
+    "group": "tvc-testers@googlegroups.com",
+    "joinUrl": "https://groups.google.com/g/tvc-testers"
   }
 }

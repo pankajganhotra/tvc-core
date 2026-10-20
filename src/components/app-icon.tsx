@@ -19,9 +19,14 @@ export function AppIcon({ app, size = 56 }: { app: App; size?: number }) {
       style={{ width: size, height: size }}
       className="flex shrink-0 items-center justify-center rounded-2xl border border-line bg-card font-mono text-lg text-accent"
     >
-      {app.name.slice(0, 2).toUpperCase()}
+      {initials(app.name)}
     </div>
   );
+}
+
+function initials(name: string): string {
+  const words = name.split(/\s+/).filter(Boolean);
+  return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
 }
 
 export const STATUS_LABEL: Record<App["status"], string> = {
