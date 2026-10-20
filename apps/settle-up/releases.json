@@ -5,5 +5,12 @@
     "versionCode": "4",
     "status": "completed",
     "notes": "Coming Soon , Testing Currently"
+  },
+  {
+    "at": "2026-10-20T13:42:02+00:00",
+    "track": "internal",
+    "versionCode": "5",
+    "status": "completed",
+    "notes": "Account deletion in Settings, new app icon, release hardening."
   }
 ]
