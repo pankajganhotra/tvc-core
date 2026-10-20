@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AppIcon, STATUS_LABEL } from "@/components/app-icon";
-import { appUrls, getApp, onPlay, playStoreUrl, playTestingUrl, supportEmail } from "@/lib/registry";
+import { appUrls, getApp, isTesting, playStoreUrl, supportEmail, testPagePath } from "@/lib/registry";
 import { appStaticParams, loadApp } from "./shared";
 
 export const dynamicParams = false;
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/apps/[slug]">): P
 export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
   const app = await loadApp(params);
   const urls = appUrls(app);
-  const testing = onPlay(app) && app.status !== "production";
+  const testing = isTesting(app);
 
   return (
     <>
@@ -40,9 +40,9 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
         )}
         {testing && (
           <>
-            <a href={playTestingUrl(app)} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white">
-              Join the test on Google Play
-            </a>
+            <Link href={testPagePath(app)} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white">
+              Join the test
+            </Link>
             <a href={playStoreUrl(app)} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-line px-4 py-2 text-sm">
               Open in Google Play
             </a>

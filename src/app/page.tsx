@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AppIcon } from "@/components/app-icon";
 import { Wordmark } from "@/components/wordmark";
 import { engagements, founder, process, proof, services, work } from "@/content/studio";
-import { appUrls, getPublicApps, getShared, onPlay, playStoreUrl, playTestingUrl } from "@/lib/registry";
+import { appUrls, getPublicApps, getShared, isTesting, playStoreUrl, testPagePath } from "@/lib/registry";
 import type { App } from "@/lib/schema";
 
 const wrap = "mx-auto w-full max-w-[1200px] px-4 sm:px-8";
@@ -185,9 +185,9 @@ export default function Home() {
                       {app.status === "production" && (
                         <a href={playStoreUrl(app)} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">Get it on Google Play</a>
                       )}
-                      {onPlay(app) && app.status !== "production" && (
+                      {isTesting(app) && (
                         <>
-                          <a href={playTestingUrl(app)} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">Join the test</a>
+                          <Link href={testPagePath(app)} className="font-medium text-accent hover:underline">Join the test</Link>
                           <a href={playStoreUrl(app)} target="_blank" rel="noopener noreferrer" className="hover:text-accent">Google Play</a>
                         </>
                       )}

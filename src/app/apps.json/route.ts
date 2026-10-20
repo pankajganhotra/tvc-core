@@ -1,4 +1,4 @@
-import { appUrls, getPublicApps, getShared, hasIcon, onPlay, playStoreUrl, playTestingUrl } from "@/lib/registry";
+import { appUrls, getPublicApps, getShared, hasIcon, isTesting, onPlay, playStoreUrl, testPagePath } from "@/lib/registry";
 import type { App } from "@/lib/schema";
 
 export const dynamic = "force-static";
@@ -29,7 +29,7 @@ export function GET() {
     pageUrl: `${base}/apps/${app.slug}`,
     privacyUrl: `${base}/apps/${app.slug}/privacy`,
     playUrl: onPlay(app) ? playStoreUrl(app) : null,
-    testUrl: onPlay(app) && app.status !== "production" ? playTestingUrl(app) : null,
+    testUrl: isTesting(app) ? `${base}${testPagePath(app)}` : null,
     canonicalPageUrl: appUrls(app).page,
   }));
   return Response.json(

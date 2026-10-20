@@ -86,6 +86,16 @@ export function onPlay(app: App): boolean {
   return ["internal", "closed", "open", "production"].includes(app.status);
 }
 
+/** On a Play testing track (not yet public). */
+export function isTesting(app: App): boolean {
+  return onPlay(app) && app.status !== "production";
+}
+
+/** Our step-by-step page for joining an app's test (join group → opt in → install). */
+export function testPagePath(app: App): string {
+  return `/apps/${app.slug}/test`;
+}
+
 /** Opt-in link for testers: the copied Play Console link if set, else Play's standard opt-in URL. */
 export function playTestingUrl(app: App): string {
   return app.testUrl ?? `https://play.google.com/apps/testing/${app.packageName}`;
