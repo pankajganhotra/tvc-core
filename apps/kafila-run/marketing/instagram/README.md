@@ -10,19 +10,22 @@ Goal: get Android testers for Kafila Run and grow the TVC account.
 
 ## Calendar (IST)
 
+All 8 grid posts are **scheduled** on Instagram (2026-10-20, view/edit at instagram.com/scheduled_content/).
+Stories, the reel's trending audio, the bio link and the highlight are manual in the phone app.
+
 | # | Date | Time | Format | File(s) | Hook |
 |---|------|------|--------|---------|------|
-| 1 | Tue 21 Oct | 19:30 | Post | `01-teaser.png` | "The road is clear. For now." |
-| 2 | Thu 23 Oct | 19:30 | Carousel ×5 | `02-reveal-1..5.png` | Reveal + how to play + tester CTA |
-| – | Thu 23 Oct | after #2 | Story | `s1-poll.png` | Poll: Barricade vs Officer |
-| 3 | Sat 25 Oct | 20:00 | Reel 13s | `03-reel-pov.mp4` (cover: `03-reel-pov-1.png`) | "POV: you're leading the march" |
-| – | Sat 25 Oct | after #3 | Story | `s2-link.png` | Link sticker → app page |
-| 4 | Mon 27 Oct | 19:30 | Post | `04-beat-147.png` | Score challenge |
-| – | Mon 27 Oct | after #4 | Story | `s3-score.png` | Question sticker: best score |
-| 5 | Wed 29 Oct | 19:30 | Post | `05-no-ads.png` | No ads / offline |
-| 6 | Fri 31 Oct | 19:30 | Carousel ×4 | `06-behind-the-build-1..4.png` | Built by one dev with AI |
-| 7 | Sun 2 Nov | 20:00 | Post | `07-meme-monday.png` | Meme |
-| 8 | Tue 4 Nov | 19:30 | Post | `08-testers.png` | Tester call |
+| 1 | Wed 21 Oct | 19:30 | Post | `01-teaser.png` | "The road is clear. For now." |
+| 2 | Fri 23 Oct | 19:30 | Carousel ×5 | `02-reveal-1..5.png` | Reveal + how to play + tester CTA |
+| – | Fri 23 Oct | after #2 | Story | `s1-poll.png` | Poll: Barricade vs Officer |
+| 3 | Sun 25 Oct | 20:00 | Reel 13s | `03-reel-pov.mp4` (cover: `03-reel-pov-1.png`) | "POV: you're leading the march" |
+| – | Sun 25 Oct | after #3 | Story | `s2-link.png` | Link sticker → app page |
+| 4 | Tue 27 Oct | 19:30 | Post | `04-beat-147.png` | Score challenge |
+| – | Tue 27 Oct | after #4 | Story | `s3-score.png` | Question sticker: best score |
+| 5 | Thu 29 Oct | 19:30 | Post | `05-no-ads.png` | No ads / offline |
+| 6 | Sat 31 Oct | 19:30 | Carousel ×4 | `06-behind-the-build-1..4.png` | Built by one dev with AI |
+| 7 | Mon 2 Nov | 20:00 | Post | `07-meme-monday.png` | Meme |
+| 8 | Wed 4 Nov | 19:30 | Post | `08-testers.png` | Tester call |
 
 Captions, hashtags (`tags` → `hashtags` sets) and alt text per post are in `posts.json`.
 Put hashtags in the caption (end), not a comment. 8–12 per post.
