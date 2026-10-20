@@ -1,0 +1,37 @@
+{
+  "$comment": "Free asset catalog for every TVC app. `./tvc assets list` to browse, `./tvc assets fetch <id>` to download into ~/.tvc/assets/<id>/, `./tvc assets use <slug> <id>` to copy into an app and record it in the app's CREDITS.md. Only add packs whose license allows use in a paid or free commercial app. source=kenney resolves the zip from the pack page; source=polyhaven uses the Poly Haven API; source=manual opens the page (download needs a login or a Drive link).",
+  "licenses": {
+    "CC0": { "name": "CC0 1.0 (public domain)", "url": "https://creativecommons.org/publicdomain/zero/1.0/", "credit": "not required, given anyway" },
+    "Mixamo": { "name": "Adobe Mixamo terms", "url": "https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html", "credit": "not required; use in games is royalty-free, do not redistribute the raw files as an asset pack" }
+  },
+  "packs": [
+    { "id": "kenney-puzzle-pack-1", "source": "kenney", "slug": "puzzle-pack-1", "author": "Kenney", "license": "CC0", "kind": "2d", "tags": ["bricks", "paddle", "balls", "brick-breaker"], "note": "Brick breaker set: bricks, paddles, balls, power-ups" },
+    { "id": "kenney-puzzle-pack-2", "source": "kenney", "slug": "puzzle-pack-2", "author": "Kenney", "license": "CC0", "kind": "2d", "tags": ["bricks", "tiles", "match-3"] },
+    { "id": "kenney-rolling-ball", "source": "kenney", "slug": "rolling-ball-assets", "author": "Kenney", "license": "CC0", "kind": "2d", "tags": ["balls", "physics"] },
+    { "id": "kenney-new-platformer", "source": "kenney", "slug": "new-platformer-pack", "author": "Kenney", "license": "CC0", "kind": "2d", "tags": ["platformer", "characters", "tiles", "enemies"] },
+    { "id": "kenney-toon-characters", "source": "kenney", "slug": "toon-characters", "author": "Kenney", "license": "CC0", "kind": "2d", "tags": ["characters", "poses", "runner"] },
+    { "id": "kenney-shape-characters", "source": "kenney", "slug": "shape-characters", "author": "Kenney", "license": "CC0", "kind": "2d", "tags": ["characters", "minimal"] },
+    { "id": "kenney-particles", "source": "kenney", "slug": "particle-pack", "author": "Kenney", "license": "CC0", "kind": "2d", "tags": ["vfx", "particles", "sparks", "flare"] },
+    { "id": "kenney-smoke", "source": "kenney", "slug": "smoke-particles", "author": "Kenney", "license": "CC0", "kind": "2d", "tags": ["vfx", "smoke", "explosion"] },
+    { "id": "kenney-ui-pack", "source": "kenney", "slug": "ui-pack", "author": "Kenney", "license": "CC0", "kind": "ui", "tags": ["buttons", "panels", "sliders"] },
+    { "id": "kenney-game-icons", "source": "kenney", "slug": "game-icons", "author": "Kenney", "license": "CC0", "kind": "ui", "tags": ["icons", "pause", "settings", "sound"] },
+    { "id": "kenney-input-prompts", "source": "kenney", "slug": "input-prompts", "author": "Kenney", "license": "CC0", "kind": "ui", "tags": ["tutorial", "swipe", "touch", "gestures"] },
+    { "id": "kenney-fonts", "source": "kenney", "slug": "kenney-fonts", "author": "Kenney", "license": "CC0", "kind": "font", "tags": ["fonts", "game-ui"] },
+    { "id": "kenney-interface-sounds", "source": "kenney", "slug": "interface-sounds", "author": "Kenney", "license": "CC0", "kind": "audio", "tags": ["ui", "click", "confirm"] },
+    { "id": "kenney-impact-sounds", "source": "kenney", "slug": "impact-sounds", "author": "Kenney", "license": "CC0", "kind": "audio", "tags": ["hit", "bounce", "brick"] },
+    { "id": "kenney-music-jingles", "source": "kenney", "slug": "music-jingles", "author": "Kenney", "license": "CC0", "kind": "audio", "tags": ["win", "lose", "game-over", "level-up"] },
+    { "id": "kenney-animated-protagonists", "source": "kenney", "slug": "animated-characters-protagonists", "author": "Kenney", "license": "CC0", "kind": "3d", "tags": ["characters", "rigged", "animated", "fbx"] },
+    { "id": "kenney-animated-survivors", "source": "kenney", "slug": "animated-characters-survivors", "author": "Kenney", "license": "CC0", "kind": "3d", "tags": ["characters", "rigged", "animated"] },
+    { "id": "kenney-blocky-characters", "source": "kenney", "slug": "blocky-characters", "author": "Kenney", "license": "CC0", "kind": "3d", "tags": ["characters", "low-poly", "voxel"] },
+    { "id": "kenney-mini-characters", "source": "kenney", "slug": "mini-characters", "author": "Kenney", "license": "CC0", "kind": "3d", "tags": ["characters", "chibi"] },
+    { "id": "kenney-city-roads", "source": "kenney", "slug": "city-kit-roads", "author": "Kenney", "license": "CC0", "kind": "3d", "tags": ["roads", "runner", "city"] },
+    { "id": "kenney-city-suburban", "source": "kenney", "slug": "city-kit-suburban", "author": "Kenney", "license": "CC0", "kind": "3d", "tags": ["buildings", "street", "runner"] },
+    { "id": "kenney-platformer-kit", "source": "kenney", "slug": "platformer-kit", "author": "Kenney", "license": "CC0", "kind": "3d", "tags": ["platformer", "props", "obstacles"] },
+    { "id": "polyhaven", "source": "polyhaven", "author": "Poly Haven", "license": "CC0", "kind": "3d", "url": "https://polyhaven.com", "tags": ["textures", "hdri", "models"], "note": "Any asset by id: ./tvc assets fetch polyhaven:<asset-id> [--res 1k]" },
+    { "id": "quaternius-modular-characters", "source": "manual", "url": "https://quaternius.com/packs/ultimatemodularcharacters.html", "author": "Quaternius", "license": "CC0", "kind": "3d", "tags": ["characters", "rigged", "animated", "gltf"], "note": "Download zip from the page, then: ./tvc assets add-local quaternius-modular-characters <zip>" },
+    { "id": "quaternius-base-characters", "source": "manual", "url": "https://quaternius.com/packs/universalbasecharacters.html", "author": "Quaternius", "license": "CC0", "kind": "3d", "tags": ["characters", "rigged", "base-mesh"] },
+    { "id": "quaternius-animation-library", "source": "manual", "url": "https://quaternius.com/packs/universalanimationlibrary.html", "author": "Quaternius", "license": "CC0", "kind": "3d", "tags": ["animations", "run", "jump", "idle"], "note": "Animations for the Universal Base Characters rig" },
+    { "id": "quaternius-cute-monsters", "source": "manual", "url": "https://quaternius.com/packs/cutemonsters.html", "author": "Quaternius", "license": "CC0", "kind": "3d", "tags": ["characters", "cute", "animated"] },
+    { "id": "mixamo", "source": "manual", "url": "https://www.mixamo.com", "author": "Adobe Mixamo", "license": "Mixamo", "kind": "3d", "tags": ["animations", "rigging", "characters"], "note": "Free Adobe login. Upload a Quaternius/Kenney/Blender character, auto-rig, download FBX animations" }
+  ]
+}

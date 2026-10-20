@@ -140,6 +140,21 @@ bounces. Free forwarding to your inbox, e.g. ImprovMX: add MX `mx1.improvmx.com`
 Every Play mutation is a dry run (edit validated by Google, then discarded) until `--commit`.
 Production releases also need `--yes`.
 
+## Free assets
+
+`shared/assets.json` is a catalog of free packs safe for commercial apps (Kenney, Quaternius,
+Poly Haven: CC0; Mixamo: Adobe terms). Downloads are cached in `~/.tvc/assets/`, never in this repo.
+
+```sh
+./tvc assets list [--kind 2d|3d|ui|audio|font] [--tag runner]
+./tvc assets fetch kenney-puzzle-pack-1 polyhaven:asphalt_02 --res 2k
+./tvc assets use <slug> kenney-impact-sounds --glob '*impact*'   # → <localPath>/assets/vendor/<id>/ + CREDITS.md
+./tvc assets add-local quaternius-base-characters ~/Downloads/pack.zip   # manual (Drive) downloads
+```
+
+`use` keeps the pack's license file, writes one line per pack into the app's `CREDITS.md`, and for
+Flutter projects prints the folders to add under `flutter: assets:`.
+
 ## Deployments & CI/CD
 
 **Site (Vercel).** Config in `vercel.ts` (apex → www redirect, security headers).

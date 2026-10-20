@@ -812,6 +812,196 @@ def cmd_domains(a):
     sys.exit(rc)
 
 
+# --- free assets ------------------------------------------------------------
+
+ASSET_HOME = Path(os.path.expanduser("~/.tvc/assets"))
+ASSET_UA = {"User-Agent": "tvc-apps-infra/1.0 (+https://www.thevibecoder.co.in)"}
+CREDITS_BEGIN, CREDITS_END = "<!-- tvc:assets begin -->", "<!-- tvc:assets end -->"
+
+
+def asset_catalog() -> dict:
+    return load_json(ROOT / "shared" / "assets.json")
+
+
+def find_pack(pid: str) -> dict:
+    if pid.startswith("polyhaven:"):
+        base = next(p for p in asset_catalog()["packs"] if p["id"] == "polyhaven")
+        asset = pid.split(":", 1)[1]
+        return {**base, "id": f"polyhaven-{asset}", "asset": asset,
+                "url": f"https://polyhaven.com/a/{asset}", "name": asset}
+    for p in asset_catalog()["packs"]:
+        if p["id"] == pid:
+            return p
+    sys.exit(f"unknown asset pack '{pid}'. See ./tvc assets list")
+
+
+def pack_url(p: dict) -> str:
+    return p.get("url") or f"https://kenney.nl/assets/{p['slug']}"
+
+
+def http_get(url: str) -> bytes:
+    req = urllib.request.Request(url, headers=ASSET_UA)
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+
+def extract_zip(data: bytes, dest: Path) -> int:
+    import zipfile
+    n = 0
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        for m in z.infolist():
+            target = (dest / m.filename).resolve()
+            if not str(target).startswith(str(dest.resolve()) + os.sep) or m.is_dir():
+                continue  # skip directories and anything escaping dest
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(z.read(m))
+            n += 1
+    return n
+
+
+def write_source(dest: Path, p: dict, url: str) -> None:
+    save_json(dest / ".tvc-source.json", {
+        "id": p["id"], "name": p.get("name") or p["id"], "author": p["author"], "license": p["license"],
+        "page": pack_url(p), "download": url, "fetched": dt.date.today().isoformat()})
+
+
+def fetch_kenney(p: dict, dest: Path) -> None:
+    page = http_get(pack_url(p)).decode("utf-8", "replace")
+    m = re.search(r"https://kenney\.nl/media/pages/assets/[^\"' ]+\.zip", page)
+    if not m:
+        sys.exit(f"no zip link on {pack_url(p)} (page layout changed?)")
+    title = re.search(r"<title>([^<&]+)", page)
+    p = {**p, "name": title.group(1).strip() if title else p["id"]}
+    n = extract_zip(http_get(m.group(0)), dest)
+    write_source(dest, p, m.group(0))
+    print(f"{p['id']}: {n} files → {dest}")
+
+
+def fetch_polyhaven(p: dict, dest: Path, res: str) -> None:
+    api = "https://api.polyhaven.com"
+    info = json.loads(http_get(f"{api}/info/{p['asset']}"))
+    files = json.loads(http_get(f"{api}/files/{p['asset']}"))
+    kind = {0: "hdri", 1: "texture", 2: "model"}.get(info.get("type"))
+    wanted = []  # (url, relative path)
+    if kind == "hdri":
+        f = files["hdri"][res]["hdr"]
+        wanted.append((f["url"], Path(f["url"]).name))
+    elif kind == "model":
+        f = files["gltf"][res]["gltf"]
+        wanted.append((f["url"], Path(f["url"]).name))
+        wanted += [(v["url"], k) for k, v in f.get("include", {}).items()]
+    else:
+        for comp, by_res in files.items():
+            if comp in ("blend", "gltf", "mtlx") or res not in by_res:
+                continue
+            f = by_res[res].get("jpg") or by_res[res].get("png")
+            if f:
+                wanted.append((f["url"], Path(f["url"]).name))
+    for url, rel in wanted:
+        out = (dest / rel).resolve()
+        if not str(out).startswith(str(dest.resolve()) + os.sep):
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(http_get(url))
+    authors = ", ".join(info.get("authors", {})) or "Poly Haven"
+    write_source(dest, {**p, "name": info.get("name", p["asset"]), "author": f"{authors} (Poly Haven)"},
+                 f"{api}/files/{p['asset']}")
+    print(f"{p['id']}: {kind} {res}, {len(wanted)} files → {dest}")
+
+
+def fetch_pack(pid: str, res: str = "1k", force: bool = False) -> Path:
+    p = find_pack(pid)
+    dest = ASSET_HOME / p["id"]
+    if (dest / ".tvc-source.json").exists() and not force:
+        return dest
+    if p["source"] == "manual":
+        print(f"{p['id']} needs a manual download: {pack_url(p)}")
+        print(f"then: ./tvc assets add-local {p['id']} <downloaded.zip>")
+        subprocess.run(["open", pack_url(p)])
+        sys.exit(1)
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    if p["source"] == "kenney":
+        fetch_kenney(p, dest)
+    elif p["source"] == "polyhaven":
+        fetch_polyhaven(p, dest, res)
+    return dest
+
+
+def cmd_assets_list(a):
+    for p in asset_catalog()["packs"]:
+        if a.kind and p["kind"] != a.kind:
+            continue
+        if a.tag and a.tag not in p.get("tags", []):
+            continue
+        have = "✓" if (ASSET_HOME / p["id"] / ".tvc-source.json").exists() else "·"
+        print(f"{have} {p['id']:<32} {p['kind']:<5} {p['license']:<6} {', '.join(p.get('tags', []))}")
+    print(f"\n✓ = downloaded to {ASSET_HOME}")
+
+
+def cmd_assets_fetch(a):
+    for pid in a.ids:
+        dest = fetch_pack(pid, a.res, a.force)
+        print(f"{pid}: {dest}")
+
+
+def cmd_assets_add_local(a):
+    p = find_pack(a.id)
+    dest = ASSET_HOME / p["id"]
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    n = extract_zip(Path(a.zip).read_bytes(), dest)
+    write_source(dest, p, f"local:{Path(a.zip).name}")
+    print(f"{p['id']}: {n} files → {dest}")
+
+
+def update_credits(project: Path, entries: dict) -> Path:
+    f = project / "CREDITS.md"
+    text = f.read_text() if f.exists() else "# Credits\n\nThird-party assets used in this app.\n\n"
+    if CREDITS_BEGIN not in text:
+        text = text.rstrip() + f"\n\n{CREDITS_BEGIN}\n{CREDITS_END}\n"
+    head, rest = text.split(CREDITS_BEGIN, 1)
+    block, tail = rest.split(CREDITS_END, 1)
+    lines = {re.search(r"`([^`]+)`", l).group(1): l for l in block.strip().splitlines() if "`" in l}
+    lines.update(entries)
+    body = "\n".join(lines[k] for k in sorted(lines))
+    f.write_text(f"{head}{CREDITS_BEGIN}\n{body}\n{CREDITS_END}{tail}")
+    return f
+
+
+def cmd_assets_use(a):
+    import fnmatch
+    app = load_app(a.slug)
+    project = Path(a.project or app.get("localPath") or "")
+    if not project.is_dir():
+        sys.exit(f"no local project for {a.slug}: set localPath in apps/{a.slug}/app.json or pass --project")
+    src = fetch_pack(a.id, a.res)
+    meta = load_json(src / ".tvc-source.json")
+    dest = project / (a.to or f"assets/vendor/{meta['id']}")
+    globs = a.glob or ["*"]
+    n = 0
+    for f in sorted(src.rglob("*")):
+        rel = f.relative_to(src)
+        if not f.is_file() or rel.name.startswith(".") or rel.name in ("Preview.png", "Sample.png"):
+            continue
+        is_license = re.match(r"(?i)licen[cs]e", rel.name)
+        if not is_license and not any(fnmatch.fnmatch(str(rel), g) or fnmatch.fnmatch(rel.name, g) for g in globs):
+            continue
+        out = dest / (rel.name if is_license else rel)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, out)
+        n += 1
+    lic = asset_catalog()["licenses"].get(meta["license"], {"name": meta["license"]})
+    entry = (f"- `{meta['id']}` **{meta['name']}** by {meta['author']}, {lic['name']}. "
+             f"{meta['page']} → `{dest.relative_to(project)}`")
+    credits = update_credits(project, {meta["id"]: entry})
+    print(f"{n} files → {dest}\ncredits → {credits}")
+    if (project / "pubspec.yaml").exists():
+        print(f"Flutter: add `- {dest.relative_to(project)}/` (and subfolders you use) under flutter: assets: in pubspec.yaml")
+
+
 def cmd_doctor(a):
     ok = True
     for tool in ("keytool", "openssl", "security", "pnpm", "vercel", "gh"):
@@ -946,6 +1136,29 @@ def main():
     s.add_argument("slug")
     s.add_argument("--project", help="Vercel project name (default: app.web.vercelProject or this site)")
     s.set_defaults(fn=cmd_domains)
+
+    asp = sub.add_parser("assets", help="free CC0 asset packs (shared/assets.json)").add_subparsers(dest="assets_cmd", required=True)
+    s = asp.add_parser("list", help="list catalog packs")
+    s.add_argument("--kind", choices=["2d", "3d", "ui", "audio", "font"])
+    s.add_argument("--tag")
+    s.set_defaults(fn=cmd_assets_list)
+    s = asp.add_parser("fetch", help="download packs into ~/.tvc/assets/<id>/ (polyhaven:<asset-id> works too)")
+    s.add_argument("ids", nargs="+")
+    s.add_argument("--res", default="1k", help="Poly Haven resolution: 1k, 2k, 4k")
+    s.add_argument("--force", action="store_true", help="re-download")
+    s.set_defaults(fn=cmd_assets_fetch)
+    s = asp.add_parser("add-local", help="register a manually downloaded zip for a manual pack")
+    s.add_argument("id")
+    s.add_argument("zip")
+    s.set_defaults(fn=cmd_assets_add_local)
+    s = asp.add_parser("use", help="copy a pack (or matching files) into an app + update its CREDITS.md")
+    s.add_argument("slug")
+    s.add_argument("id")
+    s.add_argument("--glob", action="append", help="file pattern, repeatable (default: everything)")
+    s.add_argument("--to", help="destination inside the project (default: assets/vendor/<id>)")
+    s.add_argument("--project", help="project dir (default: app.json localPath)")
+    s.add_argument("--res", default="1k")
+    s.set_defaults(fn=cmd_assets_use)
 
     sub.add_parser("doctor", help="check local tooling, keys and access").set_defaults(fn=cmd_doctor)
 
