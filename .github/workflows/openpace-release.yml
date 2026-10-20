@@ -1,0 +1,28 @@
+# Release OpenPace (projects/openpace) to Play.
+#   push tag openpace-v1.2.3 -> internal track
+#   manual run               -> pick any track
+name: OpenPace release
+
+on:
+  push:
+    tags: ["openpace-v*"]
+  workflow_dispatch:
+    inputs:
+      track:
+        type: choice
+        options: [internal, alpha, beta, production]
+        default: internal
+      notes:
+        type: string
+        default: ""
+
+jobs:
+  android:
+    uses: ./.github/workflows/android-release.yml
+    with:
+      package-name: in.co.thevibecoder.openpace
+      framework: flutter
+      working-directory: projects/openpace
+      track: ${{ inputs.track || 'internal' }}
+      release-notes: ${{ inputs.notes || github.ref_name }}
+    secrets: inherit

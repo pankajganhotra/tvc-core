@@ -1,0 +1,59 @@
+{
+  "slug": "openpace",
+  "name": "OpenPace",
+  "packageName": "in.co.thevibecoder.openpace",
+  "status": "development",
+  "tagline": "Every Strava feature, free",
+  "description": "",
+  "category": "",
+  "platforms": [
+    "android"
+  ],
+  "repo": "",
+  "privacy": {
+    "accounts": true,
+    "ads": false,
+    "analytics": false,
+    "crashReporting": true,
+    "purchases": false,
+    "childDirected": false,
+    "dataCollected": [
+      {
+        "type": "Precise location (your activities)",
+        "purpose": "Recording and displaying your runs, rides and other activities",
+        "shared": false,
+        "optional": false
+      },
+      {
+        "type": "Name and email (your account)",
+        "purpose": "Creating and managing your account",
+        "shared": false,
+        "optional": false
+      }
+    ],
+    "thirdParties": [
+      "firebase-auth",
+      "firebase-firestore",
+      "firebase-storage",
+      "firebase-crashlytics"
+    ],
+    "extra": ""
+  },
+  "signing": {
+    "uploadKeySha1": "D0:CB:4C:03:42:64:E1:52:86:6B:DB:D9:6C:B3:B0:1F:AB:AB:38:83",
+    "uploadKeySha256": "FE:8F:DE:24:8A:0E:ED:F3:CF:72:E4:37:51:DF:41:C4:61:9A:A5:0C:8A:6E:D8:25:1D:31:DD:52:44:3E:F6:C2",
+    "keyAlias": "upload",
+    "createdAt": "2026-10-20"
+  },
+  "appLinks": false,
+  "web": {
+    "subdomain": false,
+    "vercelProject": "",
+    "url": ""
+  },
+  "kpiTargets": {
+    "rating": 4.3,
+    "crashRate": 0.0109,
+    "anrRate": 0.0047
+  }
+}

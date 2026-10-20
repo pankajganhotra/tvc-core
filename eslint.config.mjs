@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Flutter apps live here, not part of the site.
+    "projects/**",
   ]),
 ]);
 
