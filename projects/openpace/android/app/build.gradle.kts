@@ -29,7 +29,7 @@ android {
     defaultConfig {
         applicationId = "in.co.thevibecoder.openpace"
         minSdk = 26
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = 35
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
