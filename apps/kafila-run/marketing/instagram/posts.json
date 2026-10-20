@@ -1,0 +1,127 @@
+{
+  "$comment": "Organic Instagram content for Kafila Run on @thevibecoder.co.in. No paid ads. Render with: node apps/kafila-run/marketing/instagram/render.mjs. Times are IST. Grid posts are 1080x1350 (4:5); reels and stories are 1080x1920.",
+  "account": "thevibecoder.co.in",
+  "link": "https://www.thevibecoder.co.in/apps/kafila-run",
+  "hashtags": {
+    "core": ["#KafilaRun", "#TheVibeCoder", "#indiegame", "#mobilegame", "#endlessrunner", "#androidgame"],
+    "dev": ["#indiedev", "#gamedev", "#vibecoding", "#flutterdev", "#solodev", "#buildinpublic"],
+    "play": ["#hypercasual", "#casualgames", "#oneMoreRun", "#offlinegames", "#playtesting", "#madeinindia"]
+  },
+  "posts": [
+    {
+      "id": "01-teaser",
+      "date": "2026-10-21",
+      "time": "19:30",
+      "format": "post",
+      "slides": [
+        { "layout": "icon", "kicker": "New from TVC", "title": "The road is *clear.*", "sub": "For now." }
+      ],
+      "caption": "Something is marching your way. 🚩\n\nA tiny one-thumb game we've been building at TVC. Reveal on Thursday.\n\nGuess the genre in the comments 👇",
+      "tags": ["core"],
+      "alt": "Kafila Run app icon, an orange tile with a marcher on a road, glowing on a dark background with the text 'The road is clear. For now.'"
+    },
+    {
+      "id": "02-reveal",
+      "date": "2026-10-23",
+      "time": "19:30",
+      "format": "carousel",
+      "slides": [
+        { "layout": "hero", "kicker": "Kafila Run", "title": "Lead the *march*", "sub": "A one-thumb endless runner", "shot": "barricades.png" },
+        { "layout": "hero", "kicker": "01 · Swipe", "title": "Dodge the *line*", "sub": "Swipe across three lanes", "shot": "officer-left.png" },
+        { "layout": "hero", "kicker": "02 · Hop", "title": "Hop the *barricades*", "sub": "Swipe up to jump over them", "shot": "hop.png" },
+        { "layout": "hero", "kicker": "03 · Survive", "title": "Officers can't be *hopped*", "sub": "Dodge them or the march stops", "shot": "officer.png" },
+        { "layout": "cta", "title": "Be an early *tester*", "sub": "Free on Android · no ads · works offline" }
+      ],
+      "caption": "Meet Kafila Run 🚩\n\nYou're at the front of the march. Swipe between three lanes, hop the barricades, and whatever you do, don't run into an officer.\n\nThe road gets faster the longer you last. How far can you take the kafila?\n\n📲 Android testers wanted: link in bio.",
+      "tags": ["core", "play"],
+      "alt": "Five slides showing Kafila Run gameplay: a line of teal marchers with signs on a dark three-lane road, orange-striped barricades and officers with shields, ending with an invitation to join testing."
+    },
+    {
+      "id": "03-reel-pov",
+      "date": "2026-10-25",
+      "time": "20:00",
+      "format": "reel",
+      "slides": [
+        { "layout": "reel", "title": "POV: you're leading the *march*", "shot": "barricades.png" },
+        { "layout": "reel", "title": "swipe to dodge the *line*", "shot": "dodge.png" },
+        { "layout": "reel", "title": "hop the *barricades*", "shot": "hop.png" },
+        { "layout": "reel", "title": "officers? *can't* be hopped", "shot": "officer.png" },
+        { "layout": "reel", "title": "me: ok ONE *more* 😤", "shot": "over.png", "at": "low" },
+        { "layout": "reelEnd", "title": "one more *run?*", "sub": "Kafila Run · link in bio" }
+      ],
+      "audio": "Add a trending upbeat/drum track from the Instagram audio library before posting (do not bake music into the file).",
+      "cover": "slide 1",
+      "caption": "every run ends the same way: \"ok ONE more\" 😤🚩\n\nKafila Run: swipe, hop, dodge. One thumb, no ads, works offline.\n\nAndroid testers: link in bio 📲",
+      "tags": ["core", "play"],
+      "alt": "Fast cuts of Kafila Run gameplay with captions: leading the march, dodging lanes, hopping barricades, hitting an officer, and a 'one more run?' end card."
+    },
+    {
+      "id": "04-beat-147",
+      "date": "2026-10-27",
+      "time": "19:30",
+      "format": "post",
+      "slides": [
+        { "layout": "big", "kicker": "The dev's best", "big": "147", "title": "Can you *beat* it?", "sub": "Screenshot your score · tag @thevibecoder.co.in", "shot": "dodge.png" }
+      ],
+      "caption": "147 metres. That's my best run. 🏁\n\nBeat it, screenshot it, tag @thevibecoder.co.in in your story and I'll reshare every score that beats mine.\n\nNot a tester yet? Link in bio.",
+      "tags": ["core", "play"],
+      "alt": "Huge orange number 147 with the text 'The dev's best. Can you beat it?' over a faded Kafila Run game-over screen."
+    },
+    {
+      "id": "05-no-ads",
+      "date": "2026-10-29",
+      "time": "19:30",
+      "format": "post",
+      "slides": [
+        { "layout": "list", "kicker": "Kafila Run", "title": "Just the *game.*", "items": ["No ads", "No accounts", "No in-app purchases", "No data collected", "Works fully offline"] }
+      ],
+      "caption": "No ads. No sign-ups. No data. No Wi-Fi needed. ✈️\n\nKafila Run is just the game. Perfect for the metro, the queue, or the 2 minutes before your meeting starts.\n\nAndroid testers: link in bio.",
+      "tags": ["core", "play"],
+      "alt": "Checklist: no ads, no accounts, no in-app purchases, no data collected, works fully offline."
+    },
+    {
+      "id": "06-behind-the-build",
+      "date": "2026-10-31",
+      "time": "19:30",
+      "format": "carousel",
+      "slides": [
+        { "layout": "icon", "kicker": "Behind the build", "title": "One dev. *One thumb.*", "sub": "How Kafila Run was made" },
+        { "layout": "list", "kicker": "The stack", "title": "Built with *AI*", "items": ["Flutter, one codebase", "AI pair-programming", "Original cartoon art", "Fredoka for the type"] },
+        { "layout": "hero", "kicker": "The rule", "title": "Easy to learn, *hard to master*", "sub": "The road speeds up the longer you last", "shot": "barricades.png" },
+        { "layout": "cta", "title": "Follow the *build*", "sub": "More TVC apps on the way" }
+      ],
+      "caption": "How Kafila Run went from idea to Play Store 🛠️\n\nOne developer, a lot of AI pair-programming, and one rule: you should be able to play it with one thumb while holding chai in the other ☕\n\nSwipe for the stack 👉\n\nFollow @thevibecoder.co.in for more apps built in public.",
+      "tags": ["core", "dev"],
+      "alt": "Carousel about how Kafila Run was built by one developer with AI, using Flutter, with gameplay screenshots."
+    },
+    {
+      "id": "07-meme-monday",
+      "date": "2026-11-02",
+      "time": "20:00",
+      "format": "post",
+      "slides": [
+        { "layout": "meme", "top": "Monday:", "topNote": "🛡️ officer in my lane", "bottom": "Me:", "bottomNote": "already in lane 3", "shot": "officer-left.png" }
+      ],
+      "caption": "lane-switching through the week like 🏃‍♂️💨\n\nTag the friend who dodges every meeting.",
+      "tags": ["core", "play"],
+      "alt": "Meme: 'Monday: officer in my lane. Me: already in lane 3.' over Kafila Run gameplay."
+    },
+    {
+      "id": "08-testers",
+      "date": "2026-11-04",
+      "time": "19:30",
+      "format": "post",
+      "slides": [
+        { "layout": "cta", "kicker": "Testers wanted", "title": "Help shape *Kafila Run*", "sub": "Free on Android · 2 minute setup · link in bio" }
+      ],
+      "caption": "We're looking for Android testers 🧪\n\nPlay a few runs, tell us what felt unfair, what felt great, and what made you rage-quit. Your feedback goes straight into the next update.\n\n1️⃣ Tap the link in bio\n2️⃣ Join the testers group\n3️⃣ Install from Play\n\nDM us if you get stuck.",
+      "tags": ["core", "dev"],
+      "alt": "Call for Android testers for Kafila Run with the Kafila Run icon."
+    }
+  ],
+  "stories": [
+    { "id": "s1-poll", "date": "2026-10-23", "layout": "story", "title": "Which is *worse?*", "sub": "Add POLL sticker: Barricade 🚧 / Officer 🛡️", "shot": "dodge.png" },
+    { "id": "s2-link", "date": "2026-10-25", "layout": "story", "title": "Play *Kafila Run*", "sub": "Add LINK sticker → thevibecoder.co.in/apps/kafila-run", "shot": "hop.png" },
+    { "id": "s3-score", "date": "2026-10-27", "layout": "story", "title": "Beat *147*", "sub": "Add QUESTION sticker: drop your best score 👇", "shot": "officer-left.png" }
+  ]
+}

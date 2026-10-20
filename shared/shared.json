@@ -10,6 +10,9 @@
     "address": "",
     "governingLaw": ""
   },
+  "social": {
+    "instagram": "https://www.instagram.com/thevibecoder.co.in/"
+  },
   "android": {
     "packagePrefix": "in.co.thevibecoder",
     "keysDir": "~/.tvc/keys",
