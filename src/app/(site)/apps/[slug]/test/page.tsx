@@ -61,7 +61,7 @@ export default async function TestPage({ params }: PageProps<"/apps/[slug]/test"
 
       {app.quickInstallUrl && (
         <>
-          <h2>Can&rsquo;t wait? Quick install</h2>
+          <h2 id="quick-install">Can&rsquo;t wait? Quick install</h2>
           <p>
             Install the latest test build directly, no group needed. One-time setup on your phone: Play Store →
             profile picture → Settings → About → tap <strong>Play Store version</strong> 7 times, then Settings →

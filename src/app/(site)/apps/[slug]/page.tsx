@@ -48,12 +48,23 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
             </a>
           </>
         )}
+        {app.quickInstallUrl && (
+          <a href={app.quickInstallUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-accent px-4 py-2 text-sm font-medium text-accent">
+            Quick install
+          </a>
+        )}
         {app.web.url && (
           <a href={app.web.url} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-line px-4 py-2 text-sm">
             Open web app
           </a>
         )}
       </div>
+      {app.quickInstallUrl && (
+        <p className="mt-3 text-sm text-muted">
+          Quick install needs Internal app sharing turned on in the Play Store once —{" "}
+          <Link href={`${testPagePath(app)}#quick-install`} className="text-accent hover:underline">how to</Link>.
+        </p>
+      )}
 
       <section className="mt-12 border-t border-line pt-6">
         <h2 className="mb-3 text-sm font-medium uppercase tracking-wider text-muted">Legal & support</h2>

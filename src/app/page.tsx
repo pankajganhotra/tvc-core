@@ -191,6 +191,11 @@ export default function Home() {
                           <a href={playStoreUrl(app)} target="_blank" rel="noopener noreferrer" className="hover:text-accent">Google Play</a>
                         </>
                       )}
+                      {app.quickInstallUrl && (
+                        <a href={app.quickInstallUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">
+                          Quick install
+                        </a>
+                      )}
                       <Link href={urls.page} className="hover:text-accent">Details</Link>
                       <Link href={urls.privacy} className="text-muted hover:text-accent">Privacy</Link>
                     </div>

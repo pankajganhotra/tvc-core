@@ -30,6 +30,7 @@ export function GET() {
     privacyUrl: `${base}/apps/${app.slug}/privacy`,
     playUrl: onPlay(app) ? playStoreUrl(app) : null,
     testUrl: isTesting(app) ? `${base}${testPagePath(app)}` : null,
+    quickInstallUrl: app.quickInstallUrl ?? null,
     canonicalPageUrl: appUrls(app).page,
   }));
   return Response.json(
