@@ -1,0 +1,208 @@
+import 'package:drift/drift.dart';
+import 'package:uuid/uuid.dart';
+
+import '../domain/track_filter.dart';
+import '../domain/track_point.dart';
+import '../domain/track_stats.dart';
+import 'db.dart';
+
+enum SyncState { local, uploading, synced, failed }
+
+class ActivitySummary {
+  final String id;
+  final Sport sport;
+  final DateTime startedAt; // UTC
+  final DateTime? endedAt; // UTC
+  final int movingSeconds;
+  final int elapsedSeconds;
+  final double distanceMeters;
+  final double elevationGainMeters;
+  final double avgSpeedMps;
+  final double maxSpeedMps;
+  final String title;
+  final String notes;
+  final SyncState syncState;
+
+  const ActivitySummary({
+    required this.id,
+    required this.sport,
+    required this.startedAt,
+    this.endedAt,
+    this.movingSeconds = 0,
+    this.elapsedSeconds = 0,
+    this.distanceMeters = 0,
+    this.elevationGainMeters = 0,
+    this.avgSpeedMps = 0,
+    this.maxSpeedMps = 0,
+    this.title = '',
+    this.notes = '',
+    this.syncState = SyncState.local,
+  });
+}
+
+class ActivityRepository {
+  final AppDatabase _db;
+  final Uuid _uuid = const Uuid();
+
+  ActivityRepository(this._db);
+
+  Future<String> start(Sport sport, DateTime startedAt) async {
+    final id = _uuid.v4();
+    await _db.into(_db.activities).insert(ActivitiesCompanion.insert(
+          id: id,
+          sport: sport.name,
+          startedAt: BigInt.from(startedAt.toUtc().millisecondsSinceEpoch),
+        ));
+    return id;
+  }
+
+  Future<void> appendPoint(String id, TrackPoint p) {
+    return _db.transaction(() async {
+      final maxSeq = _db.points.seq.max();
+      final row = await (_db.selectOnly(_db.points)
+            ..addColumns([maxSeq])
+            ..where(_db.points.activityId.equals(id)))
+          .getSingle();
+      final next = (row.read(maxSeq) ?? -1) + 1;
+      await _db.into(_db.points).insert(PointsCompanion.insert(
+            activityId: id,
+            seq: next,
+            timeMs: BigInt.from(p.timeMs),
+            lat: p.lat,
+            lng: p.lng,
+            altitude: Value(p.altitude),
+            accuracy: p.accuracy,
+            speed: Value(p.speed),
+          ));
+    });
+  }
+
+  Future<ActivitySummary> finish(String id, {String? title}) async {
+    final row = await (_db.select(_db.activities)
+          ..where((a) => a.id.equals(id)))
+        .getSingle();
+    final sport = Sport.values.byName(row.sport);
+    final filtered = filterTrack(await points(id), sport);
+    final stats = computeStats(filtered);
+    final started =
+        DateTime.fromMillisecondsSinceEpoch(row.startedAt.toInt(), isUtc: true);
+    final endMs = filtered.isNotEmpty
+        ? filtered.last.timeMs
+        : DateTime.now().toUtc().millisecondsSinceEpoch;
+    await (_db.update(_db.activities)..where((a) => a.id.equals(id))).write(
+      ActivitiesCompanion(
+        endedAt: Value(BigInt.from(endMs)),
+        movingSeconds: Value(stats.movingSeconds),
+        elapsedSeconds: Value(stats.elapsedSeconds),
+        distanceMeters: Value(stats.distanceMeters),
+        elevationGainMeters: Value(stats.elevationGainMeters),
+        avgSpeedMps: Value(stats.avgSpeedMps),
+        maxSpeedMps: Value(stats.maxSpeedMps),
+        title: Value(title ?? _defaultTitle(sport, started)),
+      ),
+    );
+    return _byId(id);
+  }
+
+  Future<ActivitySummary?> unfinished() async {
+    final rows = await (_db.select(_db.activities)
+          ..where((a) => a.endedAt.isNull())
+          ..orderBy([(a) => OrderingTerm.desc(a.startedAt)])
+          ..limit(1))
+        .get();
+    return rows.isEmpty ? null : _map(rows.first);
+  }
+
+  Stream<List<ActivitySummary>> watchHistory() {
+    return (_db.select(_db.activities)
+          ..where((a) => a.endedAt.isNotNull())
+          ..orderBy([(a) => OrderingTerm.desc(a.startedAt)]))
+        .watch()
+        .map((rows) => rows.map(_map).toList());
+  }
+
+  Future<List<TrackPoint>> points(String id) async {
+    final rows = await (_db.select(_db.points)
+          ..where((p) => p.activityId.equals(id))
+          ..orderBy([(p) => OrderingTerm.asc(p.seq)]))
+        .get();
+    return [
+      for (final r in rows)
+        TrackPoint(
+          timeMs: r.timeMs.toInt(),
+          lat: r.lat,
+          lng: r.lng,
+          altitude: r.altitude,
+          accuracy: r.accuracy,
+          speed: r.speed,
+        )
+    ];
+  }
+
+  Future<void> delete(String id) {
+    return _db.transaction(() async {
+      await (_db.delete(_db.points)..where((p) => p.activityId.equals(id)))
+          .go();
+      await (_db.delete(_db.activities)..where((a) => a.id.equals(id))).go();
+    });
+  }
+
+  Future<void> setSyncState(String id, SyncState s) async {
+    await (_db.update(_db.activities)..where((a) => a.id.equals(id)))
+        .write(ActivitiesCompanion(syncState: Value(s.name)));
+  }
+
+  /// Finished activities not yet synced (local or failed).
+  Future<List<ActivitySummary>> pendingSync() async {
+    final rows = await (_db.select(_db.activities)
+          ..where((a) =>
+              a.endedAt.isNotNull() &
+              a.syncState.isIn([SyncState.local.name, SyncState.failed.name]))
+          ..orderBy([(a) => OrderingTerm.asc(a.startedAt)]))
+        .get();
+    return rows.map(_map).toList();
+  }
+
+  Future<ActivitySummary> _byId(String id) async => _map(await (_db
+          .select(_db.activities)
+        ..where((a) => a.id.equals(id)))
+      .getSingle());
+
+  ActivitySummary _map(Activity r) => ActivitySummary(
+        id: r.id,
+        sport: Sport.values.byName(r.sport),
+        startedAt:
+            DateTime.fromMillisecondsSinceEpoch(r.startedAt.toInt(), isUtc: true),
+        endedAt: r.endedAt == null
+            ? null
+            : DateTime.fromMillisecondsSinceEpoch(r.endedAt!.toInt(),
+                isUtc: true),
+        movingSeconds: r.movingSeconds,
+        elapsedSeconds: r.elapsedSeconds,
+        distanceMeters: r.distanceMeters,
+        elevationGainMeters: r.elevationGainMeters,
+        avgSpeedMps: r.avgSpeedMps,
+        maxSpeedMps: r.maxSpeedMps,
+        title: r.title,
+        notes: r.notes,
+        syncState: SyncState.values.byName(r.syncState),
+      );
+}
+
+String _defaultTitle(Sport sport, DateTime startedAtUtc) {
+  final h = startedAtUtc.toLocal().hour;
+  final part = h >= 5 && h <= 11
+      ? 'Morning'
+      : h >= 12 && h <= 16
+          ? 'Afternoon'
+          : h >= 17 && h <= 20
+              ? 'Evening'
+              : 'Night';
+  final noun = switch (sport) {
+    Sport.run => 'Run',
+    Sport.ride => 'Ride',
+    Sport.walk => 'Walk',
+    Sport.hike => 'Hike',
+  };
+  return '$part $noun';
+}
