@@ -1,0 +1,310 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:openpace/data/activity_repository.dart';
+import 'package:openpace/domain/track_point.dart';
+import 'package:openpace/domain/track_stats.dart';
+import 'package:openpace/recording/location_source.dart';
+import 'package:openpace/recording/permissions.dart';
+import 'package:openpace/recording/recorder.dart';
+import 'package:openpace/ui/providers.dart';
+import 'package:openpace/ui/record_screen.dart';
+
+class FakeRecorder extends ChangeNotifier implements Recorder {
+  RecorderState _state = RecorderState.idle;
+  TrackStats _live = computeStats(const []);
+  Sport? started;
+  int pauses = 0, resumes = 0, resumeUnfinishedCalls = 0, stops = 0;
+  bool stopThrows = false;
+  @override
+  int failedWrites = 0;
+  @override
+  String? activityId = 'a1';
+  @override
+  LocationProblem? problem;
+
+  @override
+  RecorderState get state => _state;
+  @override
+  TrackStats get live => _live;
+
+  void set(RecorderState s, {TrackStats? live}) {
+    _state = s;
+    if (live != null) _live = live;
+    notifyListeners();
+  }
+
+  @override
+  Future<void> start(Sport sport) async {
+    started = sport;
+    set(RecorderState.recording);
+  }
+
+  @override
+  Future<void> resumeUnfinished() async {
+    resumeUnfinishedCalls++;
+    set(RecorderState.recording);
+  }
+
+  @override
+  void pause() {
+    pauses++;
+    set(RecorderState.paused);
+  }
+
+  @override
+  void resume() {
+    resumes++;
+    set(RecorderState.recording);
+  }
+
+  @override
+  Future<ActivitySummary> stop({String? title}) async {
+    stops++;
+    if (stopThrows) throw StateError('pending');
+    set(RecorderState.idle);
+    return ActivitySummary(
+        id: 'a1', sport: Sport.run, startedAt: DateTime.utc(2026));
+  }
+
+  @override
+  Future<void> get settled => Future.value();
+
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+class FakeRepo implements ActivityRepository {
+  ActivitySummary? unfinishedActivity;
+  final deleted = <String>[];
+  @override
+  Future<ActivitySummary?> unfinished() async => unfinishedActivity;
+  @override
+  Future<void> delete(String id) async => deleted.add(id);
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+class FakeApi implements PermissionHandlerApi {
+  PermissionOutcome loc = PermissionOutcome.granted;
+  @override
+  Future<bool> isLocationServiceEnabled() async => true;
+  @override
+  Future<PermissionOutcome> requestFineLocation() async => loc;
+  @override
+  Future<PermissionOutcome> requestNotification() async =>
+      PermissionOutcome.granted;
+}
+
+const stats = TrackStats(
+  distanceMeters: 2500,
+  movingSeconds: 750,
+  elapsedSeconds: 765,
+  elevationGainMeters: 0,
+  avgSpeedMps: 2500 / 750,
+  maxSpeedMps: 4,
+);
+
+void main() {
+  late FakeRecorder rec;
+  late FakeRepo repo;
+  late FakeApi api;
+
+  Future<void> pump(WidgetTester tester) async {
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        recorderProvider.overrideWith((ref) => rec),
+        repositoryProvider.overrideWithValue(repo),
+        permissionGateProvider
+            .overrideWithValue(LocationPermissionGate(api)),
+      ],
+      child: const MaterialApp(home: RecordScreen()),
+    ));
+    await tester.pumpAndSettle();
+  }
+
+  setUp(() {
+    rec = FakeRecorder();
+    repo = FakeRepo();
+    api = FakeApi();
+  });
+
+  testWidgets('shows sport chips and Start calls start(Sport.run)',
+      (tester) async {
+    await pump(tester);
+    for (final s in ['Run', 'Ride', 'Walk', 'Hike']) {
+      expect(find.text(s), findsOneWidget);
+    }
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    expect(rec.started, Sport.run);
+  });
+
+  testWidgets('selected sport is passed to start', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text('Hike'));
+    await tester.pump();
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    expect(rec.started, Sport.hike);
+  });
+
+  testWidgets('denied permission blocks start with a message',
+      (tester) async {
+    api.loc = PermissionOutcome.denied;
+    await pump(tester);
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    expect(rec.started, isNull);
+    expect(find.textContaining('permission is needed'), findsOneWidget);
+  });
+
+  testWidgets('permanently denied offers Open settings', (tester) async {
+    api.loc = PermissionOutcome.permanentlyDenied;
+    await pump(tester);
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    expect(rec.started, isNull);
+    expect(find.text('Open settings'), findsOneWidget);
+  });
+
+  testWidgets('service off shows message', (tester) async {
+    api.loc = PermissionOutcome.serviceOff;
+    await pump(tester);
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    expect(rec.started, isNull);
+    expect(find.textContaining('Location is turned off'), findsOneWidget);
+  });
+
+  testWidgets('recording shows time, distance, pace and split',
+      (tester) async {
+    await pump(tester);
+    rec.set(RecorderState.recording, live: stats);
+    await tester.pump();
+    expect(find.text('12:45'), findsOneWidget); // elapsed 765s
+    expect(find.text('2.50 km'), findsOneWidget);
+    expect(find.text('Pace'), findsOneWidget);
+    expect(find.text('5:00 /km'), findsOneWidget);
+    expect(find.text('Split'), findsOneWidget);
+    expect(find.text('500 m · 2:30'), findsOneWidget);
+  });
+
+  testWidgets('ride shows speed instead of pace', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text('Ride'));
+    await tester.pump();
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    rec.set(RecorderState.recording, live: stats);
+    await tester.pump();
+    expect(find.text('Speed'), findsOneWidget);
+    expect(find.text('12.0 km/h'), findsOneWidget);
+    expect(find.text('Pace'), findsNothing);
+  });
+
+  testWidgets('Pause / Resume toggle', (tester) async {
+    await pump(tester);
+    rec.set(RecorderState.recording, live: stats);
+    await tester.pump();
+    await tester.tap(find.text('Pause'));
+    await tester.pump();
+    expect(rec.pauses, 1);
+    expect(find.text('Resume'), findsOneWidget);
+    await tester.tap(find.text('Resume'));
+    await tester.pump();
+    expect(rec.resumes, 1);
+    expect(find.text('Pause'), findsOneWidget);
+  });
+
+  testWidgets('Finish asks Save activity? and Save stops', (tester) async {
+    await pump(tester);
+    rec.set(RecorderState.recording, live: stats);
+    await tester.pump();
+    await tester.tap(find.text('Finish'));
+    await tester.pumpAndSettle();
+    expect(find.text('Save activity?'), findsOneWidget);
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(rec.stops, 1);
+    expect(repo.deleted, isEmpty);
+  });
+
+  testWidgets('Finish then Discard stops and deletes', (tester) async {
+    await pump(tester);
+    rec.set(RecorderState.recording, live: stats);
+    await tester.pump();
+    await tester.tap(find.text('Finish'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Discard'));
+    await tester.pumpAndSettle();
+    expect(repo.deleted, ['a1']);
+  });
+
+  testWidgets('stop failure shows snackbar and stays recording',
+      (tester) async {
+    await pump(tester);
+    rec.set(RecorderState.recording, live: stats);
+    rec.stopThrows = true;
+    await tester.pump();
+    await tester.tap(find.text('Finish'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text("Couldn't save all points yet — try again"),
+        findsOneWidget);
+    expect(find.text('Finish'), findsOneWidget);
+  });
+
+  testWidgets('problem state shows banner', (tester) async {
+    await pump(tester);
+    rec.set(RecorderState.problem, live: stats);
+    await tester.pump();
+    expect(find.text('Location is off — recording paused'), findsOneWidget);
+  });
+
+  testWidgets('failed writes warning', (tester) async {
+    await pump(tester);
+    rec.failedWrites = 3;
+    rec.set(RecorderState.recording, live: stats);
+    await tester.pump();
+    expect(find.text('3 points waiting to save'), findsOneWidget);
+  });
+
+  group('unfinished activity prompt', () {
+    final started = DateTime(2026, 10, 20, 7, 2).toUtc();
+    setUp(() {
+      repo.unfinishedActivity = ActivitySummary(
+          id: 'u1', sport: Sport.run, startedAt: started);
+    });
+
+    testWidgets('shows prompt; Resume resumes', (tester) async {
+      await pump(tester);
+      expect(find.text('Resume your Run from 07:02?'), findsOneWidget);
+      await tester.tap(find.text('Resume'));
+      await tester.pumpAndSettle();
+      expect(rec.resumeUnfinishedCalls, 1);
+    });
+
+    testWidgets('Save resumes then stops', (tester) async {
+      await pump(tester);
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(rec.resumeUnfinishedCalls, 1);
+      expect(rec.stops, 1);
+    });
+
+    testWidgets('Discard deletes', (tester) async {
+      await pump(tester);
+      await tester.tap(find.text('Discard'));
+      await tester.pumpAndSettle();
+      expect(repo.deleted, ['u1']);
+      expect(rec.resumeUnfinishedCalls, 0);
+    });
+  });
+
+  testWidgets('no prompt when nothing unfinished', (tester) async {
+    await pump(tester);
+    expect(find.textContaining('Resume your'), findsNothing);
+  });
+}
