@@ -209,6 +209,36 @@ void main() {
     expect(r.failedWrites, 0);
   });
 
+  test('sport is exposed while active and cleared on stop', () async {
+    expect(rec.sport, isNull);
+    await rec.start(Sport.ride);
+    expect(rec.sport, Sport.ride);
+    await rec.stop();
+    expect(rec.sport, isNull);
+  });
+
+  test('discard with failing write deletes activity and goes idle', () async {
+    final frepo = FlakyRepo(db);
+    final r = Recorder(frepo, src);
+    await r.start(Sport.run);
+    frepo.failuresLeft = 5;
+    src.pos.add(pt(0));
+    await flush(r);
+    expect(r.failedWrites, 1);
+    final id = r.activityId!;
+    await r.discard();
+    expect(r.state, RecorderState.idle);
+    expect(r.activityId, isNull);
+    expect(r.sport, isNull);
+    expect(r.failedWrites, 0);
+    expect(await frepo.unfinished(), isNull);
+    frepo.failuresLeft = 0;
+    src.pos.add(pt(1));
+    await flush(r);
+    expect(await frepo.points(id), isEmpty);
+    expect(await frepo.unfinished(), isNull);
+  });
+
   test('stop throws and keeps state if flush still fails', () async {
     final frepo = FlakyRepo(db);
     final r = Recorder(frepo, src);

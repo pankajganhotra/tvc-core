@@ -16,12 +16,16 @@ class FakeRecorder extends ChangeNotifier implements Recorder {
   Sport? started;
   int pauses = 0, resumes = 0, resumeUnfinishedCalls = 0, stops = 0;
   bool stopThrows = false;
+  Sport resumedSport = Sport.run;
   @override
   int failedWrites = 0;
   @override
   String? activityId = 'a1';
   @override
   LocationProblem? problem;
+  @override
+  Sport? sport;
+  int discards = 0;
 
   @override
   RecorderState get state => _state;
@@ -37,12 +41,21 @@ class FakeRecorder extends ChangeNotifier implements Recorder {
   @override
   Future<void> start(Sport sport) async {
     started = sport;
+    this.sport = sport;
     set(RecorderState.recording);
+  }
+
+  @override
+  Future<void> discard() async {
+    discards++;
+    sport = null;
+    set(RecorderState.idle);
   }
 
   @override
   Future<void> resumeUnfinished() async {
     resumeUnfinishedCalls++;
+    sport = resumedSport;
     set(RecorderState.recording);
   }
 
@@ -64,7 +77,10 @@ class FakeRecorder extends ChangeNotifier implements Recorder {
     if (stopThrows) throw StateError('pending');
     set(RecorderState.idle);
     return ActivitySummary(
-        id: 'a1', sport: Sport.run, startedAt: DateTime.utc(2026));
+      id: 'a1',
+      sport: Sport.run,
+      startedAt: DateTime.utc(2026),
+    );
   }
 
   @override
@@ -111,15 +127,16 @@ void main() {
   late FakeApi api;
 
   Future<void> pump(WidgetTester tester) async {
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        recorderProvider.overrideWith((ref) => rec),
-        repositoryProvider.overrideWithValue(repo),
-        permissionGateProvider
-            .overrideWithValue(LocationPermissionGate(api)),
-      ],
-      child: const MaterialApp(home: RecordScreen()),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          recorderProvider.overrideWith((ref) => rec),
+          repositoryProvider.overrideWithValue(repo),
+          permissionGateProvider.overrideWithValue(LocationPermissionGate(api)),
+        ],
+        child: const MaterialApp(home: RecordScreen()),
+      ),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -129,8 +146,9 @@ void main() {
     api = FakeApi();
   });
 
-  testWidgets('shows sport chips and Start calls start(Sport.run)',
-      (tester) async {
+  testWidgets('shows sport chips and Start calls start(Sport.run)', (
+    tester,
+  ) async {
     await pump(tester);
     for (final s in ['Run', 'Ride', 'Walk', 'Hike']) {
       expect(find.text(s), findsOneWidget);
@@ -149,8 +167,7 @@ void main() {
     expect(rec.started, Sport.hike);
   });
 
-  testWidgets('denied permission blocks start with a message',
-      (tester) async {
+  testWidgets('denied permission blocks start with a message', (tester) async {
     api.loc = PermissionOutcome.denied;
     await pump(tester);
     await tester.tap(find.text('Start'));
@@ -177,8 +194,7 @@ void main() {
     expect(find.textContaining('Location is turned off'), findsOneWidget);
   });
 
-  testWidgets('recording shows time, distance, pace and split',
-      (tester) async {
+  testWidgets('recording shows time, distance, pace and split', (tester) async {
     await pump(tester);
     rec.set(RecorderState.recording, live: stats);
     await tester.pump();
@@ -230,7 +246,9 @@ void main() {
     expect(repo.deleted, isEmpty);
   });
 
-  testWidgets('Finish then Discard stops and deletes', (tester) async {
+  testWidgets('Finish then Discard discards and returns to idle', (
+    tester,
+  ) async {
     await pump(tester);
     rec.set(RecorderState.recording, live: stats);
     await tester.pump();
@@ -238,11 +256,14 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Discard'));
     await tester.pumpAndSettle();
-    expect(repo.deleted, ['a1']);
+    expect(rec.discards, 1);
+    expect(rec.state, RecorderState.idle);
+    expect(find.text('Start'), findsOneWidget);
   });
 
-  testWidgets('stop failure shows snackbar and stays recording',
-      (tester) async {
+  testWidgets('stop failure shows snackbar and stays recording', (
+    tester,
+  ) async {
     await pump(tester);
     rec.set(RecorderState.recording, live: stats);
     rec.stopThrows = true;
@@ -251,16 +272,90 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
-    expect(find.text("Couldn't save all points yet — try again"),
-        findsOneWidget);
+    expect(
+      find.text("Couldn't save all points yet — try again"),
+      findsOneWidget,
+    );
     expect(find.text('Finish'), findsOneWidget);
   });
 
-  testWidgets('problem state shows banner', (tester) async {
+  testWidgets('serviceDisabled banner, no pause button, finish available', (
+    tester,
+  ) async {
     await pump(tester);
+    rec.problem = LocationProblem.serviceDisabled;
     rec.set(RecorderState.problem, live: stats);
     await tester.pump();
     expect(find.text('Location is off — recording paused'), findsOneWidget);
+    expect(find.text('Open settings'), findsNothing);
+    expect(find.text('Pause'), findsNothing);
+    expect(find.text('Resume'), findsNothing);
+    expect(find.text('Finish'), findsOneWidget);
+  });
+
+  testWidgets('permissionRevoked banner offers Open settings', (tester) async {
+    await pump(tester);
+    rec.problem = LocationProblem.permissionRevoked;
+    rec.set(RecorderState.problem, live: stats);
+    await tester.pump();
+    expect(
+      find.text('Location permission was turned off — recording paused'),
+      findsOneWidget,
+    );
+    expect(find.text('Open settings'), findsOneWidget);
+    expect(find.text('Pause'), findsNothing);
+    expect(find.text('Finish'), findsOneWidget);
+  });
+
+  testWidgets('re-entering /record during a Ride shows km/h', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          recorderProvider.overrideWith((ref) => rec),
+          repositoryProvider.overrideWithValue(repo),
+          permissionGateProvider.overrideWithValue(LocationPermissionGate(api)),
+        ],
+        child: MaterialApp(
+          routes: {'/record': (_) => const RecordScreen()},
+          home: Builder(
+            builder: (c) => TextButton(
+              onPressed: () => Navigator.pushNamed(c, '/record'),
+              child: const Text('go'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ride'));
+    await tester.pump();
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    rec.set(RecorderState.recording, live: stats);
+    await tester.pump();
+    final nav = tester.state<NavigatorState>(find.byType(Navigator));
+    nav.pop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    expect(find.text('Speed'), findsOneWidget);
+    expect(find.text('12.0 km/h'), findsOneWidget);
+  });
+
+  testWidgets('resumed Ride shows km/h', (tester) async {
+    repo.unfinishedActivity = ActivitySummary(
+      id: 'u1',
+      sport: Sport.ride,
+      startedAt: DateTime.utc(2026),
+    );
+    rec.resumedSport = Sport.ride;
+    await pump(tester);
+    await tester.tap(find.text('Resume'));
+    await tester.pumpAndSettle();
+    rec.set(RecorderState.recording, live: stats);
+    await tester.pump();
+    expect(find.text('12.0 km/h'), findsOneWidget);
   });
 
   testWidgets('failed writes warning', (tester) async {
@@ -275,7 +370,10 @@ void main() {
     final started = DateTime(2026, 10, 20, 7, 2).toUtc();
     setUp(() {
       repo.unfinishedActivity = ActivitySummary(
-          id: 'u1', sport: Sport.run, startedAt: started);
+        id: 'u1',
+        sport: Sport.run,
+        startedAt: started,
+      );
     });
 
     testWidgets('shows prompt; Resume resumes', (tester) async {

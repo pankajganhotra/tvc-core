@@ -19,6 +19,7 @@ class Recorder extends ChangeNotifier {
   TrackStats _live = computeStats(const []);
 
   String? _activityId;
+  Sport? _sport;
   AutoPauseDetector? _detector;
   final List<TrackPoint> _points = [];
   int? _lastStatsMs;
@@ -41,6 +42,8 @@ class Recorder extends ChangeNotifier {
   /// Number of points whose write failed and are awaiting retry.
   int get failedWrites => _failedWrites;
   String? get activityId => _activityId;
+  /// Sport of the active recording; null when idle.
+  Sport? get sport => _sport;
 
   /// Completes when all queued point writes have finished.
   @visibleForTesting
@@ -72,6 +75,7 @@ class Recorder extends ChangeNotifier {
 
   void _begin(String id, Sport sport, List<TrackPoint> existing) {
     _activityId = id;
+    _sport = sport;
     _detector = AutoPauseDetector(sport);
     _points
       ..clear()
@@ -210,6 +214,7 @@ class Recorder extends ChangeNotifier {
     }
     final summary = await _repo.finish(id, title: title);
     _activityId = null;
+    _sport = null;
     _detector = null;
     _points.clear();
     _problem = null;
@@ -217,6 +222,34 @@ class Recorder extends ChangeNotifier {
     _state = RecorderState.idle;
     notifyListeners();
     return summary;
+  }
+
+  /// Abandons the active recording and deletes it, even if writes are failing.
+  Future<void> discard() async {
+    final id = _activityId;
+    if (id == null) return;
+    // Synchronous guard: no further points are accepted from here on.
+    _activityId = null;
+    final a = _posSub?.cancel();
+    final b = _probSub?.cancel();
+    _posSub = null;
+    _probSub = null;
+    await a;
+    await b;
+    try {
+      await _writes;
+    } catch (_) {}
+    _pending.clear();
+    _failedWrites = 0;
+    await _repo.delete(id);
+    _sport = null;
+    _detector = null;
+    _points.clear();
+    _problem = null;
+    _manualPaused = false;
+    _live = computeStats(const []);
+    _state = RecorderState.idle;
+    notifyListeners();
   }
 
   @override
