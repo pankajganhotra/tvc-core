@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getApp, getApps, getShared, isTesting, playStoreUrl, playTestingUrl, supportEmail } from "@/lib/registry";
+import { getApp, getApps, isTesting, playStoreUrl, playTestingUrl, supportEmail, testersFor } from "@/lib/registry";
 import { loadApp, PolicyShell } from "../shared";
 
 export const dynamicParams = false;
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/apps/[slug]/test"
 export default async function TestPage({ params }: PageProps<"/apps/[slug]/test">) {
   const app = await loadApp(params);
   if (!isTesting(app)) notFound();
-  const { testers } = getShared();
+  const testers = testersFor(app);
   // `!` beats the `.policy a` link styling from PolicyShell.
   const btn = "inline-block rounded-lg bg-accent px-4 py-2 text-sm font-medium !text-white !no-underline";
   const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -31,7 +31,7 @@ export default async function TestPage({ params }: PageProps<"/apps/[slug]/test"
       <h2>1. Join the testers group</h2>
       <p>Joining the group is what gives your account access. It&rsquo;s free and you can leave anytime.</p>
       <p>
-        <a href={testers.joinUrl} className={btn} {...ext}>Join the TVC testers group</a>
+        <a href={testers.joinUrl} className={btn} {...ext}>Join the {app.name} testers group</a>
       </p>
 
       <h2>2. Become a tester</h2>

@@ -91,6 +91,11 @@ export function isTesting(app: App): boolean {
   return onPlay(app) && app.status !== "production";
 }
 
+/** The Google Group testers join for this app (its own, else the shared TVC group). */
+export function testersFor(app: App) {
+  return app.testers ?? getShared().testers;
+}
+
 /** Our step-by-step page for joining an app's test (join group → opt in → install). */
 export function testPagePath(app: App): string {
   return `/apps/${app.slug}/test`;

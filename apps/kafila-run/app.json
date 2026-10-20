@@ -38,5 +38,9 @@
     "crashRate": 0.0109,
     "anrRate": 0.0047
   },
-  "localPath": "/Users/home/Projects/kafila-run"
+  "localPath": "/Users/home/Projects/kafila-run",
+  "testers": {
+    "group": "kafila-run-testers@googlegroups.com",
+    "joinUrl": "https://groups.google.com/g/kafila-run-testers"
+  }
 }
