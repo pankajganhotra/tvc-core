@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- App repo: `~/Projects/openpace` (new git repo, GitHub `pankajganhotra/openpace`, private).
+- App code lives in the apps-infra monorepo at `projects/openpace/` (all app paths below are relative to it; run flutter commands from there). Commit to the current apps-infra branch.
 - applicationId `in.co.thevibecoder.openpace`; display name `OpenPace`; minSdk 26; targetSdk 35.
 - Recording = foreground service type `location`; never request `ACCESS_BACKGROUND_LOCATION`.
 - Map style URL: `https://tiles.openfreemap.org/styles/liberty`.
@@ -66,9 +66,9 @@ openpace/
 ### Task 1: Project, signing and TVC registration
 
 **Files:**
-- Create: `~/Projects/openpace` via `flutter create --org in.co.thevibecoder --project-name openpace --platforms android`
+- Create: `projects/openpace` via `flutter create --org in.co.thevibecoder --project-name openpace --platforms android projects/openpace`
 - Modify: `android/app/build.gradle.kts` (applicationId, minSdk 26, key.properties signing from `templates/android/signing.gradle.kts` in apps-infra), `android/app/src/main/AndroidManifest.xml` (`android:label="OpenPace"`)
-- Create: `.github/workflows/release.yml` from apps-infra `templates/app-repo/.github/workflows/release.yml` with `package-name: in.co.thevibecoder.openpace`
+- Create: `.github/workflows/openpace-release.yml` (apps-infra repo root) calling `./.github/workflows/android-release.yml` with `package-name: in.co.thevibecoder.openpace`, `working-directory: projects/openpace`, trigger on tags `openpace-v*` and manual dispatch
 - Create (apps-infra): `apps/openpace/app.json` via `./tvc new openpace --name "OpenPace" --tagline "Every Strava feature, free"`
 - Test: `test/smoke_test.dart`
 
@@ -78,9 +78,9 @@ openpace/
 - [ ] **Step 1:** Create the project and set applicationId/minSdk/label as above.
 - [ ] **Step 2:** Write `test/smoke_test.dart`: pump `OpenPaceApp`, expect `find.text('OpenPace')` in the app bar.
 - [ ] **Step 3:** Run `flutter test test/smoke_test.dart` — expect PASS.
-- [ ] **Step 4:** In apps-infra run `./tvc new openpace --name "OpenPace" --tagline "Every Strava feature, free"`, `./tvc keys gen openpace`, `./tvc keys props openpace ~/Projects/openpace/android`; set privacy flags per spec §7; `./tvc check` passes.
+- [ ] **Step 4:** In apps-infra run `./tvc new openpace --name "OpenPace" --tagline "Every Strava feature, free"`, `./tvc keys gen openpace`, `./tvc keys props openpace projects/openpace/android`; set privacy flags per spec §7; `./tvc check` passes.
 - [ ] **Step 5:** `flutter build appbundle --release`; `keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab` SHA-256 equals `apps/openpace/app.json` `signing.uploadKeySha256`.
-- [ ] **Step 6:** Commit both repos (`feat: scaffold OpenPace` / `Register OpenPace`).
+- [ ] **Step 6:** Commit `feat(openpace): scaffold app and register in TVC`.
 
 ### Task 2: Geo math, GPS filter and stats
 
