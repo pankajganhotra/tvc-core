@@ -12,5 +12,12 @@
     "versionCode": "1",
     "status": "completed",
     "notes": "First build: six levels, sounds, particles, best score."
+  },
+  {
+    "at": "2026-10-20T19:11:11+00:00",
+    "track": "internal",
+    "versionCode": "2",
+    "status": "completed",
+    "notes": "Privacy policy link on the main menu."
   }
 ]
