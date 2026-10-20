@@ -159,6 +159,12 @@ At your DNS registrar either switch nameservers to Vercel (`ns1.vercel-dns.com`,
 `ns2.vercel-dns.com`, required for the wildcard) or add `A @ 76.76.21.21` and
 `CNAME www cname.vercel-dns.com`.
 
+**Homepage takeover from folio.** This site's `/` is the TVC studio homepage (copy in
+`src/content/studio.ts`, carried over from `~/Projects/folio`). Folio keeps its client portal
+and billing. To switch: in Vercel move `thevibecoder.co.in` + `www` from project `folio` to
+this project, and add `portal.thevibecoder.co.in` to `folio` (update its `NEXTAUTH_URL` and
+`NEXT_PUBLIC_APP_URL`, and the Google OAuth redirect URI).
+
 **Other web projects** (an app's own marketing site or web app): deploy it as its own Vercel
 project, then `./tvc domains <slug> --project <name>` puts it on `<slug>.thevibecoder.co.in`.
 
