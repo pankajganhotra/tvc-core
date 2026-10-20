@@ -70,6 +70,8 @@ export const appSchema = z.object({
   localPath: z.string().default(""),
   // Play Console → Test and release → Internal testing → Testers → "Copy link".
   testUrl: z.url().optional(),
+  // Play internal app sharing link (`./tvc share <slug> --aab …`): direct install, no review.
+  quickInstallUrl: z.url().optional(),
   // Google Group on this app's closed track; defaults to shared.testers.
   testers: z.object({ group: z.email(), joinUrl: z.url() }).optional(),
   privacy: z.object({

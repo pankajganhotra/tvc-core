@@ -59,6 +59,21 @@ export default async function TestPage({ params }: PageProps<"/apps/[slug]/test"
         account you used in steps 1 and 2.
       </p>
 
+      {app.quickInstallUrl && (
+        <>
+          <h2>Can&rsquo;t wait? Quick install</h2>
+          <p>
+            Install the latest test build directly, no group needed. One-time setup on your phone: Play Store →
+            profile picture → Settings → About → tap <strong>Play Store version</strong> 7 times, then Settings →
+            General → Developer options → turn on <strong>Internal app sharing</strong>. Quick-install builds
+            can&rsquo;t update to the Play Store version later without reinstalling.
+          </p>
+          <p>
+            <a href={app.quickInstallUrl} className={btn} {...ext}>Quick install {app.name}</a>
+          </p>
+        </>
+      )}
+
       <h2>Stuck?</h2>
       <p>
         Email <a href={`mailto:${supportEmail()}?subject=${encodeURIComponent(`${app.name} testing`)}`}>{supportEmail()}</a>{" "}

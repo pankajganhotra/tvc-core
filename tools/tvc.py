@@ -461,6 +461,24 @@ def cmd_listing_push(a):
     sys.exit(subprocess.run(play_cmd(app, *details, *(["--commit"] if a.commit else []))).returncode)
 
 
+def cmd_share(a):
+    """Upload an AAB to Play internal app sharing and record the install link (no review)."""
+    app = load_app(a.slug)
+    url = (f"https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/"
+           f"internalappsharing/{app['packageName']}/artifacts/bundle?uploadType=media")
+    token = play.access_token(service_key())
+    req = urllib.request.Request(url, data=Path(a.aab).read_bytes(), method="POST", headers={
+        "Authorization": f"Bearer {token}", "Content-Type": "application/octet-stream"})
+    try:
+        with urllib.request.urlopen(req, timeout=900) as r:
+            link = json.load(r)["downloadUrl"]
+    except urllib.error.HTTPError as e:
+        sys.exit(f"upload failed: {e.code} {e.read().decode()[:300]}")
+    app["quickInstallUrl"] = link
+    save_app(app)
+    print(f"{link}\nrecorded as quickInstallUrl in apps/{a.slug}/app.json — commit and push to publish it")
+
+
 def cmd_testers(a):
     app = load_app(a.slug)
     groups = a.groups or shared()["playConsole"]["testerGroups"]
@@ -897,6 +915,11 @@ def main():
     s.add_argument("--lang", default="en-US")
     s.add_argument("--commit", action="store_true")
     s.set_defaults(fn=cmd_listing_push)
+
+    s = sub.add_parser("share", help="internal app sharing: upload an AAB, get a no-review install link")
+    s.add_argument("slug")
+    s.add_argument("--aab", required=True)
+    s.set_defaults(fn=cmd_share)
 
     s = sub.add_parser("testers", help="set tester Google Groups on a track (default: shared groups)")
     s.add_argument("slug")
