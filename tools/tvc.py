@@ -153,34 +153,54 @@ def cmd_check(a):
 
 # --- keys -------------------------------------------------------------------
 
+KEYSTORE_NAMES = ("upload-keystore.p12", "upload-keystore.jks", "upload-keystore.keystore")
+
+
+def keys_dir(slug: str) -> Path:
+    return Path(os.path.expanduser(shared()["android"]["keysDir"])) / slug
+
+
 def keystore_path(slug: str) -> Path:
-    return Path(os.path.expanduser(shared()["android"]["keysDir"])) / slug / "upload-keystore.p12"
+    """The app's upload keystore: generated ones are .p12, imported ones keep their format."""
+    d = keys_dir(slug)
+    return next((d / n for n in KEYSTORE_NAMES if (d / n).exists()), d / KEYSTORE_NAMES[0])
+
+
+def key_alias(app: dict) -> str:
+    return app.get("signing", {}).get("keyAlias") or KEY_ALIAS
 
 
 def keychain_service() -> str:
     return shared()["android"]["keychainService"]
 
 
-def keychain_get(slug: str) -> str:
-    r = subprocess.run(["security", "find-generic-password", "-s", keychain_service(), "-a", slug, "-w"],
-                       capture_output=True, text=True)
-    if r.returncode != 0:
+def keychain_get(slug: str, which: str = "store") -> str:
+    """Store password lives under account '<slug>'; a differing key password under '<slug>:key'."""
+    def find(account):
+        r = subprocess.run(["security", "find-generic-password", "-s", keychain_service(), "-a", account, "-w"],
+                           capture_output=True, text=True)
+        return r.stdout.strip() if r.returncode == 0 else None
+    pw = (find(f"{slug}:key") if which == "key" else None) or find(slug)
+    if pw is None:
         sys.exit(f"no keystore password in Keychain for '{slug}' (service {keychain_service()})")
-    return r.stdout.strip()
+    return pw
 
 
-def keychain_set(slug: str, password: str) -> None:
+def keychain_set(account: str, password: str) -> None:
     # -U updates an existing item. The password is briefly visible in this process's argv;
     # acceptable on a single-user Mac, and keytool itself only ever receives it via env.
-    subprocess.run(["security", "add-generic-password", "-U", "-s", keychain_service(), "-a", slug,
-                    "-l", f"TVC upload key: {slug}", "-w", password], check=True)
+    subprocess.run(["security", "add-generic-password", "-U", "-s", keychain_service(), "-a", account,
+                    "-l", f"TVC upload key: {account}", "-w", password], check=True)
 
 
-def fingerprints(slug: str) -> dict:
-    env = {**os.environ, "TVC_STOREPASS": keychain_get(slug)}
-    out = subprocess.run(["keytool", "-list", "-v", "-keystore", keystore_path(slug), "-alias", KEY_ALIAS,
-                          "-storepass:env", "TVC_STOREPASS"], capture_output=True, text=True, env=env,
-                         check=True).stdout
+def keytool_env(slug: str) -> dict:
+    return {**os.environ, "TVC_STOREPASS": keychain_get(slug)}
+
+
+def fingerprints(slug: str, alias: str) -> dict:
+    out = subprocess.run(["keytool", "-list", "-v", "-keystore", keystore_path(slug), "-alias", alias,
+                          "-storepass:env", "TVC_STOREPASS"], capture_output=True, text=True,
+                         env=keytool_env(slug), check=True).stdout
     fp = {}
     for algo, field in (("SHA1", "uploadKeySha1"), ("SHA256", "uploadKeySha256")):
         m = re.search(rf"^\s*{algo}:\s*([0-9A-F:]+)\s*$", out, re.M)
@@ -189,50 +209,120 @@ def fingerprints(slug: str) -> dict:
     return fp
 
 
-def cmd_keys_gen(a):
-    app = load_app(a.slug)
-    ks = keystore_path(a.slug)
+def refuse_existing(slug: str) -> None:
+    ks = keystore_path(slug)
     if ks.exists():
         sys.exit(f"{ks} already exists. An upload key is for life — losing or replacing it needs a "
                  "Play Console upload-key reset. Refusing to overwrite.")
+
+
+def cmd_keys_gen(a):
+    app = load_app(a.slug)
+    refuse_existing(a.slug)
+    if app.get("signing", {}).get("uploadKeySha256"):
+        sys.exit(f"{a.slug} already has an upload key on record. If it was made elsewhere, use "
+                 f"`./tvc keys import {a.slug} --props <android>/key.properties` instead.")
+    ks = keys_dir(a.slug) / KEYSTORE_NAMES[0]
     ks.parent.mkdir(parents=True, exist_ok=True)
     os.chmod(ks.parent, 0o700)
     password = secrets.token_urlsafe(24)
     keychain_set(a.slug, password)
-    dname = shared()["android"]["certDname"]
     run(["keytool", "-genkeypair", "-keystore", ks, "-storetype", "PKCS12", "-alias", KEY_ALIAS,
-         "-keyalg", "RSA", "-keysize", "4096", "-validity", "10000", "-dname", dname,
+         "-keyalg", "RSA", "-keysize", "4096", "-validity", "10000", "-dname", shared()["android"]["certDname"],
          "-storepass:env", "TVC_STOREPASS", "-keypass:env", "TVC_STOREPASS"],
         env={**os.environ, "TVC_STOREPASS": password}, check=True, capture_output=True)
     os.chmod(ks, 0o600)
-    app.setdefault("signing", {}).update(fingerprints(a.slug))
-    app["signing"]["createdAt"] = dt.date.today().isoformat()
+    app.setdefault("signing", {}).update(fingerprints(a.slug, KEY_ALIAS), keyAlias=KEY_ALIAS,
+                                         createdAt=dt.date.today().isoformat())
     save_app(app)
+    print_key_summary(app, ks)
+
+
+def parse_props(path: Path) -> dict:
+    props = {}
+    for line in path.read_text().splitlines():
+        if "=" in line and not line.lstrip().startswith("#"):
+            k, v = line.split("=", 1)
+            props[k.strip()] = v.strip()
+    return props
+
+
+def resolve_store_file(props_path: Path, store_file: str) -> Path:
+    p = Path(store_file).expanduser()
+    if p.is_absolute():
+        return p
+    # Gradle resolves storeFile relative to android/app, where file() is called.
+    for base in (props_path.parent / "app", props_path.parent):
+        if (base / p).exists():
+            return (base / p).resolve()
+    return (props_path.parent / "app" / p).resolve()
+
+
+def cmd_keys_import(a):
+    """Bring an existing upload key (already registered with Play) under tvc management."""
+    app = load_app(a.slug)
+    refuse_existing(a.slug)
+    props_path = Path(a.props).expanduser().resolve()
+    props = parse_props(props_path)
+    missing = {"storePassword", "keyAlias", "storeFile"} - props.keys()
+    if missing:
+        sys.exit(f"{props_path} is missing {', '.join(sorted(missing))}")
+    src = Path(a.keystore).expanduser() if a.keystore else resolve_store_file(props_path, props["storeFile"])
+    if not src.exists():
+        sys.exit(f"keystore not found: {src} (pass --keystore)")
+    ext = src.suffix.lower() if src.suffix.lower() in (".jks", ".keystore", ".p12") else ".jks"
+    dest = keys_dir(a.slug) / f"upload-keystore{ext}"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    os.chmod(dest.parent, 0o700)
+    shutil.copy2(src, dest)
+    os.chmod(dest, 0o600)
+    keychain_set(a.slug, props["storePassword"])
+    if props.get("keyPassword") and props["keyPassword"] != props["storePassword"]:
+        keychain_set(f"{a.slug}:key", props["keyPassword"])
+    try:
+        fp = fingerprints(a.slug, props["keyAlias"])
+    except subprocess.CalledProcessError:
+        dest.unlink()
+        sys.exit("keytool could not open the keystore with those credentials; nothing imported")
+    signing = app.setdefault("signing", {})
+    if signing.get("uploadKeySha256") and signing["uploadKeySha256"] != fp.get("uploadKeySha256"):
+        dest.unlink()
+        sys.exit("this keystore's fingerprint differs from the one on record; refusing to import")
+    signing.update(fp, keyAlias=props["keyAlias"])
+    signing.setdefault("createdAt", dt.date.fromtimestamp(src.stat().st_mtime).isoformat())
+    save_app(app)
+    print(f"imported {src} → {dest}\n(original left in place; remove it once your backup includes {dest.parent})")
+    print_key_summary(app, dest)
+
+
+def print_key_summary(app: dict, ks: Path) -> None:
+    s = app["slug"]
     print(f"""keystore  {ks}
-password  macOS Keychain → service '{keychain_service()}', account '{a.slug}'
+alias     {key_alias(app)}
+password  macOS Keychain → service '{keychain_service()}', account '{s}'
 SHA-1     {app['signing'].get('uploadKeySha1')}
 SHA-256   {app['signing'].get('uploadKeySha256')}
 
-BACK UP {ks.parent} (e.g. to an encrypted drive / password manager). Fingerprints were written to apps/{a.slug}/app.json.
-Wire the Android build:  ./tvc keys props {a.slug} <path/to/android>""")
+BACK UP {ks.parent} (encrypted drive / password manager). Fingerprints are in apps/{s}/app.json.
+Wire the Android build:  ./tvc keys props {s} <path/to/android>""")
 
 
 def cmd_keys_show(a):
     app = load_app(a.slug)
     ks = keystore_path(a.slug)
     print(f"keystore      {ks} {'(present)' if ks.exists() else '(MISSING)'}")
-    for k in ("uploadKeySha1", "uploadKeySha256", "appSigningKeySha256", "createdAt"):
+    for k in ("keyAlias", "uploadKeySha1", "uploadKeySha256", "appSigningKeySha256", "createdAt"):
         print(f"{k:<20}{app.get('signing', {}).get(k, '—')}")
 
 
 def cmd_keys_props(a):
-    load_app(a.slug)
+    app = load_app(a.slug)
     android = Path(a.android_dir).expanduser().resolve()
     if not android.is_dir():
         sys.exit(f"{android} is not a directory")
-    pw = keychain_get(a.slug)
     out = android / "key.properties"
-    out.write_text(f"storePassword={pw}\nkeyPassword={pw}\nkeyAlias={KEY_ALIAS}\nstoreFile={keystore_path(a.slug)}\n")
+    out.write_text(f"storePassword={keychain_get(a.slug)}\nkeyPassword={keychain_get(a.slug, 'key')}\n"
+                   f"keyAlias={key_alias(app)}\nstoreFile={keystore_path(a.slug)}\n")
     os.chmod(out, 0o600)
     print(f"wrote {out} (contains the password — make sure key.properties is in that repo's .gitignore)")
     ignored = subprocess.run(["git", "-C", str(android), "check-ignore", "-q", str(out)]).returncode == 0
@@ -251,24 +341,22 @@ def cmd_keys_app_signing(a):
 
 
 def cmd_keys_pem(a):
-    load_app(a.slug)
+    app = load_app(a.slug)
     out = Path(a.out or f"{a.slug}-upload-cert.pem")
-    run(["keytool", "-export", "-rfc", "-keystore", keystore_path(a.slug), "-alias", KEY_ALIAS,
-         "-file", out, "-storepass:env", "TVC_STOREPASS"],
-        env={**os.environ, "TVC_STOREPASS": keychain_get(a.slug)}, check=True)
+    run(["keytool", "-export", "-rfc", "-keystore", keystore_path(a.slug), "-alias", key_alias(app),
+         "-file", out, "-storepass:env", "TVC_STOREPASS"], env=keytool_env(a.slug), check=True)
     print(f"wrote public certificate {out} (for Play upload-key reset requests; not secret)")
 
 
 def cmd_keys_gh_secrets(a):
-    load_app(a.slug)
+    app = load_app(a.slug)
     if not shutil.which("gh"):
         sys.exit("gh CLI not found (brew install gh && gh auth login)")
-    ks = keystore_path(a.slug)
-    pw = keychain_get(a.slug)
     values = {
-        "ANDROID_KEYSTORE_B64": base64.b64encode(ks.read_bytes()).decode(),
-        "ANDROID_KEYSTORE_PASSWORD": pw,
-        "ANDROID_KEY_ALIAS": KEY_ALIAS,
+        "ANDROID_KEYSTORE_B64": base64.b64encode(keystore_path(a.slug).read_bytes()).decode(),
+        "ANDROID_KEYSTORE_PASSWORD": keychain_get(a.slug),
+        "ANDROID_KEY_PASSWORD": keychain_get(a.slug, "key"),
+        "ANDROID_KEY_ALIAS": key_alias(app),
     }
     if a.with_play_key:
         values["PLAY_SERVICE_ACCOUNT_JSON"] = Path(service_key()).read_text()
@@ -454,6 +542,171 @@ def cmd_kpi_pull(a):
     print("commit apps/*/kpis.json and push to refresh the dashboard")
 
 
+# --- adopt existing projects ------------------------------------------------
+
+ACRONYMS = {"kyc", "ai", "ar", "vr", "ui", "id", "gps", "pdf", "qr", "sms", "otp", "upi", "tv", "io"}
+
+# pubspec dependency → (privacy flags, third-party catalog ids, data collected)
+SDK_HINTS = {
+    "firebase_auth": ({"accounts"}, ["firebase-auth"], [("Email address", "Account sign-in")]),
+    "google_sign_in": ({"accounts"}, ["google-sign-in"], [("Name and email address", "Account sign-in")]),
+    "supabase_flutter": ({"accounts"}, ["supabase"], [("Email address", "Account sign-in")]),
+    "firebase_analytics": ({"analytics"}, ["firebase-analytics"], []),
+    "firebase_crashlytics": ({"crashReporting"}, ["firebase-crashlytics"], []),
+    "sentry_flutter": ({"crashReporting"}, ["sentry"], []),
+    "google_mobile_ads": ({"ads"}, ["admob"], [("Device or other IDs", "Advertising")]),
+    "in_app_purchase": ({"purchases"}, ["google-play-billing"], [("Purchase history", "Purchases")]),
+    "purchases_flutter": ({"purchases"}, ["revenuecat", "google-play-billing"], [("Purchase history", "Purchases")]),
+    "firebase_messaging": (set(), ["firebase-cloud-messaging"], [("Device or other IDs", "Push notifications")]),
+    "firebase_storage": (set(), ["firebase-storage"], [("Photos and files you upload", "App functionality")]),
+    "cloud_firestore": (set(), ["firebase-firestore"], [("App content you create", "App functionality")]),
+    "google_mlkit_subject_segmentation": (set(), ["google-ml-kit"], []),
+}
+
+
+def kebab(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def title_case(slug: str) -> str:
+    return " ".join(w.upper() if w in ACRONYMS else w.capitalize() for w in slug.split("-"))
+
+
+def git_remote(project: Path) -> str:
+    cfg = project / ".git" / "config"
+    if not cfg.exists():
+        return ""
+    m = re.search(r'\[remote "origin"\][^\[]*?url\s*=\s*(\S+)', cfg.read_text(), re.S)
+    return m.group(1) if m else ""
+
+
+def cmd_import(a):
+    project = Path(a.project).expanduser().resolve()
+    pub = project / "pubspec.yaml"
+    gradle = next((g for g in (project / "android/app/build.gradle.kts", project / "android/app/build.gradle")
+                   if g.exists()), None)
+    if not pub.exists() or not gradle:
+        sys.exit(f"{project} needs pubspec.yaml and android/app/build.gradle(.kts)")
+    pubtext, gtext = pub.read_text(), gradle.read_text()
+    m = re.search(r'applicationId\s*=?\s*"([^"]+)"', gtext)
+    if not m:
+        sys.exit(f"no applicationId in {gradle}")
+    pkg = m.group(1)
+    slug = a.slug or kebab(project.name)
+    if not SLUG_RE.match(slug):
+        sys.exit(f"bad slug '{slug}'; pass --slug")
+    if app_dir(slug).exists():
+        sys.exit(f"apps/{slug} already exists")
+    taken = {load_app(s)["packageName"]: s for s in all_slugs()}
+    if pkg in taken:
+        sys.exit(f"package {pkg} already registered as {taken[pkg]}")
+    desc = (re.search(r"^description:\s*(.+)$", pubtext, re.M) or [None, ""])[1].strip().strip("'\"")
+    if desc.startswith("A new Flutter"):
+        desc = ""
+    name = a.name or (desc.split(" — ")[0] if " — " in desc else title_case(slug))
+    deps = set(re.findall(r"^\s{2}([a-z0-9_]+):", pubtext, re.M))
+
+    shutil.copytree(APPS / "_template", app_dir(slug))
+    for f in app_dir(slug).rglob("*"):
+        if f.is_file():
+            f.write_text(f.read_text().replace("__SLUG__", slug).replace("__NAME__", name).replace("__PACKAGE__", pkg))
+    app = load_app(slug)
+    app["description"] = desc.split(" — ", 1)[1].rstrip(".").capitalize() + "." if " — " in desc else desc
+    app["repo"] = git_remote(project)
+    app["localPath"] = str(project)
+    privacy = app["privacy"]
+    tps, data = [], []
+    for dep, (flags, ids, collected) in SDK_HINTS.items():
+        if dep in deps:
+            for fl in flags:
+                privacy[fl] = True
+            tps += [i for i in ids if i not in tps]
+            data += [c for c in collected if c not in data]
+    privacy["thirdParties"] = tps
+    privacy["dataCollected"] = [{"type": t, "purpose": p, "shared": False, "optional": False} for t, p in data]
+    save_app(app)
+
+    icon = next((p for p in (project / "assets/icon/icon.png",
+                             project / "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png") if p.exists()), None)
+    if icon:
+        shutil.copy2(icon, app_dir(slug) / "icon.png")
+    warnings = []
+    if pkg.startswith("com.example"):
+        warnings.append(f"applicationId {pkg} is rejected by Google Play — change it before the first upload "
+                        f"(suggested: {shared()['android']['packagePrefix']}.{slug.replace('-', '')})")
+    if re.search(r'release\s*\{[^}]*getByName\("debug"\)', gtext, re.S):
+        warnings.append("release build is signed with the debug key — run ./tvc keys gen, then keys props")
+    if list(project.glob("android/*.jks")) or list(project.glob("android/app/*.jks")):
+        warnings.append("a .jks keystore sits inside the project — make sure *.jks is git-ignored")
+    print(f"imported {project.name} → apps/{slug}  ({name}, {pkg})")
+    print(f"  detected SDKs: {', '.join(sorted(d for d in deps if d in SDK_HINTS)) or 'none'}")
+    print(f"  privacy draft: {', '.join(k for k in ('accounts', 'ads', 'analytics', 'crashReporting', 'purchases') if privacy[k]) or 'no personal data'} — REVIEW apps/{slug}/app.json")
+    print(f"  icon: {icon.relative_to(project) if icon else 'none found'}")
+    for w in warnings:
+        print(f"  ! {w}")
+
+
+def play_json(app: dict, *args) -> dict:
+    r = subprocess.run(play_cmd(app, *args), capture_output=True, text=True)
+    if r.returncode:
+        raise play.PlayError(r.stderr.strip() or r.stdout.strip())
+    return json.loads(r.stdout)
+
+
+def cmd_listing_pull(a):
+    app = load_app(a.slug)
+    data = play_json(app, "listing-get", "--lang", a.lang)
+    d = app_dir(a.slug) / "listing" / a.lang
+    d.mkdir(parents=True, exist_ok=True)
+    for field, fname in (("title", "title.txt"), ("shortDescription", "short.txt"), ("fullDescription", "full.txt")):
+        (d / fname).write_text((data.get(field) or "").strip() + "\n")
+    if not app.get("tagline") and data.get("shortDescription"):
+        app["tagline"] = data["shortDescription"][:80]
+    if data.get("fullDescription") and len(app.get("description", "")) < 40:
+        app["description"] = data["fullDescription"].strip()
+    save_app(app)
+    print(f"pulled {a.lang} listing → apps/{a.slug}/listing/{a.lang}/")
+
+
+TRACK_STATUS = [("production", "production"), ("beta", "open"), ("alpha", "closed"), ("internal", "internal")]
+
+
+def cmd_sync(a):
+    """Mirror Play track state into the registry: status + release history."""
+    for slug in a.slugs or all_slugs():
+        app = load_app(slug)
+        try:
+            tracks = {t["track"]: t.get("releases", []) for t in play_json(app, "tracks").get("tracks", [])}
+        except play.PlayError as e:
+            print(f"{slug}: skipped ({str(e).splitlines()[0][:120]})")
+            continue
+        live = lambda rels: [r for r in rels if r.get("status") in ("completed", "inProgress")]  # noqa: E731
+        status = next((st for tr, st in TRACK_STATUS if live(tracks.get(tr, []))), None)
+        if status is None and any(live(r) for t, r in tracks.items() if t not in dict(TRACK_STATUS)):
+            status = "closed"  # custom closed-testing tracks
+        if status and app["status"] not in ("suspended", "archived"):
+            app["status"] = status
+            save_app(app)
+        f = app_dir(slug) / "releases.json"
+        history = load_json(f) if f.exists() else []
+        seen = {(h["track"], h["versionCode"], h["status"]) for h in history}
+        now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        added = 0
+        for track, rels in tracks.items():
+            for r in rels:
+                for vc in r.get("versionCodes", []):
+                    key = (track, str(vc), r.get("status", ""))
+                    if key not in seen:
+                        notes = next((n["text"] for n in r.get("releaseNotes", [])), "")
+                        history.append({"at": now, "track": track, "versionCode": str(vc),
+                                        "status": r.get("status", ""), "notes": notes or r.get("name", "")})
+                        seen.add(key)
+                        added += 1
+        if added:
+            save_json(f, history)
+        print(f"{slug}: status {app['status']}, {added} new release record(s)")
+
+
 # --- web / deploy -----------------------------------------------------------
 
 def cmd_policy_check(a):
@@ -538,6 +791,16 @@ def main():
     s.add_argument("--tagline")
     s.set_defaults(fn=cmd_new)
 
+    s = sub.add_parser("import", help="adopt an existing Flutter/Android project into the registry")
+    s.add_argument("project", help="path to the app project")
+    s.add_argument("--slug", help="default: kebab-case of the folder name")
+    s.add_argument("--name", help="default: Title Case from pubspec description or slug")
+    s.set_defaults(fn=cmd_import)
+
+    s = sub.add_parser("sync", help="mirror Play track state into status + releases.json")
+    s.add_argument("slugs", nargs="*")
+    s.set_defaults(fn=cmd_sync)
+
     sub.add_parser("list", help="list apps").set_defaults(fn=cmd_list)
     sub.add_parser("check", help="validate registry + readiness").set_defaults(fn=cmd_check)
 
@@ -545,6 +808,11 @@ def main():
     s = k.add_parser("gen", help="generate upload keystore (password → Keychain)")
     s.add_argument("slug")
     s.set_defaults(fn=cmd_keys_gen)
+    s = k.add_parser("import", help="adopt an existing upload key (already used on Play) from key.properties")
+    s.add_argument("slug")
+    s.add_argument("--props", required=True, help="the app's android/key.properties")
+    s.add_argument("--keystore", help="keystore path if storeFile in key.properties is wrong")
+    s.set_defaults(fn=cmd_keys_import)
     s = k.add_parser("show", help="show keystore location + fingerprints")
     s.add_argument("slug")
     s.set_defaults(fn=cmd_keys_show)
@@ -583,6 +851,10 @@ def main():
     s.set_defaults(fn=cmd_release)
 
     lp = sub.add_parser("listing", help="store listing").add_subparsers(dest="listing_cmd", required=True)
+    s = lp.add_parser("pull", help="pull the Play listing into apps/<slug>/listing/<lang>/")
+    s.add_argument("slug")
+    s.add_argument("--lang", default="en-US")
+    s.set_defaults(fn=cmd_listing_pull)
     s = lp.add_parser("push", help="push apps/<slug>/listing/<lang>/*.txt + contact details")
     s.add_argument("slug")
     s.add_argument("--lang", default="en-US")

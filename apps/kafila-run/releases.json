@@ -1,0 +1,16 @@
+[
+  {
+    "at": "2026-10-20T10:33:52+00:00",
+    "track": "alpha",
+    "versionCode": "2",
+    "status": "draft",
+    "notes": "New street visuals, drawn characters, tap controls and gameplay fixes."
+  },
+  {
+    "at": "2026-10-20T10:33:52+00:00",
+    "track": "internal",
+    "versionCode": "2",
+    "status": "completed",
+    "notes": "New street visuals, drawn characters, tap controls and gameplay fixes."
+  }
+]

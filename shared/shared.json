@@ -76,6 +76,31 @@
       "name": "Sentry",
       "purpose": "Error monitoring",
       "policyUrl": "https://sentry.io/privacy/"
+    },
+    "google-sign-in": {
+      "name": "Google Sign-In",
+      "purpose": "Signing in with your Google account",
+      "policyUrl": "https://policies.google.com/privacy"
+    },
+    "firebase-cloud-messaging": {
+      "name": "Firebase Cloud Messaging",
+      "purpose": "Delivering push notifications",
+      "policyUrl": "https://firebase.google.com/support/privacy"
+    },
+    "firebase-storage": {
+      "name": "Cloud Storage for Firebase",
+      "purpose": "Storing files you upload",
+      "policyUrl": "https://firebase.google.com/support/privacy"
+    },
+    "firebase-firestore": {
+      "name": "Cloud Firestore",
+      "purpose": "Storing and syncing app data",
+      "policyUrl": "https://firebase.google.com/support/privacy"
+    },
+    "google-ml-kit": {
+      "name": "Google ML Kit",
+      "purpose": "On-device image processing (images are not uploaded)",
+      "policyUrl": "https://developers.google.com/ml-kit/terms"
     }
   }
 }

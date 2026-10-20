@@ -53,7 +53,11 @@ export const sharedSchema = z.object({
 
 export const appSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-  name: z.string().min(1).max(30),
+  name: z
+    .string()
+    .min(1)
+    .max(30)
+    .regex(/^([A-Z0-9][A-Za-z0-9'&+.]*)( [A-Z0-9][A-Za-z0-9'&+.]*)*$/, 'Title Case, e.g. "Kafila Run"'),
   packageName: z.string().regex(/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/),
   status: z.enum(STATUSES),
   tagline: z.string().max(80).default(""),
@@ -61,6 +65,7 @@ export const appSchema = z.object({
   category: z.string().default(""),
   platforms: z.array(z.enum(["android", "ios", "web"])).default(["android"]),
   repo: z.string().default(""),
+  localPath: z.string().default(""),
   privacy: z.object({
     accounts: z.boolean().default(false),
     ads: z.boolean().default(false),
@@ -83,6 +88,7 @@ export const appSchema = z.object({
   }),
   signing: z
     .object({
+      keyAlias: z.string().optional(),
       uploadKeySha1: sha.optional(),
       uploadKeySha256: sha.optional(),
       appSigningKeySha256: sha.optional(),

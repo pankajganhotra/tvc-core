@@ -44,6 +44,29 @@ generated policy reviewed for your situation; set `developer.address` and
 git commit -am "add habit-tracker" && git push   # Vercel publishes the policy pages
 ```
 
+### Adopt an existing project
+
+```sh
+./tvc import ~/Projects/my_app --name "My App"     # reads pubspec + gradle, keeps the existing applicationId
+./tvc keys import my-app --props ~/Projects/my_app/android/key.properties   # existing upload key → ~/.tvc + Keychain
+./tvc listing pull my-app && ./tvc sync my-app     # store text + track status/releases from Play
+```
+
+`import` drafts the privacy flags from the SDKs it finds (Firebase, Ads, billing, …) — always
+review `privacy` in `app.json`, especially for apps that upload data to your own backend.
+Never regenerate a key for an app already on Play; `keys import` checks the fingerprint.
+
+### Naming convention
+
+| Thing | Casing | Example |
+| --- | --- | --- |
+| Folder / slug / URL | kebab-case | `kafila-run`, `settle-up` |
+| Display name (Play title, launcher label, site) | Title Case, acronyms upper | `Kafila Run`, `KYC Track` |
+| New applicationIds | lowercase reverse domain | `in.co.thevibecoder.habittracker` |
+
+`./tvc check` rejects names that aren't Title Case. Existing published applicationIds stay
+as they are (they can never change).
+
 Then in the Play Console web UI (the API cannot do these): **Create app**, paste the privacy
 and deletion URLs under *App content*, fill the content rating / target audience / data
 safety forms, and upload the **first** AAB by hand. Everything after that runs through `tvc`

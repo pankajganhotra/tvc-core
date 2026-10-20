@@ -4,7 +4,8 @@ import { getPublicApps, getShared } from "@/lib/registry";
 
 export default function Home() {
   const { developer } = getShared();
-  const apps = getPublicApps().filter((a) => a.status !== "idea");
+  // Only apps already on a Play track are listed; in-development apps still get policy pages.
+  const apps = getPublicApps().filter((a) => ["internal", "closed", "open", "production"].includes(a.status));
 
   return (
     <>

@@ -55,6 +55,9 @@ on:
         required: true
       ANDROID_KEY_ALIAS:
         required: true
+      ANDROID_KEY_PASSWORD:
+        description: only if it differs from the keystore password
+        required: false
       PLAY_SERVICE_ACCOUNT_JSON:
         required: false
       INFRA_REPO_TOKEN:
@@ -99,11 +102,13 @@ jobs:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           umask 077
-          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload-keystore.p12"
+          # JKS or PKCS12 both work: the JDK detects the keystore type from its contents.
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload-keystore"
           printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=%s\n' \
-            "$KS_PASS" "$KS_PASS" "$KS_ALIAS" "$RUNNER_TEMP/upload-keystore.p12" > android/key.properties
+            "$KS_PASS" "${KEY_PASS:-$KS_PASS}" "$KS_ALIAS" "$RUNNER_TEMP/upload-keystore" > android/key.properties
 
       - name: Build AAB (Flutter)
         if: inputs.framework == 'flutter'
@@ -144,4 +149,4 @@ jobs:
 
       - name: Clean up secrets
         if: always()
-        run: rm -f "$RUNNER_TEMP/upload-keystore.p12" "$RUNNER_TEMP/play.json" android/key.properties
+        run: rm -f "$RUNNER_TEMP/upload-keystore" "$RUNNER_TEMP/play.json" android/key.properties

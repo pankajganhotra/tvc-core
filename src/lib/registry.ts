@@ -114,6 +114,7 @@ export function thirdPartiesFor(app: App) {
 export function readiness(app: App) {
   const live = ["internal", "closed", "open", "production"].includes(app.status);
   return [
+    { label: "Publishable package id (not com.example)", ok: !app.packageName.startsWith("com.example") },
     { label: "Upload key fingerprint recorded", ok: !!app.signing.uploadKeySha256 },
     {
       label: "App signing key SHA-256 (for App Links)",

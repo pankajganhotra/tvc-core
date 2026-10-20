@@ -1,0 +1,65 @@
+{
+  "slug": "settle-up",
+  "name": "Settle Up",
+  "packageName": "com.settle.up",
+  "status": "development",
+  "tagline": "Split expenses and settle up with friends",
+  "description": "Split expenses and settle balances with friends and groups.",
+  "category": "",
+  "platforms": [
+    "android"
+  ],
+  "repo": "",
+  "privacy": {
+    "accounts": true,
+    "ads": false,
+    "analytics": false,
+    "crashReporting": false,
+    "purchases": false,
+    "childDirected": false,
+    "dataCollected": [
+      {
+        "type": "Email address",
+        "purpose": "Account sign-in",
+        "shared": false,
+        "optional": false
+      },
+      {
+        "type": "Device or other IDs",
+        "purpose": "Push notifications",
+        "shared": false,
+        "optional": false
+      },
+      {
+        "type": "App content you create",
+        "purpose": "App functionality",
+        "shared": false,
+        "optional": false
+      }
+    ],
+    "thirdParties": [
+      "firebase-auth",
+      "firebase-cloud-messaging",
+      "firebase-firestore"
+    ],
+    "extra": ""
+  },
+  "signing": {
+    "uploadKeySha1": "4B:03:15:15:44:74:78:AD:7D:3F:EE:67:3D:D6:21:60:D1:18:78:DF",
+    "uploadKeySha256": "21:41:DE:CD:72:5B:F7:2E:67:25:50:5F:79:3B:E6:4B:08:E9:DC:03:BC:20:FD:C0:84:E9:28:FB:A7:7E:48:A6",
+    "keyAlias": "settleup",
+    "createdAt": "2026-04-30"
+  },
+  "appLinks": false,
+  "web": {
+    "subdomain": false,
+    "vercelProject": "",
+    "url": ""
+  },
+  "kpiTargets": {
+    "rating": 4.3,
+    "crashRate": 0.0109,
+    "anrRate": 0.0047
+  },
+  "localPath": "/Users/home/Projects/settle_up"
+}

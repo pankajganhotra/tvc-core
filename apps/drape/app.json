@@ -1,0 +1,52 @@
+{
+  "slug": "drape",
+  "name": "Drape",
+  "packageName": "app.drape.stylist",
+  "status": "development",
+  "tagline": "Your AI wardrobe stylist",
+  "description": "",
+  "category": "",
+  "platforms": [
+    "android"
+  ],
+  "repo": "",
+  "privacy": {
+    "accounts": false,
+    "ads": false,
+    "analytics": false,
+    "crashReporting": false,
+    "purchases": false,
+    "childDirected": false,
+    "dataCollected": [
+      {
+        "type": "Photos of clothing you scan",
+        "purpose": "Identifying garments and styling suggestions",
+        "shared": false,
+        "optional": false
+      },
+      {
+        "type": "Anonymous device identifier",
+        "purpose": "Rate limiting and abuse prevention",
+        "shared": false,
+        "optional": false
+      }
+    ],
+    "thirdParties": [
+      "google-ml-kit"
+    ],
+    "extra": "Photos you scan are first cut out on your device with Google ML Kit, then sent over an encrypted connection to our image-analysis service to recognise each garment. They are processed to return results and are not used to identify you."
+  },
+  "signing": {},
+  "appLinks": false,
+  "web": {
+    "subdomain": false,
+    "vercelProject": "",
+    "url": ""
+  },
+  "kpiTargets": {
+    "rating": 4.3,
+    "crashRate": 0.0109,
+    "anrRate": 0.0047
+  },
+  "localPath": "/Users/home/Projects/wardrobe-stylist"
+}

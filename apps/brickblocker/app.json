@@ -1,0 +1,37 @@
+{
+  "slug": "brickblocker",
+  "name": "Brick Blocker",
+  "packageName": "in.co.thevibecoder.brickblocker",
+  "status": "idea",
+  "tagline": "Classic brick breaker, built with Flame",
+  "description": "A brick breaker game built with Flutter and Flame.",
+  "category": "Game",
+  "platforms": [
+    "android"
+  ],
+  "repo": "",
+  "privacy": {
+    "accounts": false,
+    "ads": false,
+    "analytics": false,
+    "crashReporting": false,
+    "purchases": false,
+    "childDirected": false,
+    "dataCollected": [],
+    "thirdParties": [],
+    "extra": ""
+  },
+  "signing": {},
+  "appLinks": false,
+  "web": {
+    "subdomain": false,
+    "vercelProject": "",
+    "url": ""
+  },
+  "kpiTargets": {
+    "rating": 4.3,
+    "crashRate": 0.0109,
+    "anrRate": 0.0047
+  },
+  "localPath": "/Users/home/Projects/brickblocker/brickblocker"
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "kyc-track",
+  "name": "KYC Track",
+  "packageName": "com.example.kyc_track",
+  "status": "development",
+  "tagline": "Track KYC documents and verification status",
+  "description": "",
+  "category": "",
+  "platforms": [
+    "android"
+  ],
+  "repo": "",
+  "privacy": {
+    "accounts": true,
+    "ads": false,
+    "analytics": false,
+    "crashReporting": false,
+    "purchases": false,
+    "childDirected": false,
+    "dataCollected": [
+      {
+        "type": "Email address",
+        "purpose": "Account sign-in",
+        "shared": false,
+        "optional": false
+      },
+      {
+        "type": "Name and email address",
+        "purpose": "Account sign-in",
+        "shared": false,
+        "optional": false
+      },
+      {
+        "type": "Photos and files you upload",
+        "purpose": "App functionality",
+        "shared": false,
+        "optional": false
+      },
+      {
+        "type": "App content you create",
+        "purpose": "App functionality",
+        "shared": false,
+        "optional": false
+      }
+    ],
+    "thirdParties": [
+      "firebase-auth",
+      "google-sign-in",
+      "firebase-storage",
+      "firebase-firestore"
+    ],
+    "extra": ""
+  },
+  "signing": {},
+  "appLinks": false,
+  "web": {
+    "subdomain": false,
+    "vercelProject": "",
+    "url": ""
+  },
+  "kpiTargets": {
+    "rating": 4.3,
+    "crashRate": 0.0109,
+    "anrRate": 0.0047
+  },
+  "localPath": "/Users/home/Projects/kyc_track"
+}
