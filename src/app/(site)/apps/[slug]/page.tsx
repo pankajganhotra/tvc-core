@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AppIcon, STATUS_LABEL } from "@/components/app-icon";
-import { appUrls, getApp, playStoreUrl, supportEmail } from "@/lib/registry";
+import { appUrls, getApp, onPlay, playStoreUrl, playTestingUrl, supportEmail } from "@/lib/registry";
 import { appStaticParams, loadApp } from "./shared";
 
 export const dynamicParams = false;
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/apps/[slug]">): P
 export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
   const app = await loadApp(params);
   const urls = appUrls(app);
-  const onPlay = ["open", "production"].includes(app.status);
+  const testing = onPlay(app) && app.status !== "production";
 
   return (
     <>
@@ -33,10 +33,20 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
       )}
 
       <div className="mt-8 flex flex-wrap gap-3">
-        {onPlay && app.platforms.includes("android") && (
-          <a href={playStoreUrl(app)} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-background">
+        {app.status === "production" && (
+          <a href={playStoreUrl(app)} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white">
             Get it on Google Play
           </a>
+        )}
+        {testing && (
+          <>
+            <a href={playTestingUrl(app)} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white">
+              Join the test on Google Play
+            </a>
+            <a href={playStoreUrl(app)} className="rounded-lg border border-line px-4 py-2 text-sm">
+              Open in Google Play
+            </a>
+          </>
         )}
         {app.web.url && (
           <a href={app.web.url} className="rounded-lg border border-line px-4 py-2 text-sm">

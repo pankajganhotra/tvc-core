@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AppIcon } from "@/components/app-icon";
 import { Wordmark } from "@/components/wordmark";
 import { engagements, founder, process, proof, services, work } from "@/content/studio";
-import { appUrls, getPublicApps, getShared, playStoreUrl, playTestingUrl } from "@/lib/registry";
+import { appUrls, getPublicApps, getShared, onPlay, playStoreUrl, playTestingUrl } from "@/lib/registry";
 import type { App } from "@/lib/schema";
 
 const wrap = "mx-auto w-full max-w-[1200px] px-4 sm:px-8";
@@ -21,7 +21,7 @@ const STAGE: Record<App["status"], { label: string; tone: string }> = {
 const ORDER: App["status"][] = ["production", "open", "closed", "internal", "development", "idea", "suspended"];
 
 export default function Home() {
-  const { developer, testers } = getShared();
+  const { developer } = getShared();
   const mail = (subject: string) => `mailto:${developer.supportEmail}?subject=${encodeURIComponent(subject)}`;
   const apps = [...getPublicApps()].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
   const chips = [
@@ -162,27 +162,12 @@ export default function Home() {
         {/* Apps */}
         <section id="apps" className="scroll-mt-20 py-24">
           <div className={wrap}>
-            <div className="grid gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <h2 className={h2}>From our studio.</h2>
-                <p className="mt-4 max-w-[52ch] leading-7 text-muted">
-                  Apps we design, build and publish ourselves. Each one is signed, listed and released through the same
-                  pipeline we set up for clients.
-                </p>
-              </div>
-              <div className="rounded-[24px] bg-navy p-6 text-navy-text lg:col-span-5">
-                <p className="text-lg font-semibold">Try our apps before anyone else</p>
-                <p className="mt-2 text-sm leading-6 text-navy-muted">
-                  Join the TVC testers group and we&rsquo;ll add you to the test of every app we put on Google Play.
-                </p>
-                <a
-                  href={testers.joinUrl}
-                  className="mt-5 inline-block rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-white hover:text-navy"
-                >
-                  Join the TVC testers group
-                </a>
-              </div>
-            </div>
+            <h2 className={h2}>From our studio.</h2>
+            <p className="mt-4 max-w-[60ch] leading-7 text-muted">
+              Apps we design, build and publish ourselves. Each one is signed, listed and released through the same
+              pipeline we set up for clients. Apps in testing open their Google Play test page — join, then install
+              from the store.
+            </p>
 
             <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {apps.map((app) => {
@@ -200,13 +185,11 @@ export default function Home() {
                       {app.status === "production" && (
                         <a href={playStoreUrl(app)} className="font-medium text-accent hover:underline">Get it on Google Play</a>
                       )}
-                      {["closed", "open"].includes(app.status) && (
-                        <a href={playTestingUrl(app)} className="font-medium text-accent hover:underline">Opt in to the test</a>
-                      )}
-                      {["internal", "development", "idea"].includes(app.status) && (
-                        <a href={testers.joinUrl} className="font-medium text-accent hover:underline">
-                          {app.status === "internal" ? "Join to test" : "Get notified"}
-                        </a>
+                      {onPlay(app) && app.status !== "production" && (
+                        <>
+                          <a href={playTestingUrl(app)} className="font-medium text-accent hover:underline">Join the test</a>
+                          <a href={playStoreUrl(app)} className="hover:text-accent">Google Play</a>
+                        </>
                       )}
                       <Link href={urls.page} className="hover:text-accent">Details</Link>
                       <Link href={urls.privacy} className="text-muted hover:text-accent">Privacy</Link>
@@ -301,7 +284,6 @@ export default function Home() {
           <Wordmark invert />
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/privacy" className="hover:text-navy-text">Privacy</Link>
-            <a href={testers.joinUrl} className="hover:text-navy-text">Testers group</a>
             <span>© {new Date().getFullYear()} {developer.displayName}</span>
           </div>
         </div>

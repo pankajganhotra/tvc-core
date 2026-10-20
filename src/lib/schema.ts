@@ -68,6 +68,8 @@ export const appSchema = z.object({
   platforms: z.array(z.enum(["android", "ios", "web"])).default(["android"]),
   repo: z.string().default(""),
   localPath: z.string().default(""),
+  // Play Console → Test and release → Internal testing → Testers → "Copy link".
+  testUrl: z.url().optional(),
   privacy: z.object({
     accounts: z.boolean().default(false),
     ads: z.boolean().default(false),

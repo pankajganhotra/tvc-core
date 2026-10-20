@@ -81,9 +81,14 @@ export function supportEmail(): string {
   return getShared().developer.supportEmail;
 }
 
-/** Play's opt-in page for a testing track; works once the group is added to that track. */
+/** Apps with a build on any Play track (testers can open the store page once opted in). */
+export function onPlay(app: App): boolean {
+  return ["internal", "closed", "open", "production"].includes(app.status);
+}
+
+/** Opt-in link for testers: the copied Play Console link if set, else Play's standard opt-in URL. */
 export function playTestingUrl(app: App): string {
-  return `https://play.google.com/apps/testing/${app.packageName}`;
+  return app.testUrl ?? `https://play.google.com/apps/testing/${app.packageName}`;
 }
 
 export function playStoreUrl(app: App): string {
