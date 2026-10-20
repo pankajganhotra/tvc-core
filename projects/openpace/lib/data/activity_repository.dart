@@ -48,44 +48,49 @@ class ActivityRepository {
 
   Future<String> start(Sport sport, DateTime startedAt) async {
     final id = _uuid.v4();
-    await _db.into(_db.activities).insert(ActivitiesCompanion.insert(
-          id: id,
-          sport: sport.name,
-          startedAt: BigInt.from(startedAt.toUtc().millisecondsSinceEpoch),
-        ));
+    await _db
+        .into(_db.activities)
+        .insert(
+          ActivitiesCompanion.insert(
+            id: id,
+            sport: sport.name,
+            startedAt: BigInt.from(startedAt.toUtc().millisecondsSinceEpoch),
+          ),
+        );
     return id;
   }
 
+  /// Single INSERT ... SELECT: seq is computed atomically per activity.
   Future<void> appendPoint(String id, TrackPoint p) {
-    return _db.transaction(() async {
-      final maxSeq = _db.points.seq.max();
-      final row = await (_db.selectOnly(_db.points)
-            ..addColumns([maxSeq])
-            ..where(_db.points.activityId.equals(id)))
-          .getSingle();
-      final next = (row.read(maxSeq) ?? -1) + 1;
-      await _db.into(_db.points).insert(PointsCompanion.insert(
-            activityId: id,
-            seq: next,
-            timeMs: BigInt.from(p.timeMs),
-            lat: p.lat,
-            lng: p.lng,
-            altitude: Value(p.altitude),
-            accuracy: p.accuracy,
-            speed: Value(p.speed),
-          ));
-    });
+    return _db.customInsert(
+      'INSERT INTO points (activity_id, seq, time_ms, lat, lng, altitude, '
+      'accuracy, speed) '
+      'SELECT ?1, COALESCE(MAX(seq), -1) + 1, ?2, ?3, ?4, ?5, ?6, ?7 '
+      'FROM points WHERE activity_id = ?1',
+      variables: [
+        Variable<String>(id),
+        Variable<int>(p.timeMs),
+        Variable<double>(p.lat),
+        Variable<double>(p.lng),
+        Variable<double>(p.altitude),
+        Variable<double>(p.accuracy),
+        Variable<double>(p.speed),
+      ],
+      updates: {_db.points},
+    );
   }
 
   Future<ActivitySummary> finish(String id, {String? title}) async {
-    final row = await (_db.select(_db.activities)
-          ..where((a) => a.id.equals(id)))
-        .getSingle();
+    final row = await (_db.select(
+      _db.activities,
+    )..where((a) => a.id.equals(id))).getSingle();
     final sport = Sport.values.byName(row.sport);
     final filtered = filterTrack(await points(id), sport);
     final stats = computeStats(filtered);
-    final started =
-        DateTime.fromMillisecondsSinceEpoch(row.startedAt.toInt(), isUtc: true);
+    final started = DateTime.fromMillisecondsSinceEpoch(
+      row.startedAt.toInt(),
+      isUtc: true,
+    );
     final endMs = filtered.isNotEmpty
         ? filtered.last.timeMs
         : DateTime.now().toUtc().millisecondsSinceEpoch;
@@ -105,11 +110,12 @@ class ActivityRepository {
   }
 
   Future<ActivitySummary?> unfinished() async {
-    final rows = await (_db.select(_db.activities)
-          ..where((a) => a.endedAt.isNull())
-          ..orderBy([(a) => OrderingTerm.desc(a.startedAt)])
-          ..limit(1))
-        .get();
+    final rows =
+        await (_db.select(_db.activities)
+              ..where((a) => a.endedAt.isNull())
+              ..orderBy([(a) => OrderingTerm.desc(a.startedAt)])
+              ..limit(1))
+            .get();
     return rows.isEmpty ? null : _map(rows.first);
   }
 
@@ -122,10 +128,11 @@ class ActivityRepository {
   }
 
   Future<List<TrackPoint>> points(String id) async {
-    final rows = await (_db.select(_db.points)
-          ..where((p) => p.activityId.equals(id))
-          ..orderBy([(p) => OrderingTerm.asc(p.seq)]))
-        .get();
+    final rows =
+        await (_db.select(_db.points)
+              ..where((p) => p.activityId.equals(id))
+              ..orderBy([(p) => OrderingTerm.asc(p.seq)]))
+            .get();
     return [
       for (final r in rows)
         TrackPoint(
@@ -135,58 +142,71 @@ class ActivityRepository {
           altitude: r.altitude,
           accuracy: r.accuracy,
           speed: r.speed,
-        )
+        ),
     ];
   }
 
   Future<void> delete(String id) {
     return _db.transaction(() async {
-      await (_db.delete(_db.points)..where((p) => p.activityId.equals(id)))
-          .go();
+      await (_db.delete(
+        _db.points,
+      )..where((p) => p.activityId.equals(id))).go();
       await (_db.delete(_db.activities)..where((a) => a.id.equals(id))).go();
     });
   }
 
   Future<void> setSyncState(String id, SyncState s) async {
-    await (_db.update(_db.activities)..where((a) => a.id.equals(id)))
-        .write(ActivitiesCompanion(syncState: Value(s.name)));
+    await (_db.update(_db.activities)..where((a) => a.id.equals(id))).write(
+      ActivitiesCompanion(syncState: Value(s.name)),
+    );
   }
 
-  /// Finished activities not yet synced (local or failed).
+  /// Finished activities still needing upload: local, failed, or uploading.
+  /// `uploading` is included so a row orphaned by a crash mid-upload retries;
+  /// uploads are idempotent per activity id, so a retry cannot duplicate.
   Future<List<ActivitySummary>> pendingSync() async {
-    final rows = await (_db.select(_db.activities)
-          ..where((a) =>
-              a.endedAt.isNotNull() &
-              a.syncState.isIn([SyncState.local.name, SyncState.failed.name]))
-          ..orderBy([(a) => OrderingTerm.asc(a.startedAt)]))
-        .get();
+    final rows =
+        await (_db.select(_db.activities)
+              ..where(
+                (a) =>
+                    a.endedAt.isNotNull() &
+                    a.syncState.isIn([
+                      SyncState.local.name,
+                      SyncState.failed.name,
+                      SyncState.uploading.name,
+                    ]),
+              )
+              ..orderBy([(a) => OrderingTerm.asc(a.startedAt)]))
+            .get();
     return rows.map(_map).toList();
   }
 
-  Future<ActivitySummary> _byId(String id) async => _map(await (_db
-          .select(_db.activities)
-        ..where((a) => a.id.equals(id)))
-      .getSingle());
+  Future<ActivitySummary> _byId(String id) async => _map(
+    await (_db.select(
+      _db.activities,
+    )..where((a) => a.id.equals(id))).getSingle(),
+  );
 
   ActivitySummary _map(Activity r) => ActivitySummary(
-        id: r.id,
-        sport: Sport.values.byName(r.sport),
-        startedAt:
-            DateTime.fromMillisecondsSinceEpoch(r.startedAt.toInt(), isUtc: true),
-        endedAt: r.endedAt == null
-            ? null
-            : DateTime.fromMillisecondsSinceEpoch(r.endedAt!.toInt(),
-                isUtc: true),
-        movingSeconds: r.movingSeconds,
-        elapsedSeconds: r.elapsedSeconds,
-        distanceMeters: r.distanceMeters,
-        elevationGainMeters: r.elevationGainMeters,
-        avgSpeedMps: r.avgSpeedMps,
-        maxSpeedMps: r.maxSpeedMps,
-        title: r.title,
-        notes: r.notes,
-        syncState: SyncState.values.byName(r.syncState),
-      );
+    id: r.id,
+    sport: Sport.values.byName(r.sport),
+    startedAt: DateTime.fromMillisecondsSinceEpoch(
+      r.startedAt.toInt(),
+      isUtc: true,
+    ),
+    endedAt: r.endedAt == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(r.endedAt!.toInt(), isUtc: true),
+    movingSeconds: r.movingSeconds,
+    elapsedSeconds: r.elapsedSeconds,
+    distanceMeters: r.distanceMeters,
+    elevationGainMeters: r.elevationGainMeters,
+    avgSpeedMps: r.avgSpeedMps,
+    maxSpeedMps: r.maxSpeedMps,
+    title: r.title,
+    notes: r.notes,
+    syncState: SyncState.values.byName(r.syncState),
+  );
 }
 
 String _defaultTitle(Sport sport, DateTime startedAtUtc) {
@@ -194,10 +214,10 @@ String _defaultTitle(Sport sport, DateTime startedAtUtc) {
   final part = h >= 5 && h <= 11
       ? 'Morning'
       : h >= 12 && h <= 16
-          ? 'Afternoon'
-          : h >= 17 && h <= 20
-              ? 'Evening'
-              : 'Night';
+      ? 'Afternoon'
+      : h >= 17 && h <= 20
+      ? 'Evening'
+      : 'Night';
   final noun = switch (sport) {
     Sport.run => 'Run',
     Sport.ride => 'Ride',

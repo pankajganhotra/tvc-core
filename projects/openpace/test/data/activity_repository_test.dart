@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show OrderingTerm;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:openpace/data/activity_repository.dart';
@@ -5,13 +6,13 @@ import 'package:openpace/data/db.dart';
 import 'package:openpace/domain/track_point.dart';
 
 TrackPoint pt(int i) => TrackPoint(
-      timeMs: 1000000 + i * 5000,
-      lat: 12.9 + i * 0.0003,
-      lng: 77.6,
-      altitude: 900,
-      accuracy: 5,
-      speed: 3,
-    );
+  timeMs: 1000000 + i * 5000,
+  lat: 12.9 + i * 0.0003,
+  lng: 77.6,
+  altitude: 900,
+  accuracy: 5,
+  speed: 3,
+);
 
 void main() {
   late AppDatabase db;
@@ -91,4 +92,36 @@ void main() {
     await repo.setSyncState(id, SyncState.failed);
     expect((await repo.pendingSync()).map((e) => e.id), [id]);
   });
+
+  test('appendPoint seq 0,1,2 per activity when interleaved', () async {
+    final a = await repo.start(Sport.run, DateTime.utc(2026, 1, 1));
+    final b = await repo.start(Sport.run, DateTime.utc(2026, 1, 2));
+    for (var i = 0; i < 3; i++) {
+      await repo.appendPoint(a, pt(i));
+      await repo.appendPoint(b, pt(i + 10));
+    }
+    for (final id in [a, b]) {
+      final rows =
+          await (db.select(db.points)
+                ..where((p) => p.activityId.equals(id))
+                ..orderBy([(p) => OrderingTerm.asc(p.seq)]))
+              .get();
+      expect(rows.map((r) => r.seq), [0, 1, 2]);
+    }
+    expect((await repo.points(b)).first, pt(10));
+  });
+
+  test(
+    'pendingSync includes uploading, excludes unfinished and synced',
+    () async {
+      final up = await repo.start(Sport.run, DateTime.utc(2026, 1, 1));
+      final sy = await repo.start(Sport.run, DateTime.utc(2026, 1, 2));
+      await repo.start(Sport.run, DateTime.utc(2026, 1, 3)); // unfinished
+      await repo.finish(up);
+      await repo.finish(sy);
+      await repo.setSyncState(up, SyncState.uploading);
+      await repo.setSyncState(sy, SyncState.synced);
+      expect((await repo.pendingSync()).map((e) => e.id), [up]);
+    },
+  );
 }
