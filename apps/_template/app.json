@@ -1,0 +1,26 @@
+{
+  "slug": "__SLUG__",
+  "name": "__NAME__",
+  "packageName": "__PACKAGE__",
+  "status": "development",
+  "tagline": "",
+  "description": "",
+  "category": "",
+  "platforms": ["android"],
+  "repo": "",
+  "privacy": {
+    "accounts": false,
+    "ads": false,
+    "analytics": false,
+    "crashReporting": false,
+    "purchases": false,
+    "childDirected": false,
+    "dataCollected": [],
+    "thirdParties": [],
+    "extra": ""
+  },
+  "signing": {},
+  "appLinks": false,
+  "web": { "subdomain": false, "vercelProject": "", "url": "" },
+  "kpiTargets": { "rating": 4.3, "crashRate": 0.0109, "anrRate": 0.0047 }
+}

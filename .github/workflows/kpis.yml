@@ -1,0 +1,38 @@
+# Daily KPI refresh: pull reviews, vitals and installs for every released app, commit
+# apps/*/kpis.json, and the push to main redeploys the admin dashboard via Vercel.
+# Needs repo secret TVC_PLAY_SERVICE_ACCOUNT_JSON (the service-account key JSON).
+name: KPIs
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kpis
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Pull KPIs
+        env:
+          SA_JSON: ${{ secrets.TVC_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$SA_JSON" ]; then echo "::warning::TVC_PLAY_SERVICE_ACCOUNT_JSON not set; skipping"; exit 0; fi
+          umask 077
+          printf '%s' "$SA_JSON" > "$RUNNER_TEMP/play.json"
+          PLAY_SERVICE_ACCOUNT_JSON="$RUNNER_TEMP/play.json" ./tvc kpi pull
+      - name: Commit changes
+        run: |
+          git add apps/*/kpis.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no KPI changes"; exit 0; fi
+          git -c user.name="tvc-bot" -c user.email="support@thevibecoder.co.in" commit -m "chore(kpi): daily refresh"
+          git push

@@ -1,0 +1,48 @@
+# Gate for every PR and push. Deploys themselves come from the Vercel Git integration
+# (preview per PR, production on main), which runs `pnpm check && pnpm build` as well.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Validate app registry
+        run: pnpm check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Compile CLI
+        run: python -m py_compile tools/tvc.py tools/play.py
+      - name: CLI smoke test
+        run: |
+          ./tvc --help > /dev/null
+          ./tvc list
+      - name: No secrets committed
+        run: |
+          if git ls-files | grep -E '\.(jks|keystore|p12|pem)$|key\.properties$|service-account.*\.json$'; then
+            echo "::error::signing keys or service-account files must never be committed"; exit 1
+          fi

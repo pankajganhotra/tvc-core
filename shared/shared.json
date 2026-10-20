@@ -1,0 +1,81 @@
+{
+  "$comment": "All contact/support/privacy email uses developer.supportEmail. Shared resources for every TVC app. Apps inherit these and can override per app in apps/<slug>/app.json. No secrets here: keys live in ~/.tvc and the macOS Keychain.",
+  "developer": {
+    "name": "TheVibeCoder",
+    "shortName": "TVC",
+    "displayName": "TVC - TheVibeCoder",
+    "domain": "thevibecoder.co.in",
+    "website": "https://www.thevibecoder.co.in",
+    "supportEmail": "support@thevibecoder.co.in",
+    "address": "",
+    "governingLaw": ""
+  },
+  "android": {
+    "packagePrefix": "in.co.thevibecoder",
+    "keysDir": "~/.tvc/keys",
+    "keychainService": "tvc-android-signing",
+    "certDname": "CN=TheVibeCoder, OU=TVC, O=TheVibeCoder"
+  },
+  "playConsole": {
+    "developerId": "",
+    "serviceAccountKey": "~/.tvc/play-service-account.json",
+    "statsBucket": "",
+    "defaultTrack": "internal",
+    "testerGroups": []
+  },
+  "ads": {
+    "admobPublisherId": ""
+  },
+  "policy": {
+    "effectiveDate": "2026-10-20",
+    "minimumAge": 13,
+    "deletionResponseDays": 30
+  },
+  "thirdParties": {
+    "google-play-services": {
+      "name": "Google Play Services",
+      "purpose": "App distribution, updates and core Android services",
+      "policyUrl": "https://policies.google.com/privacy"
+    },
+    "firebase-analytics": {
+      "name": "Google Analytics for Firebase",
+      "purpose": "Anonymous usage analytics",
+      "policyUrl": "https://firebase.google.com/support/privacy"
+    },
+    "firebase-crashlytics": {
+      "name": "Firebase Crashlytics",
+      "purpose": "Crash reports and diagnostics",
+      "policyUrl": "https://firebase.google.com/support/privacy"
+    },
+    "firebase-auth": {
+      "name": "Firebase Authentication",
+      "purpose": "Account sign-in",
+      "policyUrl": "https://firebase.google.com/support/privacy"
+    },
+    "admob": {
+      "name": "Google AdMob",
+      "purpose": "Serving ads, which may use the advertising ID",
+      "policyUrl": "https://policies.google.com/technologies/ads"
+    },
+    "google-play-billing": {
+      "name": "Google Play Billing",
+      "purpose": "Processing in-app purchases and subscriptions",
+      "policyUrl": "https://policies.google.com/privacy"
+    },
+    "revenuecat": {
+      "name": "RevenueCat",
+      "purpose": "Managing purchases and subscriptions",
+      "policyUrl": "https://www.revenuecat.com/privacy"
+    },
+    "supabase": {
+      "name": "Supabase",
+      "purpose": "Backend database and authentication",
+      "policyUrl": "https://supabase.com/privacy"
+    },
+    "sentry": {
+      "name": "Sentry",
+      "purpose": "Error monitoring",
+      "policyUrl": "https://sentry.io/privacy/"
+    }
+  }
+}

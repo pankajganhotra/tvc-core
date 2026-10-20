@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbfaf7;
+  --foreground: #16151a;
+  --muted: #6b6873;
+  --line: #e6e3dc;
+  --card: #ffffff;
+  --accent: #6d28d9;
+  --ok: #15803d;
+  --bad: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0e0d12;
+    --foreground: #ecebf0;
+    --muted: #9a97a3;
+    --line: #26242d;
+    --card: #16151b;
+    --accent: #a78bfa;
+    --ok: #4ade80;
+    --bad: #f87171;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.policy h2 {
+  @apply mt-10 mb-3 text-lg font-semibold;
+}
+.policy p,
+.policy li {
+  @apply leading-7 text-[15px];
+}
+.policy p {
+  @apply my-3;
+}
+.policy ul {
+  @apply my-3 list-disc pl-6;
+}
+.policy a {
+  @apply text-accent underline underline-offset-2;
+}
+.policy table {
+  @apply my-4 w-full text-left text-sm;
+}
+.policy th,
+.policy td {
+  @apply border-b border-line py-2 pr-4 align-top;
+}

@@ -1,0 +1,31 @@
+# Copy into an app repo as .github/workflows/release.yml and set PACKAGE below.
+# Secrets: run `./tvc keys gh-secrets <slug> --repo <owner>/<app-repo> --with-play-key` from apps-infra.
+# If apps-infra is private, also add INFRA_REPO_TOKEN (fine-grained PAT, contents:read on apps-infra).
+#
+#   push a tag v1.2.3      → internal track
+#   manual run             → pick any track
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      track:
+        type: choice
+        options: [internal, alpha, beta, production]
+        default: internal
+      notes:
+        type: string
+        default: ""
+
+jobs:
+  android:
+    uses: OWNER/apps-infra/.github/workflows/android-release.yml@main
+    with:
+      package-name: in.co.thevibecoder.PACKAGE
+      framework: flutter          # or gradle
+      track: ${{ inputs.track || 'internal' }}
+      release-notes: ${{ inputs.notes || github.ref_name }}
+      version-code-offset: 0      # raise if Play already has higher versionCodes
+    secrets: inherit

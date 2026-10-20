@@ -1,0 +1,147 @@
+# Reusable release pipeline for every TVC Android app (Flutter or plain Gradle).
+# Call it from an app repo — see templates/app-repo/.github/workflows/release.yml.
+#
+# Secrets (set once per app repo with `./tvc keys gh-secrets <slug> --repo owner/app --with-play-key`):
+#   ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, PLAY_SERVICE_ACCOUNT_JSON
+name: Android release
+
+on:
+  workflow_call:
+    inputs:
+      package-name:
+        description: applicationId, e.g. in.co.thevibecoder.habits
+        type: string
+        required: true
+      framework:
+        description: flutter | gradle
+        type: string
+        default: flutter
+      working-directory:
+        description: project root inside the app repo
+        type: string
+        default: .
+      track:
+        type: string
+        default: internal
+      status:
+        description: draft | completed | inProgress
+        type: string
+        default: completed
+      release-notes:
+        type: string
+        default: ""
+      version-code-offset:
+        description: added to github.run_number to form the versionCode
+        type: number
+        default: 0
+      upload:
+        description: false = build + sign only (artifact), true = also upload to Play
+        type: boolean
+        default: true
+      infra-repo:
+        description: owner/name of this apps-infra repo (for tools/play.py)
+        type: string
+        default: ""
+      java-version:
+        type: string
+        default: "17"
+      flutter-version:
+        type: string
+        default: ""
+    secrets:
+      ANDROID_KEYSTORE_B64:
+        required: true
+      ANDROID_KEYSTORE_PASSWORD:
+        required: true
+      ANDROID_KEY_ALIAS:
+        required: true
+      PLAY_SERVICE_ACCOUNT_JSON:
+        required: false
+      INFRA_REPO_TOKEN:
+        description: read token for infra-repo if it is private
+        required: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    env:
+      TVC_VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ inputs.infra-repo || format('{0}/apps-infra', github.repository_owner) }}
+          token: ${{ secrets.INFRA_REPO_TOKEN || github.token }}
+          path: .tvc-infra
+          sparse-checkout: tools
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+
+      - if: inputs.framework == 'flutter'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ inputs.flutter-version }}
+          cache: true
+
+      - name: Version code
+        run: echo "TVC_VERSION_CODE=$(( ${{ github.run_number }} + ${{ inputs.version-code-offset }} ))" >> "$GITHUB_ENV"
+
+      - name: Signing config
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          umask 077
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload-keystore.p12"
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=%s\n' \
+            "$KS_PASS" "$KS_PASS" "$KS_ALIAS" "$RUNNER_TEMP/upload-keystore.p12" > android/key.properties
+
+      - name: Build AAB (Flutter)
+        if: inputs.framework == 'flutter'
+        run: |
+          flutter pub get
+          flutter build appbundle --release --build-number "$TVC_VERSION_CODE"
+
+      - name: Build AAB (Gradle)
+        if: inputs.framework == 'gradle'
+        working-directory: ${{ inputs.working-directory }}/android
+        run: ./gradlew bundleRelease
+
+      - name: Locate AAB
+        id: aab
+        run: |
+          AAB=$(find . -path '*/outputs/bundle/*release*/*.aab' -print -quit)
+          [ -n "$AAB" ] || { echo "::error::no release .aab found"; exit 1; }
+          echo "path=$AAB" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aab-${{ env.TVC_VERSION_CODE }}
+          path: ${{ inputs.working-directory }}/${{ steps.aab.outputs.path }}
+
+      - name: Upload to Google Play
+        if: inputs.upload
+        env:
+          SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          NOTES: ${{ inputs.release-notes }}
+        run: |
+          [ -n "$SA_JSON" ] || { echo "::error::PLAY_SERVICE_ACCOUNT_JSON secret missing"; exit 1; }
+          umask 077
+          printf '%s' "$SA_JSON" > "$RUNNER_TEMP/play.json"
+          python3 "$GITHUB_WORKSPACE/.tvc-infra/tools/play.py" --key "$RUNNER_TEMP/play.json" \
+            --package "${{ inputs.package-name }}" upload --aab "${{ steps.aab.outputs.path }}" \
+            --track "${{ inputs.track }}" --status "${{ inputs.status }}" \
+            ${NOTES:+--notes "$NOTES"} --commit
+
+      - name: Clean up secrets
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload-keystore.p12" "$RUNNER_TEMP/play.json" android/key.properties
