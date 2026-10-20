@@ -6,7 +6,7 @@ export function AppIcon({ app, size = 56 }: { app: App; size?: number }) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={`/apps/${app.slug}/icon.png`}
+        src={`/app-icons/${app.slug}.png`}
         alt=""
         width={size}
         height={size}
