@@ -1,7 +1,7 @@
 {
   "slug": "kyc-track",
   "name": "KYC Track",
-  "packageName": "com.example.kyc_track",
+  "packageName": "in.co.thevibecoder.kyctrack",
   "status": "development",
   "tagline": "Track KYC documents and verification status",
   "description": "",
@@ -51,7 +51,12 @@
     ],
     "extra": ""
   },
-  "signing": {},
+  "signing": {
+    "uploadKeySha1": "FA:95:8C:CD:BF:12:E3:5B:1F:FD:55:96:CD:D0:E5:05:DD:0A:A6:FB",
+    "uploadKeySha256": "3A:89:CD:4E:18:15:F1:C6:3A:AE:89:1D:3B:3C:21:2A:42:D5:D9:69:3F:E6:60:32:60:AD:7B:1F:09:3B:86:D5",
+    "keyAlias": "upload",
+    "createdAt": "2026-10-20"
+  },
   "appLinks": false,
   "web": {
     "subdomain": false,

@@ -36,7 +36,12 @@
     ],
     "extra": "Photos you scan are first cut out on your device with Google ML Kit, then sent over an encrypted connection to our image-analysis service to recognise each garment. They are processed to return results and are not used to identify you."
   },
-  "signing": {},
+  "signing": {
+    "uploadKeySha1": "3D:17:EF:7F:E2:F8:23:A8:B1:BD:BA:16:CF:45:B3:CB:41:61:1C:AE",
+    "uploadKeySha256": "66:34:BA:30:CB:43:A1:71:EE:1A:A2:A3:10:6E:3C:AB:75:9F:1C:C5:41:C1:F8:2C:22:1F:99:84:E2:0A:CE:15",
+    "keyAlias": "upload",
+    "createdAt": "2026-10-20"
+  },
   "appLinks": false,
   "web": {
     "subdomain": false,

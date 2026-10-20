@@ -325,9 +325,43 @@ def cmd_keys_props(a):
                    f"keyAlias={key_alias(app)}\nstoreFile={keystore_path(a.slug)}\n")
     os.chmod(out, 0o600)
     print(f"wrote {out} (contains the password — make sure key.properties is in that repo's .gitignore)")
-    ignored = subprocess.run(["git", "-C", str(android), "check-ignore", "-q", str(out)]).returncode == 0
-    if not ignored:
+    rc = subprocess.run(["git", "-C", str(android), "check-ignore", "-q", str(out)],
+                        stderr=subprocess.DEVNULL).returncode
+    if rc == 128:
+        print("note: not a git repo yet — keep key.properties in .gitignore when you init one")
+    elif rc != 0:
         print("WARNING: key.properties is NOT git-ignored in that repo. Add it before committing.")
+
+
+def cmd_keys_backup(a):
+    """Encrypted archive of every keystore plus its Keychain passwords (restorable without this Mac)."""
+    import getpass
+    import tarfile
+    root = Path(os.path.expanduser(shared()["android"]["keysDir"]))
+    slugs = sorted(d.name for d in root.iterdir() if d.is_dir()) if root.exists() else []
+    if not slugs:
+        sys.exit(f"no keystores under {root}")
+    passphrase = getpass.getpass("backup passphrase (store it in your password manager): ")
+    if len(passphrase) < 12 or passphrase != getpass.getpass("repeat passphrase: "):
+        sys.exit("passphrases differ or are shorter than 12 characters")
+    secrets_doc = {s: {"storePassword": keychain_get(s), "keyPassword": keychain_get(s, "key"),
+                       "keyAlias": key_alias(load_app(s)) if (app_dir(s) / "app.json").exists() else KEY_ALIAS}
+                   for s in slugs}
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+        tar.add(root, arcname="keys")
+        data = json.dumps(secrets_doc, indent=2).encode()
+        info = tarfile.TarInfo("passwords.json")
+        info.size = len(data)
+        tar.addfile(info, io.BytesIO(data))
+    out = Path(a.out or f"~/Desktop/tvc-keys-{dt.date.today().isoformat()}.tar.gz.enc").expanduser()
+    subprocess.run(["openssl", "enc", "-aes-256-cbc", "-salt", "-pbkdf2", "-iter", "600000",
+                    "-out", str(out), "-pass", "env:TVC_BACKUP_PASS"],
+                   input=buf.getvalue(), env={**os.environ, "TVC_BACKUP_PASS": passphrase}, check=True)
+    os.chmod(out, 0o600)
+    print(f"""wrote {out} ({len(slugs)} app keys: {', '.join(slugs)})
+Copy it somewhere off this Mac (iCloud Drive, USB drive). Restore with:
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in {out.name} | tar xz""")
 
 
 def cmd_keys_app_signing(a):
@@ -813,6 +847,9 @@ def main():
     s.add_argument("--props", required=True, help="the app's android/key.properties")
     s.add_argument("--keystore", help="keystore path if storeFile in key.properties is wrong")
     s.set_defaults(fn=cmd_keys_import)
+    s = k.add_parser("backup", help="encrypted archive of all keystores + their passwords")
+    s.add_argument("--out", help="default: ~/Desktop/tvc-keys-<date>.tar.gz.enc")
+    s.set_defaults(fn=cmd_keys_backup)
     s = k.add_parser("show", help="show keystore location + fingerprints")
     s.add_argument("slug")
     s.set_defaults(fn=cmd_keys_show)

@@ -84,6 +84,34 @@ or CI.
 - Local release builds: `./tvc keys props <slug> ../my-app/android`, then paste
   `templates/android/signing.gradle.kts` into the app's Gradle file.
 
+## One Play account for everything
+
+All TVC apps live in **one** Google Play developer account (your existing personal one),
+presented publicly as **TVC - TheVibeCoder**. One service account (`~/.tvc/play-service-account.json`)
+manages every app; every upload key lives in `~/.tvc/keys/<slug>/` with its password in the
+Keychain. Back them all up with `./tvc keys backup` (passphrase-encrypted, includes passwords).
+
+Play Console web UI, once:
+
+1. **Settings → Developer account → Account details**: developer name `TVC - TheVibeCoder`,
+   website `https://www.thevibecoder.co.in`, contact email `support@thevibecoder.co.in`.
+2. **Users and permissions** → the service account → **Account permissions** (not per-app),
+   so new apps are covered automatically: View app information, Release to testing tracks,
+   Release to production, Manage store presence, View financial data.
+3. Apps in another developer account (e.g. Settle Up): **App → Transfer app** request from
+   that account into this one, or invite the same service account there.
+
+A second developer account is not needed; it would mean a new fee, a new identity
+verification, and app transfers.
+
+## Email: support@thevibecoder.co.in
+
+DNS is at GoDaddy and the MX record currently points at the website, so mail to the domain
+bounces. Free forwarding to your inbox, e.g. ImprovMX: add MX `mx1.improvmx.com` (10) and
+`mx2.improvmx.com` (20) plus TXT `v=spf1 include:spf.improvmx.com ~all`, and forward
+`support@` → your Gmail. Verify with a test mail before pushing it to Play
+(`./tvc listing push <slug> --commit`).
+
 ## Play Console access (once)
 
 1. Google Cloud console → enable **Google Play Android Developer API** and **Google Play Developer Reporting API**.
