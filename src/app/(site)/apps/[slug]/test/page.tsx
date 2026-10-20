@@ -44,10 +44,19 @@ export default async function TestPage({ params }: PageProps<"/apps/[slug]/test"
         <a href={playTestingUrl(app)} className={btn} {...ext}>Become a tester</a>
       </p>
 
-      <h2>3. Install</h2>
-      <p>Install {app.name} from Google Play. It can take up to a few hours to appear after you join.</p>
+      <h2>3. Install on your phone</h2>
       <p>
-        <a href={playStoreUrl(app)} className={btn} {...ext}>Open in Google Play</a>
+        Open this on your <strong>Android phone</strong> so it launches the Play Store app. Test versions don&rsquo;t
+        have a public web page, so on a computer — or before Google activates your access — Play shows &ldquo;The
+        requested URL was not found&rdquo;. Activation usually takes a few minutes but can take a few hours after
+        step 2.
+      </p>
+      <p>
+        <a href={playStoreUrl(app)} className={btn} {...ext}>Open {app.name} in the Play Store</a>
+      </p>
+      <p>
+        Still not showing? In the Play Store app, tap your profile picture and check you&rsquo;re on the same Google
+        account you used in steps 1 and 2.
       </p>
 
       <h2>Stuck?</h2>
