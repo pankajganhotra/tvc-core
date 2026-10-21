@@ -2,7 +2,7 @@
   "slug": "brickblocker",
   "name": "Brick Blocker",
   "packageName": "in.co.thevibecoder.brickblocker",
-  "status": "internal",
+  "status": "closed",
   "tagline": "Drag the paddle, bounce the ball, break every brick. One-thumb brick breaker.",
   "description": "Brick Blocker is a classic brick breaker made for one thumb. Drag anywhere on the screen to slide the paddle, tap to launch the ball and smash through every wall of glossy bricks.\n\nHOW TO PLAY\n• Drag anywhere to move the paddle. Your finger never covers the action\n• Tap to launch the ball\n• Where the ball hits the paddle sets its angle, so aim your shots\n• Grey bricks are armoured and take two hits\n• Clear the wall to reach the next level. Every level is a little faster\n\nWHY YOU'LL KEEP PLAYING\n• Six hand-made layouts that get harder each time round\n• Satisfying sparks, crunchy sounds and retro 8-bit jingles\n• Three lives per run and your best score is saved on your phone\n\nPLAYS ANYWHERE\n• Works fully offline, no internet needed\n• No ads, no accounts, no in-app purchases\n• No personal data collected\n\nMade by TVC - TheVibeCoder. Art and sound effects by Kenney (kenney.nl, CC0).",
   "category": "Game",
@@ -38,6 +38,5 @@
     "crashRate": 0.0109,
     "anrRate": 0.0047
   },
-  "localPath": "/Users/home/Projects/brickblocker/brickblocker",
-  "testUrl": "https://play.google.com/apps/internaltest/4701438646224319715"
+  "localPath": "/Users/home/Projects/brickblocker/brickblocker"
 }
