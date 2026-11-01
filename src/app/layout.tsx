@@ -1,22 +1,14 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Newsreader } from "next/font/google";
 import { getShared } from "@/lib/registry";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// The one typeface: a news serif with optical sizes, light and tight when huge, open at text size.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  axes: ["opsz", "wdth"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
 });
 
 const { developer } = getShared();
@@ -32,10 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${newsreader.variable} h-full`}>
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>
   );
