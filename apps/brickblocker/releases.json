@@ -1,0 +1,30 @@
+[
+  {
+    "at": "2026-10-20T18:52:06+00:00",
+    "track": "internal",
+    "versionCode": "1",
+    "status": "draft",
+    "notes": "First build: six levels, sounds, particles, best score."
+  },
+  {
+    "at": "2026-10-20T19:08:19+00:00",
+    "track": "internal",
+    "versionCode": "1",
+    "status": "completed",
+    "notes": "First build: six levels, sounds, particles, best score."
+  },
+  {
+    "at": "2026-10-20T19:11:11+00:00",
+    "track": "internal",
+    "versionCode": "2",
+    "status": "completed",
+    "notes": "Privacy policy link on the main menu."
+  },
+  {
+    "at": "2026-10-21T03:43:18+00:00",
+    "track": "alpha",
+    "versionCode": "2",
+    "status": "completed",
+    "notes": "Privacy policy link on the main menu."
+  }
+]

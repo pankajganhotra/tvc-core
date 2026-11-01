@@ -19,5 +19,12 @@
     "versionCode": "5",
     "status": "completed",
     "notes": "Account deletion in Settings, new app icon, release hardening."
+  },
+  {
+    "at": "2026-10-21T12:30:39+00:00",
+    "track": "alpha",
+    "versionCode": "6",
+    "status": "completed",
+    "notes": "Sign in with Google or email. Add friends by email; placeholders link automatically when they join."
   }
 ]
