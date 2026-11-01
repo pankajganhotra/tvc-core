@@ -17,7 +17,7 @@ export function AppIcon({ app, size = 56 }: { app: App; size?: number }) {
   return (
     <div
       style={{ width: size, height: size }}
-      className="flex shrink-0 items-center justify-center rounded-2xl border border-line bg-card font-mono text-lg text-accent"
+      className="flex shrink-0 items-center justify-center rounded-2xl border border-line bg-card font-display text-lg text-accent-text"
     >
       {initials(app.name)}
     </div>

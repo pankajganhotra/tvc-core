@@ -1,117 +1,178 @@
 @import "tailwindcss";
 
-/* TVC palette: cool paper + ink navy, one cobalt signal, one live green. */
+/*
+ * TVC design tokens.
+ *
+ * Colour comes from the TVC mark (ink triangle on paper, one red dot), set as a
+ * dark page: warm ink ground, paper type, the dot's red as the single accent.
+ * Surfaces step in tone; nothing is separated by lines or shadows.
+ * One typeface, Newsreader, at five sizes.
+ */
 :root {
-  --background: #eef2f6;
-  --foreground: #0f1e36;
-  --muted: #5a6a80;
-  --line: #d3dce7;
-  --card: #ffffff;
-  --accent: #2c5bf6;
-  --ok: #18a06a;
-  --bad: #c4372c;
-  /* Deck bands stay navy in both themes. */
-  --navy: #0f1e36;
-  --navy-2: #172a47;
-  --navy-line: #263a5a;
-  --navy-text: #e7edf6;
-  --navy-muted: #93a3bb;
-}
+  /* ground, surfaces, ink */
+  --bg: #141210;
+  --surface: #1e1b17;
+  --surface-2: #282420;
+  --ink: #f1ede4;
+  --muted: #b8b0a2;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b1526;
-    --foreground: #e7edf6;
-    --muted: #93a3bb;
-    --line: #22344f;
-    --card: #111f36;
-    --accent: #6f8fff;
-    --ok: #3ccf8e;
-    --bad: #f0786c;
-    --navy: #060d1a;
-    --navy-2: #0e1a2f;
-    --navy-line: #1d2e4a;
-  }
+  /* the one accent: the mark's red dot. --accent fills the action; --accent-text is red set as text on the ground. */
+  --accent: #b8391f;
+  --accent-ink: #fff8f0;
+  --accent-text: #e2604a;
+
+  /* whole fields of colour, each with its own ink */
+  --field-paper: #f1ede4;
+  --field-paper-ink: #141210;
+  --field-paper-muted: #5f584e;
+  --field-red: #b8391f;
+  --field-red-ink: #fff8f0;
+
+  /* status */
+  --ok: #6fbf8e;
+  --bad: #e2604a;
+
+  /* type: five steps */
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --step-display: clamp(3.5rem, 10.5vw, 10.5rem);
+
+  /* frame */
+  --margin: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --section-gap: clamp(7.5rem, 5rem + 8vw, 15rem);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-quick: 160ms;
+  --dur-move: 700ms;
+
+  /*
+   * Legacy names used by pages not yet restyled (apps pages, admin, policies).
+   * They point at the new palette so those pages stay readable until their own branches.
+   */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --line: var(--surface-2);
+  --card: var(--surface);
+  --navy: var(--surface);
+  --navy-2: var(--surface-2);
+  --navy-line: var(--surface-2);
+  --navy-text: var(--ink);
+  --navy-muted: var(--muted);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-card: var(--card);
   --color-accent: var(--accent);
-  --color-signal: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-paper: var(--field-paper);
+  --color-paper-ink: var(--field-paper-ink);
+  --color-paper-muted: var(--field-paper-muted);
+  --color-red: var(--field-red);
+  --color-red-ink: var(--field-red-ink);
   --color-ok: var(--ok);
   --color-bad: var(--bad);
+
+  /* legacy */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-signal: var(--accent-text);
   --color-navy: var(--navy);
   --color-navy-2: var(--navy-2);
   --color-navy-line: var(--navy-line);
   --color-navy-text: var(--navy-text);
   --color-navy-muted: var(--navy-muted);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-bricolage);
+
+  --font-sans: var(--font-newsreader), Georgia, serif;
+  --font-display: var(--font-newsreader), Georgia, serif;
+  /* Only for real code (<pre>, <code>): the system's own monospace. */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-small: var(--step-small);
+  --text-body: var(--step-body);
+  --text-lead: var(--step-lead);
+  --text-head: var(--step-head);
+  --text-display: var(--step-display);
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--step-body);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
-/* The one orchestrated moment: hero proof chips settle in on load. */
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateX(-28px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+code,
+pre {
+  font-family: var(--font-mono);
 }
-.settle {
-  animation: settle 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+/* Entrance helper: content is visible without script; the script adds .is-armed before observing. */
+.rise {
+  transition:
+    opacity var(--dur-move) var(--ease-out),
+    transform var(--dur-move) var(--ease-out);
 }
-@keyframes live {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 0 6px transparent;
-  }
-}
-.live-dot {
-  animation: live 2.4s ease-in-out infinite;
+.is-armed .rise:not(.is-in) {
+  opacity: 0;
+  transform: translateY(24px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .settle,
-  .live-dot {
-    animation: none;
+  .rise,
+  .is-armed .rise:not(.is-in) {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
+/* Long-form policy text (privacy, terms). Real tables keep their rules. */
 .policy h2 {
-  @apply mt-10 mb-3 text-lg font-semibold;
+  @apply mt-10 mb-3 text-lead font-medium;
 }
 .policy p,
 .policy li {
-  @apply leading-7 text-[15px];
+  @apply leading-7;
 }
 .policy p {
   @apply my-3;
@@ -120,12 +181,12 @@ body {
   @apply my-3 list-disc pl-6;
 }
 .policy a {
-  @apply text-accent underline underline-offset-2;
+  @apply text-accent-text underline underline-offset-2;
 }
 .policy table {
-  @apply my-4 w-full text-left text-sm;
+  @apply my-4 w-full text-left text-small;
 }
 .policy th,
 .policy td {
-  @apply border-b border-line py-2 pr-4 align-top;
+  @apply border-b border-surface-2 py-2 pr-4 align-top;
 }
