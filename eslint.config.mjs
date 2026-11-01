@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Flutter apps live here, not part of the site.
     "projects/**",
+    // Agent worktrees and browser-automation scratch files.
+    ".claude/**",
+    ".playwright-mcp/**",
   ]),
 ]);
 

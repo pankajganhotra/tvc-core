@@ -54,3 +54,7 @@ __pycache__/
 
 # SDD working files
 .superpowers/
+
+# browser-automation scratch (screenshots, downloads)
+.playwright-mcp/
+.claude/worktrees/
