@@ -33,6 +33,12 @@
   --ok: #6fbf8e;
   --bad: #f0646a;
 
+  /* console (admin): the one data hue is Android green, which is also positive; bad is the mark's red */
+  --data: #3ddc84;
+  --faint: #9c978f;
+  --pill-pos-bg: #16271c;
+  --pill-neg-bg: #2c1a1b;
+
   /* type: five steps */
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --step-body: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
@@ -79,6 +85,10 @@
   --color-red: var(--field-red);
   --color-red-ink: var(--field-red-ink);
   --color-ok: var(--ok);
+  --color-data: var(--data);
+  --color-faint: var(--faint);
+  --color-pill-pos: var(--pill-pos-bg);
+  --color-pill-neg: var(--pill-neg-bg);
   --color-bad: var(--bad);
 
   /* legacy */
