@@ -11,7 +11,8 @@ export const generateStaticParams = appStaticParams;
 
 export async function generateMetadata({ params }: PageProps<"/apps/[slug]">): Promise<Metadata> {
   const app = getApp((await params).slug);
-  return { title: app?.name, description: app?.tagline };
+  // The same page answers on <slug>.thevibecoder.co.in; search engines get the one address.
+  return { title: app?.name, description: app?.tagline, alternates: app && { canonical: appUrls(app).page } };
 }
 
 const TRACK: Record<string, string> = { internal: "Internal testing", alpha: "Closed testing", beta: "Open testing", production: "Production" };
