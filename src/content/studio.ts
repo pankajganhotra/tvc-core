@@ -91,6 +91,42 @@ export const work = [
   },
 ];
 
+/** Services as the homepage's colour fields: a short phrase, then what it covers. */
+export const serviceFields = [
+  {
+    id: "mobile-apps",
+    phrase: "Apps, store to release.",
+    detail:
+      "Flutter and Android apps taken all the way to Google Play: design, build, signing, store listing, policy pages and the release pipeline our own apps ship on.",
+  },
+  {
+    id: "product-engineering",
+    phrase: "Products, end to end.",
+    detail:
+      "From a Figma frame to a running, observed service. Architecture, schema, UI, API and deployment, with sign-in, roles, audit trails and wallet flows built in.",
+  },
+  {
+    id: "realtime-systems",
+    phrase: "Realtime, under load.",
+    detail:
+      "WebSocket fan-out, queue-backed pipelines, presence, live order books and multiplayer state, built for backpressure from the first commit.",
+  },
+  {
+    id: "audit",
+    phrase: "A second pair of eyes.",
+    detail:
+      "A week with your team and your code, ending in a written memo on performance, security and scale, and the one decision worth revisiting.",
+  },
+] as const;
+
+/** The weekly loop drawn as one bar; `weight` is how long each stage really takes. */
+export const processStages = [
+  { title: "Frame the problem", duration: "Two or three days", weight: 1, detail: "First we narrow the scope to what moves the metric." },
+  { title: "Architect and prototype", duration: "The first week", weight: 2, detail: "Then a working prototype, contracts and a real environment." },
+  { title: "Build in tight loops", duration: "Weekly, until launch", weight: 6, detail: "Next, weekly increments, instrumented end to end." },
+  { title: "Ship and harden", duration: "The last week", weight: 2, detail: "Last, budgets, roles and CI/CD before launch, never after." },
+] as const;
+
 export const process = [
   { title: "Frame the problem", detail: "Quick discovery. We narrow the scope to what moves the metric, not the whole platform." },
   { title: "Architect and prototype", detail: "A tight architecture sketch, contracts and a working prototype within the first week." },

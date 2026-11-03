@@ -4,7 +4,8 @@
  * TVC design tokens.
  *
  * Colour comes from the TVC mark (ink triangle on paper, one red dot), set as a
- * dark page: warm ink ground, paper type, the dot's red as the single accent.
+ * dark page: warm ink ground, bone type, the dot's red (pushed to a true red, not
+ * rust) as the single accent. Bone is kept low-chroma so it never reads as cream.
  * Surfaces step in tone; nothing is separated by lines or shadows.
  * One typeface, Newsreader, at five sizes.
  */
@@ -13,24 +14,24 @@
   --bg: #141210;
   --surface: #1e1b17;
   --surface-2: #282420;
-  --ink: #f1ede4;
-  --muted: #b8b0a2;
+  --ink: #efeeea;
+  --muted: #b3afa8;
 
   /* the one accent: the mark's red dot. --accent fills the action; --accent-text is red set as text on the ground. */
-  --accent: #b8391f;
-  --accent-ink: #fff8f0;
-  --accent-text: #e2604a;
+  --accent: #c22b2f;
+  --accent-ink: #fafafa;
+  --accent-text: #f0646a;
 
   /* whole fields of colour, each with its own ink */
-  --field-paper: #f1ede4;
+  --field-paper: #ecebe7;
   --field-paper-ink: #141210;
-  --field-paper-muted: #5f584e;
-  --field-red: #b8391f;
-  --field-red-ink: #fff8f0;
+  --field-paper-muted: #5c5a55;
+  --field-red: #c22b2f;
+  --field-red-ink: #fafafa;
 
   /* status */
   --ok: #6fbf8e;
-  --bad: #e2604a;
+  --bad: #f0646a;
 
   /* type: five steps */
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
@@ -143,13 +144,13 @@ pre {
   font-family: var(--font-mono);
 }
 
-/* Entrance helper: content is visible without script; the script adds .is-armed before observing. */
+/* Entrance helper: visible by default; the script hides an element (.rise-armed) only just before it arrives. */
 .rise {
   transition:
     opacity var(--dur-move) var(--ease-out),
     transform var(--dur-move) var(--ease-out);
 }
-.is-armed .rise:not(.is-in) {
+.rise.rise-armed:not(.is-in) {
   opacity: 0;
   transform: translateY(24px);
 }
@@ -159,7 +160,7 @@ pre {
     scroll-behavior: auto;
   }
   .rise,
-  .is-armed .rise:not(.is-in) {
+  .rise.rise-armed:not(.is-in) {
     opacity: 1;
     transform: none;
     transition: none;

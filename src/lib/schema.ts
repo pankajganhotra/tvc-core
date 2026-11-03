@@ -26,6 +26,7 @@ export const sharedSchema = z.object({
     address: z.string().default(""),
     governingLaw: z.string().default(""),
   }),
+  social: z.object({ instagram: z.url().optional() }).default({}),
   android: z.object({
     packagePrefix: z.string(),
     keysDir: z.string(),
