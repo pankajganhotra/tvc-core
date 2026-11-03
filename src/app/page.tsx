@@ -3,6 +3,8 @@ import { IconGlyph } from "@/components/home/icon-glyph";
 import { ReleaseBoard, type BoardApp } from "@/components/home/release-board";
 import { Reveal } from "@/components/home/reveal";
 import { Showcase } from "@/components/home/showcase";
+import { SiteHeader, button, frame } from "@/components/site-chrome";
+import { appMedia, appScreens } from "@/content/media";
 import { engagements, founder, processStages, proof, serviceFields, work } from "@/content/studio";
 import {
   appUrls,
@@ -16,9 +18,6 @@ import {
 } from "@/lib/registry";
 import type { App } from "@/lib/schema";
 
-const frame = "mx-auto w-full max-w-[1440px] px-[var(--margin)]";
-const button =
-  "inline-flex min-h-12 items-center justify-center px-6 text-body transition-[background-color,color,transform] duration-150 active:scale-[0.97]";
 
 const STAGE: Record<App["status"], string> = {
   idea: "Design",
@@ -37,25 +36,6 @@ const TRACK: Record<string, string> = {
   production: "Production",
 };
 const ORDER: App["status"][] = ["production", "open", "closed", "internal", "development", "idea", "suspended"];
-
-/** Pictures and footage of our own apps, where we have them. */
-const MEDIA: Record<string, BoardApp["media"]> = {
-  "kafila-run": {
-    kind: "video",
-    src: "/studio/kr-reel.mp4",
-    poster: "/studio/kr-reel.jpg",
-    alt: "Kafila Run gameplay: the march swipes between lanes and hops a barricade",
-  },
-  brickblocker: { kind: "image", src: "/studio/bb-play.jpg", alt: "Brick Blocker gameplay: glossy bricks, the ball and the paddle" },
-};
-
-/** Real screens from our apps, shown as a band under the release board. */
-const SCREENS = [
-  { src: "/studio/kr-hop.jpg", alt: "Kafila Run: the leader hops a striped barricade while the march follows", caption: "Kafila Run, hopping a barricade" },
-  { src: "/studio/kr-barricades.jpg", alt: "Kafila Run: the march walks up a three-lane street towards barricades", caption: "Kafila Run, three lanes" },
-  { src: "/studio/kr-officer.jpg", alt: "Kafila Run: an officer with a shield blocks the march's lane", caption: "Kafila Run, an officer ahead" },
-  { src: "/studio/bb-menu.jpg", alt: "Brick Blocker start screen with the play button over the brick wall", caption: "Brick Blocker, start screen" },
-];
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -82,7 +62,7 @@ function boardApps(apps: App[]): BoardApp[] {
         notes: last.notes ?? "",
       },
       links,
-      media: MEDIA[app.slug],
+      media: appMedia[app.slug],
     };
   });
 }
@@ -94,6 +74,11 @@ export default function Home() {
   const icons = apps.filter((a) => hasIcon(a.slug)).map((a) => ({ slug: a.slug, name: a.name }));
   const board = boardApps(apps);
   const bb = board.find((a) => a.slug === "brickblocker");
+  // A band of real screens under the board: Kafila Run's three, then Brick Blocker's start screen.
+  const screens = [
+    ...appScreens["kafila-run"].map((sc) => ({ ...sc, caption: `Kafila Run, ${sc.caption.toLowerCase()}` })),
+    { ...appScreens.brickblocker[0], caption: "Brick Blocker, start screen" },
+  ];
   const groups = [
     { name: "One-off, in US dollars", items: engagements.filter((e) => e.id === "sprint") },
     { name: "Monthly, in US dollars", items: engagements.filter((e) => e.id !== "sprint") },
@@ -103,20 +88,14 @@ export default function Home() {
   return (
     <>
       <Reveal />
-      <header className={`${frame} flex items-center justify-between py-6`}>
-        <Link href="/" className="font-display text-lead leading-none font-medium tracking-[-0.03em]" aria-label="TVC, TheVibeCoder, home">
-          tvc<span className="text-accent-text">.</span>
-        </Link>
-        <nav aria-label="Main" className="flex items-center gap-6 text-small sm:gap-10">
-          <a href="#apps" className="hidden transition-colors hover:text-accent-text sm:inline">Apps</a>
-          <a href="#services" className="hidden transition-colors hover:text-accent-text sm:inline">Services</a>
-          <a href="#work" className="hidden transition-colors hover:text-accent-text md:inline">Work</a>
-          <a href="#pricing" className="hidden transition-colors hover:text-accent-text md:inline">Pricing</a>
-          <a href={mail("New project")} className={`${button} bg-ink px-5 text-small text-bg hover:bg-accent hover:text-accent-ink`}>
-            Start a project
-          </a>
-        </nav>
-      </header>
+      <SiteHeader
+        links={[
+          { label: "Apps", href: "#apps" },
+          { label: "Services", href: "#services" },
+          { label: "Work", href: "#work", wide: true },
+          { label: "Pricing", href: "#pricing", wide: true },
+        ]}
+      />
 
       <main>
         {/* Hero: the studio's name, its own app icons set in as the "o" */}
@@ -159,7 +138,7 @@ export default function Home() {
           />
           <ReleaseBoard apps={board} initial="kafila-run" />
           <ul className={`${frame} mt-[var(--section-gap)] grid grid-cols-2 gap-1.5 md:grid-cols-4`}>
-            {SCREENS.map((sc, i) => (
+            {screens.map((sc, i) => (
               <li key={sc.src} className="rise" data-step={i}>
                 <figure>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
