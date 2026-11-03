@@ -798,11 +798,11 @@ def cmd_domains(a):
     app = load_app(a.slug)
     domain = shared()["developer"]["domain"]
     host = f"{a.slug}.{domain}"
-    project = a.project or app.get("web", {}).get("vercelProject") or "tvc-apps-infra"
+    project = a.project or app.get("web", {}).get("vercelProject") or "thevibecoder-co-in"
     rc = run(["vercel", "domains", "add", host, project], cwd=ROOT).returncode
     if rc == 0:
         web = app.setdefault("web", {})
-        if project == "tvc-apps-infra":
+        if project == "thevibecoder-co-in":
             web["subdomain"] = True
         else:
             web["vercelProject"] = project
@@ -815,7 +815,7 @@ def cmd_domains(a):
 # --- free assets ------------------------------------------------------------
 
 ASSET_HOME = Path(os.path.expanduser("~/.tvc/assets"))
-ASSET_UA = {"User-Agent": "tvc-apps-infra/1.0 (+https://www.thevibecoder.co.in)"}
+ASSET_UA = {"User-Agent": "thevibecoder-co-in/1.0 (+https://www.thevibecoder.co.in)"}
 CREDITS_BEGIN, CREDITS_END = "<!-- tvc:assets begin -->", "<!-- tvc:assets end -->"
 
 

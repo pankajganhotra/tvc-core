@@ -162,7 +162,7 @@ One-time setup:
 
 ```sh
 npm i -g vercel@latest
-vercel link                      # create project "tvc-apps-infra"
+vercel link                      # create project "thevibecoder-co-in"
 vercel git connect               # previews per PR, production on main
 vercel domains add thevibecoder.co.in
 vercel domains add www.thevibecoder.co.in
