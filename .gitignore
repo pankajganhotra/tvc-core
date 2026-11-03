@@ -58,3 +58,6 @@ __pycache__/
 # browser-automation scratch (screenshots, downloads)
 .playwright-mcp/
 .claude/worktrees/
+
+# taste-skill working files (direction sheets, inspector screenshots)
+.taste-skill/
