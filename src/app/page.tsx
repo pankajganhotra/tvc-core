@@ -1,297 +1,373 @@
 import Link from "next/link";
-import { AppIcon } from "@/components/app-icon";
-import { Wordmark } from "@/components/wordmark";
-import { engagements, founder, process, proof, services, work } from "@/content/studio";
-import { appUrls, getPublicApps, getShared, isTesting, playStoreUrl, testPagePath } from "@/lib/registry";
+import { IconGlyph } from "@/components/home/icon-glyph";
+import { ReleaseBoard, type BoardApp } from "@/components/home/release-board";
+import { Reveal } from "@/components/home/reveal";
+import { Showcase } from "@/components/home/showcase";
+import { engagements, founder, processStages, proof, serviceFields, work } from "@/content/studio";
+import {
+  appUrls,
+  getPublicApps,
+  getReleases,
+  getShared,
+  hasIcon,
+  isTesting,
+  playStoreUrl,
+  testPagePath,
+} from "@/lib/registry";
 import type { App } from "@/lib/schema";
 
-const wrap = "mx-auto w-full max-w-[1200px] px-4 sm:px-8";
-const h2 = "font-display text-[clamp(2rem,4.2vw,3.25rem)] font-bold leading-[1.02] tracking-[-0.03em]";
+const frame = "mx-auto w-full max-w-[1440px] px-[var(--margin)]";
+const button =
+  "inline-flex min-h-12 items-center justify-center px-6 text-body transition-[background-color,color,transform] duration-150 active:scale-[0.97]";
 
-const STAGE: Record<App["status"], { label: string; tone: string }> = {
-  idea: { label: "In design", tone: "bg-line text-muted" },
-  development: { label: "In development", tone: "bg-line text-muted" },
-  internal: { label: "Internal testing", tone: "bg-accent/10 text-accent" },
-  closed: { label: "Closed testing", tone: "bg-accent/10 text-accent" },
-  open: { label: "Open testing", tone: "bg-accent/10 text-accent" },
-  production: { label: "Live on Google Play", tone: "bg-ok/15 text-ok" },
-  suspended: { label: "Paused", tone: "bg-line text-muted" },
-  archived: { label: "Retired", tone: "bg-line text-muted" },
+const STAGE: Record<App["status"], string> = {
+  idea: "Design",
+  development: "Development",
+  internal: "Internal testing",
+  closed: "Closed testing",
+  open: "Open testing",
+  production: "Production on Google Play",
+  suspended: "A pause",
+  archived: "Retirement",
+};
+const TRACK: Record<string, string> = {
+  internal: "Internal testing",
+  alpha: "Closed testing",
+  beta: "Open testing",
+  production: "Production",
 };
 const ORDER: App["status"][] = ["production", "open", "closed", "internal", "development", "idea", "suspended"];
 
+/** Pictures and footage of our own apps, where we have them. */
+const MEDIA: Record<string, BoardApp["media"]> = {
+  "kafila-run": {
+    kind: "video",
+    src: "/studio/kr-reel.mp4",
+    poster: "/studio/kr-reel.jpg",
+    alt: "Kafila Run gameplay: the march swipes between lanes and hops a barricade",
+  },
+  brickblocker: { kind: "image", src: "/studio/bb-play.jpg", alt: "Brick Blocker gameplay: glossy bricks, the ball and the paddle" },
+};
+
+/** Real screens from our apps, shown as a band under the release board. */
+const SCREENS = [
+  { src: "/studio/kr-hop.jpg", alt: "Kafila Run: the leader hops a striped barricade while the march follows", caption: "Kafila Run, hopping a barricade" },
+  { src: "/studio/kr-barricades.jpg", alt: "Kafila Run: the march walks up a three-lane street towards barricades", caption: "Kafila Run, three lanes" },
+  { src: "/studio/kr-officer.jpg", alt: "Kafila Run: an officer with a shield blocks the march's lane", caption: "Kafila Run, an officer ahead" },
+  { src: "/studio/bb-menu.jpg", alt: "Brick Blocker start screen with the play button over the brick wall", caption: "Brick Blocker, start screen" },
+];
+
+const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+function boardApps(apps: App[]): BoardApp[] {
+  return apps.map((app) => {
+    const last = getReleases(app.slug).at(-1);
+    const urls = appUrls(app);
+    const links: BoardApp["links"] = [];
+    if (isTesting(app)) links.push({ label: "Join the test", href: testPagePath(app) });
+    if (app.quickInstallUrl) links.push({ label: "Quick install", href: app.quickInstallUrl, external: true });
+    if (app.status === "production" || isTesting(app)) links.push({ label: "Google Play", href: playStoreUrl(app), external: true });
+    links.push({ label: "About the app", href: urls.page });
+    return {
+      slug: app.slug,
+      name: app.name,
+      tagline: app.tagline,
+      stage: STAGE[app.status],
+      hasIcon: hasIcon(app.slug),
+      release: last && {
+        track: TRACK[last.track] ?? last.track,
+        trackId: last.track,
+        versionCode: last.versionCode,
+        date: dateFmt.format(new Date(last.at)),
+        notes: last.notes ?? "",
+      },
+      links,
+      media: MEDIA[app.slug],
+    };
+  });
+}
+
 export default function Home() {
-  const { developer } = getShared();
+  const { developer, social } = getShared();
   const mail = (subject: string) => `mailto:${developer.supportEmail}?subject=${encodeURIComponent(subject)}`;
   const apps = [...getPublicApps()].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
-  const chips = [
-    { value: proof[0].value, label: "years shipping", pos: "lg:left-0 lg:top-10" },
-    { value: proof[1].value, label: "client products", pos: "lg:right-0 lg:top-4" },
-    { value: String(apps.length), label: "apps in our studio", pos: "lg:left-6 lg:bottom-8" },
-    { value: proof[2].value, label: "uptime we own", pos: "lg:right-8 lg:bottom-14" },
+  const icons = apps.filter((a) => hasIcon(a.slug)).map((a) => ({ slug: a.slug, name: a.name }));
+  const board = boardApps(apps);
+  const bb = board.find((a) => a.slug === "brickblocker");
+  const groups = [
+    { name: "One-off, in US dollars", items: engagements.filter((e) => e.id === "sprint") },
+    { name: "Monthly, in US dollars", items: engagements.filter((e) => e.id !== "sprint") },
   ];
+  const price = (starts: string) => starts.replace(/^from \$/, "from ").replace(/k\b/, ",000").replace("4.5,000", "4,500");
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-line/60 bg-background/80 backdrop-blur-lg">
-        <nav className={`${wrap} flex items-center justify-between py-4`}>
-          <Wordmark />
-          <div className="flex items-center gap-1 text-sm sm:gap-7">
-            <a href="#services" className="hidden text-muted hover:text-foreground md:inline">Services</a>
-            <a href="#work" className="hidden text-muted hover:text-foreground md:inline">Work</a>
-            <a href="#apps" className="hidden text-muted hover:text-foreground md:inline">Apps</a>
-            <a href="#engage" className="hidden text-muted hover:text-foreground md:inline">Pricing</a>
-            <a href={mail("New project")} className="rounded-full bg-foreground px-4 py-2 font-medium text-background hover:bg-accent">
-              Start a project
-            </a>
-          </div>
+      <Reveal />
+      <header className={`${frame} flex items-center justify-between py-6`}>
+        <Link href="/" className="font-display text-lead leading-none font-medium tracking-[-0.03em]" aria-label="TVC, TheVibeCoder, home">
+          tvc<span className="text-accent-text">.</span>
+        </Link>
+        <nav aria-label="Main" className="flex items-center gap-6 text-small sm:gap-10">
+          <a href="#apps" className="hidden transition-colors hover:text-accent-text sm:inline">Apps</a>
+          <a href="#services" className="hidden transition-colors hover:text-accent-text sm:inline">Services</a>
+          <a href="#work" className="hidden transition-colors hover:text-accent-text md:inline">Work</a>
+          <a href="#pricing" className="hidden transition-colors hover:text-accent-text md:inline">Pricing</a>
+          <a href={mail("New project")} className={`${button} bg-ink px-5 text-small text-bg hover:bg-accent hover:text-accent-ink`}>
+            Start a project
+          </a>
         </nav>
       </header>
 
       <main>
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-70 [background-image:linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] [background-size:52px_52px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_72%)]"
-          />
-          <div className={`${wrap} relative py-24 sm:py-32`}>
-            <div className="relative mx-auto max-w-[920px] text-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 text-sm text-muted">
-                <span className="live-dot inline-block size-2 rounded-full bg-ok" />
-                Available for select projects
-              </span>
-              <h1 className="mx-auto mt-7 max-w-[15ch] font-display text-[clamp(2.75rem,7vw,5.75rem)] font-bold leading-[0.98] tracking-[-0.04em]">
-                Software products, built and shipped end to end.
-              </h1>
-              <p className="mx-auto mt-6 max-w-[58ch] text-lg leading-8 text-muted">
-                TVC is an independent product studio led by {founder.name}, a {founder.role.toLowerCase()} with{" "}
-                {founder.years}+ years in production. We build web platforms, realtime systems and mobile apps for
-                founders — and ship our own apps on the same pipeline.
-              </p>
-              <div className="mt-9 flex flex-wrap justify-center gap-3">
-                <a href={mail("New project")} className="rounded-full bg-accent px-6 py-3 font-medium text-white hover:bg-foreground">
-                  Start a project
-                </a>
-                <a href="#work" className="rounded-full border border-foreground/15 bg-card px-6 py-3 font-medium hover:border-foreground">
-                  See our work
-                </a>
-              </div>
-            </div>
-            <ul className="relative mx-auto mt-14 grid max-w-[920px] grid-cols-2 gap-3 sm:grid-cols-4 lg:pointer-events-none lg:absolute lg:inset-x-8 lg:inset-y-16 lg:mt-0 lg:block lg:max-w-none">
-              {chips.map((c, i) => (
-                <li
-                  key={c.label}
-                  className={`settle rounded-2xl border border-line bg-card/90 px-4 py-3 text-left shadow-[0_18px_40px_-24px_rgb(15_30_54/0.35)] backdrop-blur lg:absolute ${c.pos}`}
-                  style={{ animationDelay: `${250 + i * 120}ms` }}
-                >
-                  <span className="block font-display text-2xl font-bold tracking-[-0.03em]">{c.value}</span>
-                  <span className="text-sm text-muted">{c.label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Services */}
-        <section id="services" className="scroll-mt-20 border-y border-line bg-card py-24">
-          <div className={wrap}>
-            <div className="grid gap-6 lg:grid-cols-12">
-              <h2 className={`${h2} lg:col-span-6`}>What we build with you.</h2>
-              <p className="max-w-[46ch] leading-7 text-muted lg:col-span-5 lg:col-start-8 lg:self-end">
-                One senior engineer leads every engagement — architecture, code and the release — so nothing gets lost
-                between a strategist and a junior team.
-              </p>
-            </div>
-            <ul className="mt-12 grid gap-px overflow-hidden rounded-[28px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((s) => (
-                <li key={s.id} className="bg-card p-7">
-                  <h3 className="text-lg font-semibold tracking-tight">{s.title}</h3>
-                  <p className="mt-1 text-sm font-medium text-accent">{s.tagline}</p>
-                  <p className="mt-4 leading-7 text-muted">{s.detail}</p>
-                </li>
-              ))}
-              <li className="flex flex-col justify-between bg-navy p-7 text-navy-text">
-                <p className="text-lg font-semibold">Not sure which fits?</p>
-                <p className="mt-2 leading-7 text-navy-muted">
-                  Send a few lines about the problem. You&rsquo;ll get an honest answer, even if it&rsquo;s &ldquo;not us&rdquo;.
-                </p>
-                <a href={mail("Which service fits?")} className="mt-6 self-start rounded-full bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-white hover:text-navy">
-                  Ask us
-                </a>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        {/* Work */}
-        <section id="work" className="scroll-mt-20 bg-navy py-24 text-navy-text">
-          <div className={wrap}>
-            <div className="grid gap-10 lg:grid-cols-12">
-              <h2 className={`${h2} lg:col-span-5`}>Products we&rsquo;ve shipped for clients.</h2>
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:col-span-7">
-                {proof.map((p) => (
-                  <div key={p.label}>
-                    <dt className="sr-only">{p.label}</dt>
-                    <dd className="font-display text-5xl font-bold tracking-[-0.04em]">{p.value}</dd>
-                    <dd className="mt-1 text-sm text-navy-muted">{p.label}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <ul className="mt-16 border-t border-navy-line">
-              {work.map((w) => (
-                <li key={w.id} className="grid gap-3 border-b border-navy-line py-6 md:grid-cols-12 md:gap-6">
-                  <div className="md:col-span-4">
-                    <h3 className="text-lg font-semibold">{w.title}</h3>
-                    <p className="text-sm text-navy-muted">{w.sector}, {w.years}</p>
-                  </div>
-                  <p className="leading-7 text-navy-muted md:col-span-5">{w.outcome}</p>
-                  <ul className="flex flex-wrap content-start gap-1.5 md:col-span-3 md:justify-end">
-                    {w.stack.map((t) => (
-                      <li key={t} className="rounded-full bg-navy-2 px-2.5 py-1 text-xs text-navy-text/80">{t}</li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-sm text-navy-muted">Client names are withheld under NDA. References on request.</p>
-          </div>
-        </section>
-
-        {/* Apps */}
-        <section id="apps" className="scroll-mt-20 py-24">
-          <div className={wrap}>
-            <h2 className={h2}>From our studio.</h2>
-            <p className="mt-4 max-w-[60ch] leading-7 text-muted">
-              Apps we design, build and publish ourselves. Each one is signed, listed and released through the same
-              pipeline we set up for clients. Apps in testing open their Google Play test page — join, then install
-              from the store.
+        {/* Hero: the studio's name, its own app icons set in as the "o" */}
+        <section className={`${frame} flex min-h-[calc(100svh-6rem)] flex-col justify-between pb-10`}>
+          <h1
+            aria-label="The Vibe Coder"
+            className="my-auto text-center font-display text-[19vw] leading-[0.9] font-light tracking-[-0.05em] md:text-display md:whitespace-nowrap"
+          >
+            <span className="block md:inline">The Vibe </span>
+            <span className="block md:inline">
+              C<IconGlyph icons={icons} />
+              der
+            </span>
+          </h1>
+          <div className="grid gap-6 md:grid-cols-12 md:items-end">
+            <p className="text-lead leading-[1.45] md:col-span-6 md:col-start-5">
+              An independent studio in India, led by {founder.name}. We build web platforms, realtime systems and mobile
+              apps for founders, and ship {apps.length} apps of our own to Google Play.
             </p>
-
-            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {apps.map((app) => {
-                const stage = STAGE[app.status];
-                const urls = appUrls(app);
-                return (
-                  <li key={app.slug} className="flex flex-col rounded-[24px] border border-line bg-card p-6">
-                    <div className="flex items-start justify-between gap-3">
-                      <AppIcon app={app} size={56} />
-                      <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${stage.tone}`}>{stage.label}</span>
-                    </div>
-                    <h3 className="mt-5 text-xl font-semibold tracking-tight">{app.name}</h3>
-                    <p className="mt-1.5 flex-1 leading-7 text-muted">{app.tagline}</p>
-                    <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                      {app.status === "production" && (
-                        <a href={playStoreUrl(app)} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">Get it on Google Play</a>
-                      )}
-                      {isTesting(app) && (
-                        <>
-                          <Link href={testPagePath(app)} className="font-medium text-accent hover:underline">Join the test</Link>
-                          <a href={playStoreUrl(app)} target="_blank" rel="noopener noreferrer" className="hover:text-accent">Google Play</a>
-                        </>
-                      )}
-                      {app.quickInstallUrl && (
-                        <a href={app.quickInstallUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">
-                          Quick install
-                        </a>
-                      )}
-                      <Link href={urls.page} className="hover:text-accent">Details</Link>
-                      <Link href={urls.privacy} className="text-muted hover:text-accent">Privacy</Link>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-
-        {/* Process */}
-        <section id="process" className="border-t border-line bg-card py-24">
-          <div className={wrap}>
-            <h2 className={`${h2} max-w-[18ch]`}>A small, sharp loop, repeated every week.</h2>
-            <ol className="mt-12 grid gap-8 md:grid-cols-4 md:gap-6">
-              {process.map((step, i) => (
-                <li key={step.title} className="border-t-2 border-foreground pt-5">
-                  <span className="text-sm font-semibold text-accent">Step {i + 1}</span>
-                  <h3 className="mt-2 text-lg font-semibold tracking-tight">{step.title}</h3>
-                  <p className="mt-2 leading-7 text-muted">{step.detail}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Engagements */}
-        <section id="engage" className="scroll-mt-20 py-24">
-          <div className={wrap}>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <h2 className={`${h2} max-w-[16ch]`}>Pick how we work together.</h2>
-              <p className="max-w-[40ch] leading-7 text-muted">Prices are starting points, so you can tell quickly whether we fit.</p>
-            </div>
-            <ul className="mt-12 grid gap-4 md:grid-cols-3">
-              {engagements.map((e, i) => {
-                const featured = i === 1;
-                return (
-                  <li key={e.id} className={`flex flex-col rounded-[24px] p-7 ${featured ? "bg-navy text-navy-text" : "border border-line bg-card"}`}>
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="font-display text-2xl font-bold tracking-[-0.03em]">{e.name}</h3>
-                      <span className={`text-sm ${featured ? "text-navy-muted" : "text-muted"}`}>{e.cadence}</span>
-                    </div>
-                    <p className={`mt-3 leading-7 ${featured ? "text-navy-muted" : "text-muted"}`}>{e.bestFor}</p>
-                    <ul className="mt-6 flex-1 space-y-2 text-[15px]">
-                      {e.includes.map((x) => (
-                        <li key={x} className="flex gap-2">
-                          <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-current opacity-50" />
-                          {x}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-8 text-lg font-semibold">{e.starts}</p>
-                    <a
-                      href={mail(`${e.name} engagement`)}
-                      className={`mt-3 rounded-full px-4 py-2.5 text-center text-sm font-medium ${featured ? "bg-accent text-white hover:bg-white hover:text-navy" : "border border-foreground/15 hover:border-foreground"}`}
-                    >
-                      Ask about {e.name.toLowerCase()}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="relative overflow-hidden bg-navy text-navy-text">
-          <div aria-hidden className="pointer-events-none absolute -bottom-1/2 left-1/2 size-[900px] -translate-x-1/2 rounded-full bg-accent/30 blur-[140px]" />
-          <div className={`${wrap} relative py-28 text-center`}>
-            <h2 className="mx-auto max-w-[16ch] font-display text-[clamp(2.5rem,6vw,4.75rem)] font-bold leading-[1] tracking-[-0.04em]">
-              Have something worth shipping?
-            </h2>
-            <p className="mx-auto mt-5 max-w-[50ch] text-lg leading-8 text-navy-muted">
-              Tell us what you&rsquo;re building and when it needs to be live. We reply within a working day. Based in
-              India, working with teams anywhere.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-              <a href={mail("New project")} className="rounded-full bg-accent px-6 py-3.5 text-lg font-medium text-white hover:bg-white hover:text-navy">
+            <div className="flex flex-wrap items-center gap-6 md:col-span-2 md:col-start-11 md:justify-end">
+              <a href={mail("New project")} className={`${button} w-full bg-accent text-accent-ink hover:bg-ink hover:text-bg md:w-auto`}>
                 Start a project
               </a>
-              <a href={`mailto:${developer.supportEmail}`} className="text-lg underline decoration-navy-line underline-offset-8 hover:decoration-accent">
-                {developer.supportEmail}
+            </div>
+          </div>
+        </section>
+
+        {/* Our apps: one real screenshot at three distances, then the live release board */}
+        <section id="apps" className="scroll-mt-6 pt-[var(--section-gap)]">
+          <Showcase
+            first="Our own apps,"
+            second="same pipeline."
+            image="/studio/bb-play.jpg"
+            alt="Brick Blocker gameplay: rows of glossy bricks, the ball in flight and the paddle"
+            caption={
+              bb?.release
+                ? `Brick Blocker, a one-thumb brick breaker. Build ${bb.release.versionCode} reached ${bb.release.track.toLowerCase()} on ${bb.release.date}.`
+                : "Brick Blocker, a one-thumb brick breaker."
+            }
+          />
+          <ReleaseBoard apps={board} initial="kafila-run" />
+          <ul className={`${frame} mt-[var(--section-gap)] grid grid-cols-2 gap-1.5 md:grid-cols-4`}>
+            {SCREENS.map((sc, i) => (
+              <li key={sc.src} className="rise" data-step={i}>
+                <figure>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={sc.src} alt={sc.alt} width={720} height={1480} loading="lazy" className="aspect-[9/16] w-full bg-surface object-cover object-top" />
+                  <figcaption className="mt-3 text-small text-muted">{sc.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Services: one statement per colour field */}
+        <section id="services" className="mt-[var(--section-gap)] scroll-mt-6">
+          {serviceFields.map((f, i) => {
+            const mirror = i % 2 === 1;
+            const field = ["bg-paper text-paper-ink", "bg-red text-red-ink", "bg-surface-2 text-ink", "bg-paper text-paper-ink"][i];
+            const Heading = i === 0 ? "h2" : "h3";
+            return (
+              <div key={f.id} className={`${field} min-h-[64svh] md:min-h-[70svh]`}>
+                <div className={`${frame} grid min-h-[inherit] grid-rows-[auto_1fr_auto] py-[var(--margin)] md:grid-cols-12`}>
+                  <p
+                    className={`rise row-start-1 max-w-[30ch] pt-4 md:col-span-4 ${mirror ? "md:col-start-2" : "md:col-start-8"} ${
+                      mirror ? "text-right md:text-left" : ""
+                    }`}
+                    data-step={0}
+                  >
+                    {f.detail}
+                  </p>
+                  <Heading
+                    className={`rise row-start-3 font-display text-[13vw] leading-[0.92] font-light tracking-[-0.05em] md:col-span-12 md:text-display ${
+                      mirror ? "md:text-right" : ""
+                    }`}
+                    data-step={1}
+                  >
+                    {f.phrase}
+                  </Heading>
+                </div>
+              </div>
+            );
+          })}
+        </section>
+
+        {/* Client work: the names as one paragraph, then what each was */}
+        <section id="work" className={`${frame} scroll-mt-6 pt-[var(--section-gap)]`}>
+          <div className="rise max-w-[58rem] text-lead leading-[1.45]" data-step={0}>
+            <h2 className="inline font-medium">Client work: </h2>
+            <p className="inline text-muted">
+              {work.map((w, i) => (
+                <span key={w.id}>
+                  {i === work.length - 1 ? "and " : ""}
+                  <span className="text-ink">{w.title.charAt(0).toLowerCase() + w.title.slice(1)}</span>
+                  {i < work.length - 1 ? ", " : "."}
+                </span>
+              ))}{" "}
+              Names withheld under NDA; references on request.
+            </p>
+          </div>
+
+          <dl className="rise mt-20 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4" data-step={1}>
+            {proof.map((p) => (
+              <div key={p.label}>
+                <dd className="font-display text-head leading-none font-light tracking-[-0.04em] tabular-nums">{p.value}</dd>
+                <dt className="mt-3 text-small text-muted">{p.label}</dt>
+              </div>
+            ))}
+          </dl>
+
+          <ul className="mt-20 grid gap-x-16 gap-y-14 md:grid-cols-2">
+            {work.map((w, i) => (
+              <li key={w.id} className="rise" data-step={i % 2}>
+                <h3 className="text-lead leading-[1.3] font-medium">{w.title}</h3>
+                <p className="mt-1 text-small text-muted">
+                  {w.sector}, {w.years} · {w.stack.join(", ")}
+                </p>
+                <p className="mt-4 max-w-[52ch]">{w.outcome}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Process: the weekly loop as one bar, each stage as long as it really takes */}
+        <section id="process" className={`${frame} pt-[var(--section-gap)]`}>
+          <h2 className="rise font-display text-head leading-[1] font-light tracking-[-0.04em]" data-step={0}>
+            Shipped in weekly loops
+          </h2>
+          <ol data-ui className="rise mt-16 flex flex-col gap-1.5 md:flex-row" data-step={1}>
+            {processStages.map((s, i) => {
+              const field = ["bg-paper text-paper-ink", "bg-red text-red-ink", "bg-surface-2 text-ink", "bg-muted text-bg"][i];
+              return (
+                <li key={s.title} className="flex min-w-0 flex-col" style={{ flexGrow: s.weight, flexBasis: 0 }}>
+                  <div className={`${field} min-h-[4.5rem] p-5 md:h-[22vh]`} style={{ minHeight: undefined }}>
+                    <p className="text-lead leading-[1.15]">{s.duration}</p>
+                    <p className="mt-2 text-body md:hidden">{s.detail}</p>
+                  </div>
+                  <p className="mt-4 hidden max-w-[22ch] pr-4 md:block">
+                    <span className="sr-only">{s.title}. </span>
+                    {s.detail}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        {/* Pricing, set like a menu */}
+        <section id="pricing" className={`${frame} scroll-mt-6 pt-[var(--section-gap)]`}>
+          <div className="grid gap-12 md:grid-cols-12">
+            <div className="md:col-span-3">
+              <h2 className="rise font-display text-head leading-[1] font-light tracking-[-0.04em]" data-step={0}>
+                Ways to work
+              </h2>
+              <p className="rise mt-6 max-w-[28ch]" data-step={1}>
+                Starting prices, so you can tell quickly whether we fit. One senior engineer leads every engagement.
+              </p>
+              <a
+                href={mail("Which engagement fits?")}
+                className="rise mt-6 inline-block text-accent-text underline decoration-1 underline-offset-[6px] transition-colors hover:text-ink"
+                data-step={2}
+              >
+                Ask which one fits
+              </a>
+            </div>
+            <div className="grid gap-x-16 md:col-span-8 md:col-start-5 lg:grid-cols-2">
+              {groups.map((g, gi) => (
+                <div key={g.name} className="rise" data-step={gi + 1}>
+                  <h3 className="mt-12 text-lead font-medium first:mt-0 lg:mt-0">{g.name}</h3>
+                  <ul className="mt-6 space-y-[22px]">
+                    {g.items.map((e) => (
+                      <li key={e.id}>
+                        <div className="flex items-baseline justify-between gap-6 text-lead">
+                          <span>{e.name}</span>
+                          <span className="tabular-nums whitespace-nowrap">{price(e.starts)}</span>
+                        </div>
+                        <p className="mt-1 max-w-[36ch] text-muted">
+                          {e.cadence}. {e.bestFor} {e.includes.join(", ")}.
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* The close: the page's colours flip */}
+        <section id="contact" className="mt-[var(--section-gap)] bg-paper text-paper-ink">
+          <div className={`${frame} flex min-h-[80svh] flex-col justify-between py-[var(--margin)] md:min-h-[90svh]`}>
+            <h2 className="rise pt-[12vh] font-display text-[15vw] leading-[0.9] font-light tracking-[-0.05em] md:text-display" data-step={0}>
+              Ship yours
+              <br />
+              with us.
+            </h2>
+            <div className="grid gap-6 pb-6 md:grid-cols-12 md:items-end">
+              <p className="rise text-lead leading-[1.45] md:col-span-5" data-step={1}>
+                Tell us what you&rsquo;re building and when it needs to be live. We reply within a working day.
+              </p>
+              <a
+                href={mail("New project")}
+                className={`rise ${button} min-h-14 w-full bg-accent text-accent-ink hover:bg-paper-ink hover:text-paper md:col-span-3 md:col-start-10`}
+                data-step={2}
+              >
+                Start a project
               </a>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="bg-navy text-navy-muted">
-        <div className={`${wrap} flex flex-wrap items-center justify-between gap-4 border-t border-navy-line py-6 text-sm`}>
-          <Wordmark invert />
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/privacy" className="hover:text-navy-text">Privacy</Link>
-            <span>© {new Date().getFullYear()} {developer.displayName}</span>
+      <footer className="relative overflow-hidden bg-red text-red-ink">
+        <div className={`${frame} grid gap-10 pt-24 pb-[calc(clamp(6rem,24vw,22rem)*0.75)] md:grid-cols-12`}>
+          <div className="md:col-span-7">
+            <h2 className="font-display text-head leading-[1] font-light tracking-[-0.04em]">
+              Or just say hello.
+            </h2>
+            <a
+              href={`mailto:${developer.supportEmail}`}
+              className={`${button} mt-8 w-full bg-red-ink text-red hover:bg-paper-ink hover:text-paper md:w-auto`}
+            >
+              {developer.supportEmail}
+            </a>
           </div>
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 md:col-span-3 md:col-start-10 md:flex-col">
+            {social.instagram && (
+              <li>
+                <a href={social.instagram} target="_blank" rel="noopener noreferrer" className="underline decoration-1 underline-offset-[6px] hover:no-underline">
+                  Instagram
+                </a>
+              </li>
+            )}
+            <li>
+              <a href="#apps" className="underline decoration-1 underline-offset-[6px] hover:no-underline">Our apps</a>
+            </li>
+            <li>
+              <Link href="/privacy" className="underline decoration-1 underline-offset-[6px] hover:no-underline">Privacy</Link>
+            </li>
+          </ul>
         </div>
+        <div className={`${frame} relative z-10 flex flex-wrap justify-between gap-2 text-small`}>
+          <span>© {new Date().getFullYear()} {developer.displayName}</span>
+          <span>{founder.location}</span>
+        </div>
+        <p
+          aria-hidden
+          className="pointer-events-none -mb-[0.32em] pl-[var(--margin)] font-display text-[clamp(6rem,26vw,30rem)] leading-[0.8] font-medium tracking-[-0.06em] whitespace-nowrap select-none"
+        >
+          thevibecoder
+        </p>
       </footer>
     </>
   );
