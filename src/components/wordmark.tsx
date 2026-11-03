@@ -1,15 +1,10 @@
 import Link from "next/link";
 
-/** TVC wordmark: the short name set tight in the display face, full name beside it. */
-export function Wordmark({ invert = false }: { invert?: boolean }) {
+/** TVC wordmark: the short name in the text face with the mark's red dot. */
+export function Wordmark() {
   return (
-    <Link href="/" className="group flex items-baseline gap-2" aria-label="TVC — TheVibeCoder, home">
-      <span className="font-display text-2xl font-extrabold leading-none tracking-[-0.04em]">
-        tvc<span className="text-signal">.</span>
-      </span>
-      <span className={`text-sm ${invert ? "text-navy-muted" : "text-muted"} group-hover:text-current`}>
-        TheVibeCoder
-      </span>
+    <Link href="/" className="font-display text-lead leading-none font-medium tracking-[-0.03em]" aria-label="TVC, TheVibeCoder, home">
+      tvc<span className="text-accent-text">.</span>
     </Link>
   );
 }
