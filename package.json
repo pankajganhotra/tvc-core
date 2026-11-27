@@ -13,7 +13,7 @@
     "build": "tsx scripts/sync-icons.ts && next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "check": "tsx scripts/validate.ts",
     "tvc": "python3 tools/tvc.py"
   },
