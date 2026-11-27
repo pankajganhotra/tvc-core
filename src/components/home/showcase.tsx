@@ -78,7 +78,7 @@ export function Showcase({
       >
         {/* The heading's two halves sit above and below the frame; display:contents keeps them one h2. */}
         <h2 className="contents">
-          <span className="row-start-1 block text-center">{first}</span>
+          <span className="row-start-1 block text-center">{first}</span>{" "}
           <span
             className={`relative z-10 row-start-3 mt-[0.12em] block text-center transition-[opacity,transform] duration-700 ease-out ${
               shown(1) ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"

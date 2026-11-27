@@ -20,7 +20,7 @@ export const services = [
     id: "mobile-apps",
     title: "Mobile apps, store to release",
     tagline: "Flutter and Android apps taken all the way to Google Play.",
-    detail: "Design, build, signing, store listing, policy pages and the release pipeline — the same setup our own apps ship on.",
+    detail: "Design, build, signing, store listing, policy pages and the release pipeline, on the same setup our own apps ship on.",
   },
   {
     id: "product-engineering",
@@ -37,7 +37,7 @@ export const services = [
   {
     id: "web3",
     title: "Web3 and on-chain integrations",
-    tagline: "Wallet flows, signing and contract reads — without the cult.",
+    tagline: "Wallet flows, signing and contract reads, without the cult.",
     detail: "EVM and Solana integrations inside product UX that people who don't care about crypto can actually finish.",
   },
   {
@@ -121,17 +121,17 @@ export const serviceFields = [
 
 /** The weekly loop drawn as one bar; `weight` is how long each stage really takes. */
 export const processStages = [
-  { title: "Frame the problem", duration: "Two or three days", weight: 1, detail: "First we narrow the scope to what moves the metric." },
-  { title: "Architect and prototype", duration: "The first week", weight: 2, detail: "Then a working prototype, contracts and a real environment." },
-  { title: "Build in tight loops", duration: "Weekly, until launch", weight: 6, detail: "Next, weekly increments, instrumented end to end." },
-  { title: "Ship and harden", duration: "The last week", weight: 2, detail: "Last, budgets, roles and CI/CD before launch, never after." },
+  { title: "Frame the problem", duration: "Two or three days", weight: 1, detail: "We narrow the scope to the part of the product the metric depends on." },
+  { title: "Architect and prototype", duration: "The first week", weight: 2, detail: "A working prototype, contracts and a real environment." },
+  { title: "Build in tight loops", duration: "Weekly, until launch", weight: 6, detail: "Weekly increments, instrumented end to end." },
+  { title: "Ship and harden", duration: "The last week", weight: 2, detail: "Performance budgets, roles and CI/CD go in before launch." },
 ] as const;
 
 export const process = [
-  { title: "Frame the problem", detail: "Quick discovery. We narrow the scope to what moves the metric, not the whole platform." },
+  { title: "Frame the problem", detail: "A short discovery that narrows the scope to the part of the platform the metric depends on." },
   { title: "Architect and prototype", detail: "A tight architecture sketch, contracts and a working prototype within the first week." },
   { title: "Build in tight loops", detail: "Weekly increments, instrumented end to end, with a real environment from day one." },
-  { title: "Ship and harden", detail: "Performance budgets, observability, RBAC and CI/CD before launch — never after." },
+  { title: "Ship and harden", detail: "Performance budgets, observability, RBAC and CI/CD go in before launch." },
 ];
 
 export const engagements = [
