@@ -73,7 +73,7 @@ free tier at launch.
 | 4 | Beyond weddings | Birthdays, farewells, group gifts for a colleague; reverse lookup: "what did I give at their wedding" from your own register. |
 
 Each phase gets its own implementation plan; Phase 1's will be
-`docs/superpowers/plans/2026-11-27-lifafa-phase1.md` once this design is approved.
+`docs/superpowers/plans/2026-11-27-lifafa-phase1.md` (written 27 Nov 2026).
 
 ## 5. How it works (decided)
 
@@ -131,9 +131,8 @@ writes, so clients never compute totals.
 
 ## 9. Open questions
 
-- Should Phase 1 include housewarming (gruh pravesh) from day one? The reel's comments mention it
-  (new-home gifts), and it is the same flow.
-- Free forever, or a one-time ₹199 "premium invitation" template pack in Phase 2? No ads either way.
+- Housewarming (gruh pravesh): included in Phase 1 (decided 27 Nov 2026, same flow).
+- Pricing: free in Phase 1 (decided 27 Nov 2026); a paid invitation pack stays an open question for Phase 2. No ads either way.
 
 ## 10. Name
 
@@ -149,7 +148,7 @@ writes, so clients never compute totals.
 4. **Scope and boundaries.** Phase 1: guest page (view, contribute, thank-you state) and couple app (create event, goals, UPI test, share, register, confirm, export). Anti-goals: amounts on public view, leaderboards, a sign-up wall for guests, anything that looks like a payment app or a loan.
 5. **States and ranges.** Goals 1–6; title up to 40 characters; targets ₹5,000–₹50,00,000; guests 20–1,500 per event; register up to ~800 rows. States: no goals yet, goal fully funded (still accepts blessings), event over, UPI app not installed (desktop or iPhone without GPay → QR + VPA copy), payment cancelled in the UPI app, slow network (page must work under 100 KB of JS on 3G).
 6. **Interaction and layout.** Guest page: single column, couple header → goals → sticky "Give shagun" bar; amount chips first, custom amount second; message optional. After paying: a full-screen thank-you with the couple's own line. Couple app: register as a dense list with search and filters (pending / confirmed / cash), one-tap confirm with undo.
-7. **Constraints and open decisions.** Hindi and English from Phase 2 (copy written so Hindi fits: no idioms that do not translate). WCAG AA contrast on the paper palette. ⚑ housewarming in Phase 1, ⚑ pricing (§9–10). The builder must not invent: the couple's thank-you copy, any claim about safety or verification of payments.
+7. **Constraints and open decisions.** Hindi and English from Phase 2 (copy written so Hindi fits: no idioms that do not translate). WCAG AA contrast on the paper palette. housewarming in Phase 1 and free pricing (decided 27 Nov 2026). The builder must not invent: the couple's thank-you copy, any claim about safety or verification of payments.
 
 ## 12. Security notes (security-guidance lens)
 
