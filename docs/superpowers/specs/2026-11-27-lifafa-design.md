@@ -2,6 +2,13 @@
 
 Status: draft for review · Owner: TVC - TheVibeCoder · Date: 2026-11-27 · Name: Shagun Lifafa (working)
 
+> **Decision, 27 Nov 2026 — no server.** No pledge recording and no Cloud Functions (Firebase Spark plan).
+> Guests pay by UPI deep link, with their name in the payment note, and nothing is written online. The couple
+> keeps the register by hand in the app (the payments show up in their own UPI app) and the app publishes
+> `publicSnapshots/<code>` itself; Firestore rules let only the event owner write it, with whitelisted fields.
+> Sections below that mention a `pledge` Function, "I've paid", rate limits or Function-maintained totals are
+> superseded by this note.
+
 ## 1. Intent
 
 A wedding gift wishlist for India where guests put their shagun toward something the couple is
@@ -51,8 +58,8 @@ free tier at launch.
 - **No custody.** Payments use UPI deep links (`upi://pay?pa=<couple VPA>&pn=<name>&am=<amount>&tn=<note>&cu=INR`)
   and a UPI QR for desktop. The app records a *pledge* and the guest's "I've paid"; nothing in
   TVC's systems moves money, so no payment-aggregator licence, KYC or GST on gift amounts.
-- Contributions are **self-reported** until the couple confirms them (one tap, matched against
-  their UPI app). Progress bars count confirmed amounts; pending ones show separately to the couple.
+- Contributions are **entered by the couple** in the register (UPI, cash, gifts), checked against their own UPI app;
+  progress bars count what they have entered.
 - Android first; Flutter stable, minSdk 26, targetSdk 35 (same toolchain as OpenPace / Settle Up).
 - Backend: Firebase (Auth with Google sign-in, Firestore, Cloud Functions TS, FCM, Hosting off).
 - Guest web page: Next.js on Vercel at `lifafa.thevibecoder.co.in/<code>` (apps-infra `web.subdomain`),

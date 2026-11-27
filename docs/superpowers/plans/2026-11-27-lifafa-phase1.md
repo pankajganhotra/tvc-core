@@ -4,6 +4,8 @@
 
 **Goal:** A couple creates a wedding or housewarming wishlist in the Android app and shares a link; guests open it on any phone, give shagun by UPI straight to the couple, and the couple confirms each gift into a private register — live on Play internal testing and `lifafa.thevibecoder.co.in`.
 
+> **Updated 27 Nov 2026 — no server:** Tasks 3 and 8 shrink. There is no `pledge`, `claim`, `onContributionWrite` or rate limiting; the app sums its own register into each goal and writes `publicSnapshots/<code>` (rules: owner only, whitelisted fields). The guest page's "I've paid" became a plain Done link to the thank-you page, and the guest's name goes into the UPI note. Push notifications for gifts are dropped. Built so far: `pankajganhotra/lifafa` (rules + tests, reference logic, guest page with 11 e2e tests), Firebase project `tvc-lifafa` with Firestore in asia-south1 and rules deployed.
+
 **Architecture:** One repo, three parts. `app/` is the couple's Flutter app (Riverpod, Firestore with offline persistence). `functions/` holds Cloud Functions (TypeScript) that own every write a guest can trigger and maintain the public snapshot and goal totals. `web/` is the guest page (Next.js on Vercel, server-rendered from `publicSnapshots`, plain `upi://` links, no client framework state beyond the form). Money never passes through any of it.
 
 **Tech Stack:** Flutter stable / Dart 3, flutter_riverpod 2, cloud_firestore, firebase_auth + google_sign_in, firebase_messaging, share_plus, qr_flutter, url_launcher, pdf + printing; Firebase Functions v2 (Node 24, TypeScript), firebase-admin, zod; Next.js 16 (App Router) + Tailwind 4 on Vercel; Vitest, firebase-functions-test, Firestore emulator, flutter_test, Playwright for the guest page.
