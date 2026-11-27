@@ -9,7 +9,7 @@
   "platforms": [
     "android"
   ],
-  "repo": "",
+  "repo": "https://github.com/pankajganhotra/lifafa.git",
   "privacy": {
     "accounts": true,
     "ads": false,
