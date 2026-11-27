@@ -8,6 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "predev": "tsx scripts/sync-icons.ts",
     "dev": "next dev",
     "build": "tsx scripts/sync-icons.ts && next build",
     "start": "next start",
