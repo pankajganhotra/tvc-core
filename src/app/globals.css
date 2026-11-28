@@ -225,22 +225,19 @@ pre {
 }
 
 /*
- * Homepage ("live studio"): a bright ground, one colour per business line, and a grotesque face.
+ * Homepage ("live studio"): a cool light ground, ink type and one cobalt accent.
+ * Colour comes from the real app screens and reel frames; the chrome stays quiet.
  * Scoped to .live so the app pages, policies and admin keep the dark editorial tokens above.
  */
 .live {
-  --bg: #fbfbf8;
-  --surface: #f0efea;
-  --surface-2: #e4e2db;
-  --ink: #15130f;
-  --muted: #5f5b53;
-  --accent: #e0262d;
+  --bg: #f5f6f7;
+  --surface: #ebedf0;
+  --surface-2: #dfe2e6;
+  --ink: #16181d;
+  --muted: #5b606b;
+  --accent: #2b50ff;
   --accent-ink: #ffffff;
-  --accent-text: #c21c23;
-  --line-apps: #1e9e57;
-  --line-web: #2457f5;
-  --line-content: #ff6b1a;
-  --line-trading: #6a4df4;
+  --accent-text: #1f3fd6;
   color-scheme: light;
   background: var(--bg);
   color: var(--ink);
@@ -249,14 +246,14 @@ pre {
   line-height: 1.55;
 }
 body:has(.live) {
-  background: #fbfbf8;
+  background: #f5f6f7;
 }
 .live :focus-visible {
   outline-color: var(--accent);
 }
 .live ::selection {
-  background: var(--line-content);
-  color: #fff;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* The hero wall: real app screens and reel frames drifting up in columns at different speeds. */
@@ -273,7 +270,7 @@ body:has(.live) {
 
 /* The live dot: one soft pulse, the only ambient motion outside the wall. */
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--line-apps) 55%, transparent); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
   100% { box-shadow: 0 0 0 10px transparent; }
 }
 .live-dot {

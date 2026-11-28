@@ -99,7 +99,6 @@ export default function Home() {
   const lines = [
     {
       id: "apps",
-      color: "bg-[var(--line-apps)]",
       title: "Apps",
       body: `${apps.length} Android apps of our own, from a brick breaker to a calorie tracker that reads Indian thalis.`,
       href: "#apps",
@@ -108,7 +107,6 @@ export default function Home() {
     },
     {
       id: "web",
-      color: "bg-[var(--line-web)]",
       title: "Websites and SaaS",
       body: "Web platforms, realtime systems and dashboards for founders, from the first Figma frame to production.",
       href: "#work",
@@ -117,7 +115,6 @@ export default function Home() {
     },
     {
       id: "content",
-      color: "bg-[var(--line-content)]",
       title: "AI content",
       body: "Brightwater, a Pixar-style world of short reversal stories, made with our own reel pipeline.",
       href: "#content",
@@ -126,7 +123,6 @@ export default function Home() {
     },
     {
       id: "trading",
-      color: "bg-[var(--line-trading)]",
       title: "Trading research",
       body: "We backtest systematic strategies on index options before a single rupee goes in. Research first, always.",
       href: null,
@@ -151,11 +147,11 @@ export default function Home() {
         {/* Hero: what TVC does on the left, a live wall of its own screens and characters on the right */}
         <section className={`${frame} grid items-center gap-10 pt-6 pb-16 md:grid-cols-12 md:pt-10`}>
           <div className="md:col-span-7">
-            <p className="inline-flex items-center gap-3 rounded-full bg-surface px-4 py-2 text-small">
-              <span aria-hidden className="live-dot size-2.5 rounded-full bg-[var(--line-apps)]" />
+            <p className="inline-flex items-center gap-3 text-small text-muted">
+              <span aria-hidden className="live-dot size-2 rounded-full bg-accent" />
               {onPlay} apps on Google Play{latest ? `, latest release ${dateFmt.format(new Date(latest))}` : ""}
             </p>
-            <h1 className="mt-8 text-[clamp(3rem,8.4vw,7.75rem)] leading-[0.92] font-extrabold tracking-[-0.045em] [font-stretch:92%]">
+            <h1 className="mt-6 max-w-[14ch] text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.04em]">
               We build apps, websites and AI shows, and ship every week.
             </h1>
             <p className="mt-8 max-w-[46ch] text-lead leading-[1.45] text-muted">
@@ -163,10 +159,10 @@ export default function Home() {
               {apps.length} apps, a Pixar-style reel world, and the pipelines behind them.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href={mail("New project")} className={`${button} rounded-full bg-accent font-semibold text-accent-ink hover:bg-ink`}>
+              <a href={mail("New project")} className={`${button} rounded-full bg-accent font-medium text-accent-ink hover:bg-ink`}>
                 Start a project
               </a>
-              <a href="#apps" className={`${button} rounded-full bg-surface font-semibold hover:bg-surface-2`}>
+              <a href="#apps" className={`${button} rounded-full font-medium shadow-[inset_0_0_0_1px_var(--surface-2)] hover:bg-surface`}>
                 See our apps
               </a>
             </div>
@@ -187,7 +183,7 @@ export default function Home() {
                       alt=""
                       width={360}
                       height={i % 4 === 1 ? 360 : 640}
-                      className={`w-full rounded-2xl bg-surface object-cover object-top shadow-[0_8px_30px_-12px_rgb(21_19_15/0.35)] ${i % 4 === 1 ? "aspect-square" : "aspect-[9/16]"}`}
+                      className={`w-full rounded-2xl bg-surface object-cover object-top shadow-[0_1px_2px_rgb(22_24_29/0.08)] ${i % 4 === 1 ? "aspect-square" : "aspect-[9/16]"}`}
                     />
                   ))}
                 </div>
@@ -196,23 +192,23 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Four business lines, each in its own colour */}
-        <section aria-label="What TVC does" className={`${frame} grid gap-3 sm:grid-cols-2 lg:grid-cols-4`}>
+        {/* Four business lines as one quiet row; the screens above carry the colour */}
+        <section aria-label="What TVC does" className={`${frame} grid gap-x-8 gap-y-10 border-t border-surface-2 pt-10 sm:grid-cols-2 lg:grid-cols-4`}>
           {lines.map((l) => {
             const inner = (
               <>
-                <h2 className="text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] leading-[1] font-bold tracking-[-0.03em]">{l.title}</h2>
-                <p className="mt-4 max-w-[34ch] text-body leading-[1.45] text-white/90">{l.body}</p>
+                <h2 className="text-lead leading-[1.15] font-semibold tracking-[-0.02em]">{l.title}</h2>
+                <p className="mt-3 max-w-[34ch] text-body leading-[1.5] text-muted">{l.body}</p>
                 {l.img && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={l.img} alt="" width={320} height={240} loading="lazy" className="mt-6 aspect-[4/3] w-full rounded-xl object-cover object-top" />
+                  <img src={l.img} alt="" width={320} height={240} loading="lazy" className="mt-6 aspect-[4/3] w-full rounded-xl bg-surface object-cover object-top" />
                 )}
-                {l.cta && <span className="mt-auto pt-6 font-semibold underline decoration-2 underline-offset-[6px]">{l.cta}</span>}
+                {l.cta && <span className="mt-auto pt-5 font-medium text-accent-text underline decoration-1 underline-offset-[6px] group-hover:text-ink">{l.cta}</span>}
               </>
             );
-            const cls = `${l.color} flex min-h-[22rem] flex-col rounded-3xl p-6 text-white md:p-8`;
+            const cls = "group flex flex-col";
             return l.href ? (
-              <a key={l.id} href={l.href} className={`${cls} transition-transform duration-200 hover:-translate-y-1 active:scale-[0.99]`}>
+              <a key={l.id} href={l.href} className={cls}>
                 {inner}
               </a>
             ) : (
@@ -229,11 +225,11 @@ export default function Home() {
         </section>
 
         {/* Content: the Brightwater cast */}
-        <section id="content" className="mt-28 scroll-mt-6 bg-[var(--line-content)] py-20 text-white md:py-28">
+        <section id="content" className="mt-28 scroll-mt-6 bg-surface py-20 md:py-28">
           <div className={frame}>
             <div className="grid gap-8 md:grid-cols-12 md:items-end">
-              <h2 className="text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.9] font-extrabold tracking-[-0.045em] md:col-span-7">Brightwater</h2>
-              <p className="max-w-[44ch] text-lead leading-[1.45] md:col-span-5">
+              <h2 className="text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.95] font-semibold tracking-[-0.04em] md:col-span-7">Brightwater</h2>
+              <p className="max-w-[44ch] text-lead leading-[1.45] text-muted md:col-span-5">
                 A sunny city where the people who judge by money keep getting outplayed by the people they underestimate. Short Pixar-style
                 reels, coming to Instagram and YouTube Shorts.
               </p>
@@ -242,9 +238,9 @@ export default function Home() {
               {CAST.map((c) => (
                 <li key={c.key}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/studio/bw-${c.key}.jpg`} alt={`${c.name}, a Brightwater character`} width={256} height={256} loading="lazy" className="aspect-square w-full rounded-2xl bg-white/20 object-cover" />
-                  <p className="mt-3 font-bold">{c.name}</p>
-                  <p className="text-small text-white/85">{c.line}</p>
+                  <img src={`/studio/bw-${c.key}.jpg`} alt={`${c.name}, a Brightwater character`} width={256} height={256} loading="lazy" className="aspect-square w-full rounded-2xl bg-surface-2 object-cover" />
+                  <p className="mt-3 font-semibold">{c.name}</p>
+                  <p className="text-small text-muted">{c.line}</p>
                 </li>
               ))}
             </ul>
@@ -253,11 +249,11 @@ export default function Home() {
 
         {/* Services: four short statements in a grid instead of four full screens */}
         <section id="services" className={`${frame} scroll-mt-6 pt-28`}>
-          <h2 className="text-head leading-[1] font-bold tracking-[-0.035em]">For founders</h2>
+          <h2 className="text-head leading-[1] font-semibold tracking-[-0.035em]">For founders</h2>
           <ul className="mt-12 grid gap-3 md:grid-cols-2">
             {serviceFields.map((f, i) => (
               <li key={f.id} className={`rounded-3xl p-8 md:p-10 ${i === 0 ? "bg-ink text-bg" : "bg-surface"}`}>
-                <h3 className="text-[clamp(1.75rem,1.2rem+1.8vw,2.75rem)] leading-[1] font-bold tracking-[-0.03em]">{f.phrase}</h3>
+                <h3 className="text-[clamp(1.75rem,1.2rem+1.8vw,2.75rem)] leading-[1.05] font-semibold tracking-[-0.03em]">{f.phrase}</h3>
                 <p className={`mt-5 max-w-[48ch] ${i === 0 ? "text-bg/80" : "text-muted"}`}>{f.detail}</p>
               </li>
             ))}
@@ -266,19 +262,19 @@ export default function Home() {
 
         {/* Client work */}
         <section id="work" className={`${frame} scroll-mt-6 pt-28`}>
-          <h2 className="text-head leading-[1] font-bold tracking-[-0.035em]">Client work</h2>
+          <h2 className="text-head leading-[1] font-semibold tracking-[-0.035em]">Client work</h2>
           <dl className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4">
             {proof.map((p) => (
               <div key={p.label} className="flex flex-col-reverse rounded-3xl bg-surface p-6">
                 <dt className="mt-3 text-small text-muted">{p.label}</dt>
-                <dd className="text-[clamp(2.25rem,1.5rem+2.5vw,3.5rem)] leading-none font-extrabold tracking-[-0.04em] tabular-nums">{p.value}</dd>
+                <dd className="text-[clamp(2.25rem,1.5rem+2.5vw,3.5rem)] leading-none font-semibold tracking-[-0.04em] tabular-nums">{p.value}</dd>
               </div>
             ))}
           </dl>
           <ul className="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
             {work.map((w) => (
               <li key={w.id}>
-                <h3 className="text-lead leading-[1.3] font-bold">{w.title}</h3>
+                <h3 className="text-lead leading-[1.3] font-semibold">{w.title}</h3>
                 <p className="mt-1 text-small text-muted">
                   {w.sector}, {w.years}. {w.stack.join(", ")}
                 </p>
@@ -291,15 +287,14 @@ export default function Home() {
 
         {/* Process: the weekly loop as one bar, each stage as long as it really takes */}
         <section id="process" className={`${frame} pt-28`}>
-          <h2 className="text-head leading-[1] font-bold tracking-[-0.035em]">Shipped in weekly loops</h2>
+          <h2 className="text-head leading-[1] font-semibold tracking-[-0.035em]">Shipped in weekly loops</h2>
           <ol className="mt-12 flex flex-col gap-3 md:flex-row">
             {processStages.map((s, i) => {
-              const field = ["bg-[var(--line-web)]", "bg-[var(--line-apps)]", "bg-[var(--line-content)]", "bg-[var(--line-trading)]"][i];
-              return (
-                <li key={s.title} className="flex min-w-0 flex-col" style={{ flexGrow: s.weight, flexBasis: 0 }}>
-                  <div className={`${field} rounded-3xl p-6 text-white md:min-h-[11rem]`}>
-                    <p className="text-lead leading-[1.15] font-bold">{s.duration}</p>
-                    <p className="mt-2 text-white/90">{s.detail}</p>
+                            return (
+                <li key={s.title} className="flex min-w-0 flex-col md:min-w-[12rem]" style={{ flexGrow: s.weight, flexBasis: 0 }}>
+                  <div className={`rounded-3xl p-6 md:min-h-[11rem] ${i === 0 ? "bg-ink text-bg" : "bg-surface"}`}>
+                    <p className="text-lead leading-[1.15] font-semibold">{s.duration}</p>
+                    <p className={`mt-2 ${i === 0 ? "text-bg/80" : "text-muted"}`}>{s.detail}</p>
                   </div>
                 </li>
               );
@@ -309,9 +304,9 @@ export default function Home() {
 
         {/* Pricing */}
         <section id="pricing" className={`${frame} scroll-mt-6 pt-28`}>
-          <div className="grid gap-12 md:grid-cols-12">
+          <div className="grid gap-12 md:grid-cols-12 [&>*]:min-w-0">
             <div className="md:col-span-4">
-              <h2 className="text-head leading-[1] font-bold tracking-[-0.035em]">Ways to work</h2>
+              <h2 className="text-head leading-[1] font-semibold tracking-[-0.035em]">Ways to work</h2>
               <p className="mt-6 max-w-[30ch] text-muted">
                 Starting prices, so you can tell quickly whether we fit. One senior engineer leads every engagement.
               </p>
@@ -319,10 +314,10 @@ export default function Home() {
                 Ask which one fits
               </a>
             </div>
-            <div className="grid gap-3 md:col-span-8 lg:grid-cols-2">
+            <div className="grid gap-3 md:col-span-8 lg:grid-cols-2 [&>*]:min-w-0">
               {groups.map((g) => (
                 <div key={g.name} className="rounded-3xl bg-surface p-8">
-                  <h3 className="text-lead font-bold">{g.name}</h3>
+                  <h3 className="text-lead font-semibold">{g.name}</h3>
                   <ul className="mt-6 space-y-6">
                     {g.items.map((e) => (
                       <li key={e.id}>
@@ -345,12 +340,12 @@ export default function Home() {
         {/* The close */}
         <section id="contact" className={`${frame} pt-28`}>
           <div className="rounded-[2rem] bg-ink px-6 py-16 text-bg md:px-14 md:py-24">
-            <h2 className="text-[clamp(3rem,9vw,8.5rem)] leading-[0.9] font-extrabold tracking-[-0.045em]">Ship yours with us.</h2>
+            <h2 className="text-[clamp(2.75rem,7vw,6rem)] leading-[0.95] font-semibold tracking-[-0.04em]">Ship yours with us.</h2>
             <div className="mt-12 grid gap-6 md:grid-cols-12 md:items-end">
               <p className="text-lead leading-[1.45] text-bg/85 md:col-span-6">
                 Tell us what you&rsquo;re building and when it needs to be live. We reply within a working day.
               </p>
-              <a href={mail("New project")} className={`${button} min-h-14 rounded-full bg-accent font-semibold text-accent-ink hover:bg-bg hover:text-ink md:col-span-3 md:col-start-10`}>
+              <a href={mail("New project")} className={`${button} min-h-14 rounded-full bg-accent font-medium text-accent-ink hover:bg-bg hover:text-ink md:col-span-3 md:col-start-10`}>
                 Start a project
               </a>
             </div>

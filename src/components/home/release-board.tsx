@@ -24,7 +24,7 @@ export function ReleaseBoard({ apps, initial }: { apps: BoardApp[]; initial: str
 
   return (
     <div className="mx-auto mt-[var(--section-gap)] max-w-[1440px] px-[var(--margin)]">
-      <h3 className="rise font-display text-head leading-[1] font-light tracking-[-0.04em]" data-step={0}>
+      <h3 className="rise font-display text-head leading-[1] font-semibold tracking-[-0.035em]" data-step={0}>
         Where each one stands today
       </h3>
 
@@ -58,7 +58,7 @@ export function ReleaseBoard({ apps, initial }: { apps: BoardApp[]; initial: str
 
       <div className="rise mt-12 grid grid-cols-1 gap-10 md:grid-cols-12" data-step={2} aria-live="polite">
         <div className="min-w-0 md:col-span-7">
-          <p className="font-display text-head leading-[1.05] font-light tracking-[-0.03em]">
+          <p className="font-display text-head leading-[1.05] font-semibold tracking-[-0.03em]">
             {app.name} is in {app.stage.toLowerCase()}.
           </p>
           <p className="mt-4 max-w-[52ch]">{app.tagline}</p>
