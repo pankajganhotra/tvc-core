@@ -2,7 +2,7 @@
   "slug": "lifafa",
   "name": "Shagun Lifafa",
   "packageName": "in.co.thevibecoder.lifafa",
-  "status": "idea",
+  "status": "development",
   "tagline": "Wedding wishlist: guests give shagun toward what you are saving for",
   "description": "A wedding wishlist for India. The couple lists what they are saving for, such as a honeymoon or a first-home down payment, and guests give their shagun toward it by UPI, straight to the couple. Guests see how far each goal has got, never what anyone gave. The couple keeps a private shagun register of UPI, cash and gifts.",
   "category": "Lifestyle",
@@ -37,14 +37,8 @@
         "optional": false
       },
       {
-        "type": "Guest names, messages and pledged amounts",
-        "purpose": "Entered by guests on your wishlist page; visible only to you and your co-hosts",
-        "shared": false,
-        "optional": false
-      },
-      {
-        "type": "Device or other IDs",
-        "purpose": "Push notifications when a guest gives shagun",
+        "type": "Guest names and amounts you record",
+        "purpose": "Your private shagun register (UPI, cash and gifts), entered by you; visible only to you and your co-hosts",
         "shared": false,
         "optional": false
       }
@@ -52,7 +46,6 @@
     "thirdParties": [
       "firebase-auth",
       "firebase-firestore",
-      "firebase-cloud-messaging",
       "google-sign-in"
     ],
     "extra": "Shagun Lifafa never holds, moves or processes money. The Pay with UPI button opens your guest's own UPI app (Google Pay, PhonePe, Paytm and others), which pays your UPI ID directly."
