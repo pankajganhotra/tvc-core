@@ -75,7 +75,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: actions/checkout@v5
+      - if: inputs.upload  # only play.py needs it; skipping lets build-only runs work without INFRA_REPO_TOKEN
+        uses: actions/checkout@v5
         with:
           repository: ${{ inputs.infra-repo || format('{0}/apps-infra', github.repository_owner) }}
           token: ${{ secrets.INFRA_REPO_TOKEN || github.token }}

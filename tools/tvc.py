@@ -177,6 +177,9 @@ def keychain_service() -> str:
 def keychain_get(slug: str, which: str = "store") -> str:
     """Store password lives under account '<slug>'; a differing key password under '<slug>:key'."""
     def find(account):
+        if not shutil.which("security"):
+            f = secret_file(account)
+            return f.read_text().strip() if f.exists() else None
         r = subprocess.run(["security", "find-generic-password", "-s", keychain_service(), "-a", account, "-w"],
                            capture_output=True, text=True)
         return r.stdout.strip() if r.returncode == 0 else None
@@ -186,7 +189,19 @@ def keychain_get(slug: str, which: str = "store") -> str:
     return pw
 
 
+def secret_file(account: str) -> Path:
+    # shortcut: off macOS the password is a 0600 file next to the keystores, not an OS keyring;
+    # switch to secret-tool/libsecret if this machine ever has other users.
+    return Path(os.path.expanduser(shared()["android"]["keysDir"])) / ".passwords" / account.replace(":", "__")
+
+
 def keychain_set(account: str, password: str) -> None:
+    if not shutil.which("security"):
+        f = secret_file(account)
+        f.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        f.touch(mode=0o600)
+        f.write_text(password)
+        return
     # -U updates an existing item. The password is briefly visible in this process's argv;
     # acceptable on a single-user Mac, and keytool itself only ever receives it via env.
     subprocess.run(["security", "add-generic-password", "-U", "-s", keychain_service(), "-a", account,
@@ -299,7 +314,7 @@ def print_key_summary(app: dict, ks: Path) -> None:
     s = app["slug"]
     print(f"""keystore  {ks}
 alias     {key_alias(app)}
-password  macOS Keychain → service '{keychain_service()}', account '{s}'
+password  {'macOS Keychain' if shutil.which('security') else 'file ' + str(secret_file(s)) + ' ·'} service '{keychain_service()}', account '{s}'
 SHA-1     {app['signing'].get('uploadKeySha1')}
 SHA-256   {app['signing'].get('uploadKeySha256')}
 
@@ -338,7 +353,7 @@ def cmd_keys_backup(a):
     import getpass
     import tarfile
     root = Path(os.path.expanduser(shared()["android"]["keysDir"]))
-    slugs = sorted(d.name for d in root.iterdir() if d.is_dir()) if root.exists() else []
+    slugs = sorted(d.name for d in root.iterdir() if d.is_dir() and not d.name.startswith(".")) if root.exists() else []
     if not slugs:
         sys.exit(f"no keystores under {root}")
     passphrase = getpass.getpass("backup passphrase (store it in your password manager): ")
@@ -1007,7 +1022,7 @@ def cmd_doctor(a):
     for tool in ("keytool", "openssl", "security", "pnpm", "vercel", "gh"):
         path = shutil.which(tool)
         print(f"{'✓' if path else '✗'} {tool:<9} {path or 'not found'}")
-        ok &= bool(path) or tool in ("gh",)
+        ok &= bool(path) or tool in ("gh", "security")  # no `security` off macOS: passwords go to files
     key = os.environ.get("PLAY_SERVICE_ACCOUNT_JSON") or os.path.expanduser(shared()["playConsole"]["serviceAccountKey"])
     if os.path.exists(key):
         mode = oct(os.stat(key).st_mode & 0o777)
