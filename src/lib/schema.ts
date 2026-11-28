@@ -93,6 +93,8 @@ export const appSchema = z.object({
       )
       .default([]),
     thirdParties: z.array(z.string()).default([]),
+    /** Where Delete account lives in the app, e.g. "Settings"; the delete-account page defaults to "Settings → Account". */
+    deleteInApp: z.string().optional(),
     extra: z.string().default(""),
   }),
   signing: z

@@ -48,7 +48,8 @@
       "firebase-firestore",
       "google-sign-in"
     ],
-    "extra": "Shagun Lifafa never holds, moves or processes money. The Pay with UPI button opens your guest's own UPI app (Google Pay, PhonePe, Paytm and others), which pays your UPI ID directly."
+    "extra": "Shagun Lifafa never holds, moves or processes money. The Pay with UPI button opens your guest's own UPI app (Google Pay, PhonePe, Paytm and others), which pays your UPI ID directly.",
+    "deleteInApp": "the account icon at the top right"
   },
   "signing": {
     "uploadKeySha1": "A9:1F:0C:AF:86:76:49:35:EC:35:35:5F:AF:DF:1A:3D:29:88:E7:B9",

@@ -22,7 +22,7 @@ export default async function DeleteAccountPage({ params }: PageProps<"/apps/[sl
       {app.privacy.accounts ? (
         <>
           <h2>Delete from the app</h2>
-          <p>Open {app.name} → Settings → Account → <strong>Delete account</strong>, then confirm.</p>
+          <p>Open {app.name} → {app.privacy.deleteInApp ?? "Settings → Account"} → <strong>Delete account</strong>, then confirm.</p>
 
           <h2>Or request by email</h2>
           <p>

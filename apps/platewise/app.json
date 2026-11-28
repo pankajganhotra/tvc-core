@@ -50,7 +50,8 @@
       "firebase-app-check",
       "google-sign-in"
     ],
-    "extra": "Meal photos are resized and stripped of location and other metadata on your phone, then sent to Google's Gemini API to identify the food. PlateWise does not store the photos. On Gemini's free tier, Google may use what is sent to improve its models. You can always add food by hand instead. PlateWise gives general estimates, not medical advice."
+    "extra": "Meal photos are resized and stripped of location and other metadata on your phone, then sent to Google's Gemini API to identify the food. PlateWise does not store the photos. On Gemini's free tier, Google may use what is sent to improve its models. You can always add food by hand instead. PlateWise gives general estimates, not medical advice.",
+    "deleteInApp": "Settings"
   },
   "signing": {
     "uploadKeySha1": "20:07:AB:09:89:0A:8E:B2:7F:CB:01:E9:3B:0D:EA:98:C6:6C:06:D8",
