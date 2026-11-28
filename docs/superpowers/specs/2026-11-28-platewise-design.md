@@ -1,15 +1,15 @@
-# Thali — Product Design
+# PlateWise — Product Design
 
-Status: approved direction (owner said "go with your decisions", 28 Nov 2026) · Owner: TVC - TheVibeCoder · Date: 2026-11-28 · Name: Thali (working)
+Status: approved direction (owner said "go with your decisions", 28 Nov 2026) · Owner: TVC - TheVibeCoder · Date: 2026-11-28 · Name: PlateWise (working)
 
 ## 1. Intent
 
-A calorie and diet tracker that understands Indian food. Snap a photo of the plate, get "2 roti, 1 katori dal,
-½ katori sabzi, ~620 kcal" back in seconds, fix anything wrong with a tap, and see whether you are on course for
+A calorie and diet tracker that understands Indian food. Snap a photo of the plate, get "2 roti, 1 bowl dal,
+½ bowl sabzi, ~620 kcal" back in seconds, fix anything wrong with a tap, and see whether you are on course for
 your goal weight and when you will reach it.
 
 Why: the owner wants it for himself and sees a gap. Existing trackers (HealthifyMe, MyFitnessPal) either bury the
-logging behind paywalls and coaching upsells or don't know a katori from a cup. Success = the owner logs every
+logging behind paywalls and coaching upsells or size portions in cups and ounces, not the bowls and rotis an Indian plate is made of. Success = the owner logs every
 meal for 30 days without it feeling like a chore, and the projections match what the scale does.
 
 ## 2. Goals, non-goals, anti-goals
@@ -32,7 +32,7 @@ meal for 30 days without it feeling like a chore, and the projections match what
 ## 3. Constraints
 
 - Same stack as Lifafa: Flutter (Dart 3), Riverpod, Firebase Auth (Google), Firestore with offline persistence,
-  Firebase project `tvc-thali` on **Spark**. No Cloud Functions, no Cloud Storage (both need Blaze).
+  Firebase project `tvc-platewise` on **Spark**. No Cloud Functions, no Cloud Storage (both need Blaze).
 - AI: **Firebase AI Logic** (`firebase_ai` package) → **Gemini Developer API, Flash model**, free tier. No own
   server and no API key in the app (AI Logic proxies; **App Check with Play Integrity** enforced so the quota can't
   be stolen). Model name is one constant in `lib/ai/model.dart`
@@ -41,7 +41,7 @@ meal for 30 days without it feeling like a chore, and the projections match what
   photos are resized to ≤1024 px and EXIF stripped before sending; never stored by us.
 - Personal cap: 40 AI calls per user per day (counter in Firestore, checked client-side; it is a quota guard, not
   security). Over the cap → manual entry still works.
-- applicationId `in.co.thevibecoder.thali`; minSdk 26; Play internal testing first (`./tvc release thali --track internal`).
+- applicationId `in.co.thevibecoder.platewise`; minSdk 26; Play internal testing first (`./tvc release platewise --track internal`).
 - Energy in **kcal**, mass in **grams**, integers in storage (kcal int, grams int, body weight in grams int).
 
 ## 4. Approaches considered
@@ -69,7 +69,7 @@ target date. Outputs shown on one screen:
 ### Logging a meal
 1. Camera or gallery → resize/strip → Gemini with a fixed prompt + **JSON schema** response:
    `{items:[{name, portion_text, grams, kcal, protein_g, carbs_g, fat_g, confidence}], meal_guess}`.
-   The prompt asks for Indian household units (roti, katori, plate, piece, glass) and a separate "cooking oil/ghee"
+   The prompt asks for household units in English (piece, bowl, plate, glass, tbsp) and a separate "cooking oil/ghee"
    line when frying or tadka is visible.
 2. Editable list: portion chips (½× / 1× / 1.5× / 2×) scale all macros; rename, delete, add item.
    Low-confidence items are highlighted.
@@ -114,4 +114,4 @@ projected-vs-actual weight error at day 30 < 1 kg.
 ## 9. Left to the builder
 - Chart library (fl_chart unless a TVC app already uses another).
 - Exact prompt wording, kept in `lib/ai/prompt.dart`, checked against 10 photos of common plates.
-- Play name check before release (fallbacks: Thali Track, Katori).
+- Play name check before release (fallbacks: Plate Check, MealWise).

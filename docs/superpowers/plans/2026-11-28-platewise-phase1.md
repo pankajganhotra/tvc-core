@@ -1,4 +1,4 @@
-# Thali Phase 1 (Photo Log, Targets, Projections) Implementation Plan
+# PlateWise Phase 1 (Photo Log, Targets, Projections) Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -8,20 +8,21 @@
 
 **Tech Stack:** Flutter stable / Dart 3.14, flutter_riverpod 3, firebase_core, firebase_auth (Google via `signInWithProvider`), cloud_firestore, firebase_ai, firebase_app_check, image_picker, image (resize + EXIF strip), fl_chart, intl; flutter_test, fake_cloud_firestore.
 
-**Spec:** `docs/superpowers/specs/2026-11-28-thali-design.md`
+**Spec:** `docs/superpowers/specs/2026-11-28-platewise-design.md`
 
 ## Global Constraints
 
-- Repo `~/Projects/thali`, GitHub `pankajganhotra/thali` (private); Flutter app in `app/`.
-- applicationId `in.co.thevibecoder.thali`; display name `Thali`; minSdk 26.
-- Firebase project `tvc-thali`, **Spark** plan: no Cloud Functions, no Cloud Storage.
+- Repo `~/Projects/platewise`, GitHub `pankajganhotra/platewise` (private); Flutter app in `app/`.
+- applicationId `in.co.thevibecoder.platewise`; display name `PlateWise`; minSdk 26.
+- Firebase project `tvc-platewise`, **Spark** plan: no Cloud Functions, no Cloud Storage.
 - Storage units: kcal `int`, grams `int`, body weight in grams `int`; dates as local `yyyy-mm-dd` strings.
 - BMI bands (Asian): `<18.5` under, `18.5–22.9` normal, `23–24.9` overweight, `≥25` obese.
 - BMR Mifflin-St Jeor: `10·kg + 6.25·cm − 5·age + 5` (male) / `− 161` (female). Activity factors 1.2 / 1.375 / 1.55 / 1.725 / 1.9.
 - 7700 kcal per kg. Rate presets 250 / 500 / 750 g per week. Max loss 1% body weight per week. Intake floor 1200 kcal (female) / 1500 kcal (male). Goal BMI floor 18.5. Protein target 1.2 g per kg goal weight. Under 18 → no targets.
 - AI: Gemini Flash via Firebase AI Logic (Gemini Developer API); model name only in `lib/ai/model.dart`; App Check (Play Integrity; debug provider in debug builds) enforced. Images ≤ 1024 px long edge, JPEG q80, EXIF stripped. Cap 40 AI calls per user per local day.
+- App name, UI copy and portion units in English only (no Hindi names or words such as katori; dish names like roti or dal are fine).
 - No ads, analytics or crash SDK. No guilt copy (no "you failed"; over target is shown in neutral ink, not red).
-- Commits as `Pankaj Ganhotra <pankajganhotra021@gmail.com>`. Release via `./tvc release thali --track internal`.
+- Commits as `Pankaj Ganhotra <pankajganhotra021@gmail.com>`. Release via `./tvc release platewise --track internal`.
 
 ## Review Focus
 
@@ -36,7 +37,7 @@
 ## File Structure
 
 ```
-thali/app/
+platewise/app/
   lib/main.dart                    Firebase + App Check init, Firestore persistence, ProviderScope
   lib/providers.dart               repo, uid, profile, day entries, weights
   lib/domain/body.dart             Profile, bmi, bmiBand, bmr, tdee, planTargets, earliestSafeDate
@@ -47,17 +48,17 @@ thali/app/
   lib/ai/prompt.dart               system prompt + response schema
   lib/ai/meal_reader.dart          MealReader, GeminiMealReader, parseMealJson
   lib/ai/image_prep.dart           prepareImage → resized, EXIF-free JPEG
-  lib/data/repo.dart               ThaliRepo
+  lib/data/repo.dart               PlateWiseRepo
   lib/ui/{onboarding,today,log,progress,settings}/
   test/                            unit + widget tests, test/fixtures/*.json model replies
-thali/firestore.rules, firebase.json, .github/workflows/app.yml
+platewise/firestore.rules, firebase.json, .github/workflows/app.yml
 ```
 
 ---
 
 ### Task 1: Repo, Firebase, body math and onboarding
 
-**Files:** `lib/domain/body.dart`, `lib/domain/units.dart`, `lib/ui/onboarding/*`, `test/body_test.dart`, `test/units_test.dart`, `test/onboarding_test.dart`; apps-infra `apps/thali/app.json`.
+**Files:** `lib/domain/body.dart`, `lib/domain/units.dart`, `lib/ui/onboarding/*`, `test/body_test.dart`, `test/units_test.dart`, `test/onboarding_test.dart`; apps-infra `apps/platewise/app.json`.
 
 **Interfaces — Produces:**
 - `enum Sex { male, female }`; `enum Activity { sedentary, light, moderate, active, veryActive }` (factors per Global Constraints)
@@ -69,7 +70,7 @@ thali/firestore.rules, firebase.json, .github/workflows/app.yml
 - `String earliestSafeDate(Profile p, String today)`; `String? validateGoal(Profile p)` → error text or null
 - `int cmFromFtIn(int ft, int inch)`; `int gramsFromLb(double lb)`; `String fmtKg(int g)`
 
-- [ ] Create repo; `flutter create --org in.co.thevibecoder --project-name thali app`; Firebase `tvc-thali` (Auth Google, Firestore asia-south1, AI Logic with Gemini Developer API, App Check Play Integrity); `google-services.json`; debug SHA-1 registered. `./tvc new thali --name Thali --tagline "Snap your thali, know your calories"`. Commit + push apps-infra.
+- [ ] Create repo; `flutter create --org in.co.thevibecoder --project-name platewise app`; Firebase `tvc-platewise` (Auth Google, Firestore asia-south1, AI Logic with Gemini Developer API, App Check Play Integrity); `google-services.json`; debug SHA-1 registered. `./tvc new platewise --name PlateWise --tagline "Snap your plate, know your calories"`. Commit + push apps-infra.
 - [ ] Write tests:
   - `bmi(70000,175)` ≈ 22.86 → `normal`; `bmi(72000,175)` ≈ 23.5 → `overweight`; 25.0 → `obese`; 18.4 → `under`.
   - male, 30 y, 175 cm, 80 kg: `bmr` = 1749; `tdee` (moderate) = 2711.
@@ -97,7 +98,7 @@ thali/firestore.rules, firebase.json, .github/workflows/app.yml
 
 ### Task 3: Meal reader (Gemini) and food math
 
-**Files:** `lib/domain/food.dart`, `lib/ai/{model,prompt,meal_reader,image_prep}.dart`, `test/food_test.dart`, `test/meal_reader_test.dart`, `test/fixtures/{thali_ok,not_json,absurd,empty}.json`.
+**Files:** `lib/domain/food.dart`, `lib/ai/{model,prompt,meal_reader,image_prep}.dart`, `test/food_test.dart`, `test/meal_reader_test.dart`, `test/fixtures/{plate_ok,not_json,absurd,empty}.json`.
 
 **Interfaces — Produces:**
 - `class FoodItem { String name; String portionText; int grams; int kcal; int proteinG; int carbsG; int fatG; double? confidence; }`
@@ -108,15 +109,15 @@ thali/firestore.rules, firebase.json, .github/workflows/app.yml
 - `List<FoodItem> parseMealJson(String raw)` — throws `MealReadError`
 - `Future<Uint8List> prepareImage(Uint8List raw)`
 
-- [ ] Tests: `scaleItem` ½× of a 240 kcal item → 120, macros halved; `mealForTime` 10:59 → breakfast, 23:50 → dinner; `parseMealJson(thali_ok)` → 4 items, first `roti`; `not_json` and `empty` → `MealReadError`; `absurd` → `MealReadError` (bounds 0 < kcal ≤ 3000, 0 < grams ≤ 2000 per item); `prepareImage` on a 4000×3000 JPEG with GPS EXIF → long edge 1024, no EXIF.
-- [ ] `GeminiMealReader`: `FirebaseAI.googleAI().generativeModel(model: kGeminiModel, generationConfig: json mime + schema from prompt.dart)`. Prompt asks for Indian household units and a separate "Cooking oil/ghee" item when frying or tadka is visible. Network path is checked in Task 6, not unit-tested.
+- [ ] Tests: `scaleItem` ½× of a 240 kcal item → 120, macros halved; `mealForTime` 10:59 → breakfast, 23:50 → dinner; `parseMealJson(plate_ok)` → 4 items, first `roti`; `not_json` and `empty` → `MealReadError`; `absurd` → `MealReadError` (bounds 0 < kcal ≤ 3000, 0 < grams ≤ 2000 per item); `prepareImage` on a 4000×3000 JPEG with GPS EXIF → long edge 1024, no EXIF.
+- [ ] `GeminiMealReader`: `FirebaseAI.googleAI().generativeModel(model: kGeminiModel, generationConfig: json mime + schema from prompt.dart)`. Prompt asks for household units in English (piece, bowl, plate, glass, tbsp) and a separate "Cooking oil/ghee" item when frying or tadka is visible. Network path is checked in Task 6, not unit-tested.
 - [ ] FAIL → implement → PASS. Commit.
 
 ### Task 4: Repo, rules, quota, offline
 
 **Files:** `lib/data/repo.dart`, `lib/providers.dart`, `lib/main.dart`, `firestore.rules`, `test/repo_test.dart`, `test/offline_test.dart`.
 
-**Interfaces — Consumes:** `Profile`, `planTargets`, `MealEntry`. **Produces:** `ThaliRepo(FirebaseFirestore db)`:
+**Interfaces — Consumes:** `Profile`, `planTargets`, `MealEntry`. **Produces:** `PlateWiseRepo(FirebaseFirestore db)`:
 `Stream<Profile?> profile(String uid)`; `Future<void> saveProfile(String uid, Profile p)` (writes `targets` too);
 `Stream<List<MealEntry>> day(String uid, String date)`; `addEntry`, `updateEntry`, `deleteEntry`;
 `Stream<Map<String,int>> kcalByDay(String uid, String from, String to)`; `Stream<Map<String,int>> weights(String uid)`; `setWeight(uid, date, grams)`;
@@ -127,7 +128,7 @@ thali/firestore.rules, firebase.json, .github/workflows/app.yml
 - [ ] Tests (fake_cloud_firestore): entry lands at `users/{uid}/entries` with its date; `takeAiCall` true ×40 then false, true again with tomorrow's date; `deleteAccount` leaves nothing under `users/{uid}`; `saveProfile` writes targets equal to `planTargets`; `setWeight` 2 kg below the profile weight updates `weightG` and lowers `targets.kcal`, 1.9 kg below changes neither.
 - [ ] `firestore.rules`: owner-only read/write on `users/{uid}` and subcollections; everything else denied. Verify with the emulator (`firebase emulators:exec`), owner allowed / stranger denied.
 - [ ] Offline widget test: reader throwing `SocketException` → "Photo logging needs a connection"; manual add still saves.
-- [ ] FAIL → implement → PASS. `firebase deploy --only firestore:rules --project tvc-thali`. Commit.
+- [ ] FAIL → implement → PASS. `firebase deploy --only firestore:rules --project tvc-platewise`. Commit.
 
 ### Task 5: UI — Today, Log, Progress, Settings
 
@@ -138,6 +139,6 @@ thali/firestore.rules, firebase.json, .github/workflows/app.yml
 
 ### Task 6: Release
 
-- [ ] Real phone, debug build with App Check debug token: a real thali photo returns items in < 10 s; text "2 aloo paratha with curd" returns 2–3 items.
-- [ ] `apps/thali/app.json`: privacy (accounts; body measurements, food log; meal photos processed by Google Gemini, not stored, disclosed in `extra`); `thirdParties` [firebase-auth, firebase-firestore, firebase-ai-logic, firebase-app-check, google-sign-in]; listing texts; icon. `./tvc keys`, `./tvc check`; commit + push apps-infra.
-- [ ] Release keystore; its SHA-1 in Firebase; `./tvc release thali --aab … --track internal`; install; log every meal for 3 days; file bugs. Commit.
+- [ ] Real phone, debug build with App Check debug token: a real photo of a home-cooked plate returns items in < 10 s; text "2 aloo paratha with curd" returns 2–3 items.
+- [ ] `apps/platewise/app.json`: privacy (accounts; body measurements, food log; meal photos processed by Google Gemini, not stored, disclosed in `extra`); `thirdParties` [firebase-auth, firebase-firestore, firebase-ai-logic, firebase-app-check, google-sign-in]; listing texts; icon. `./tvc keys`, `./tvc check`; commit + push apps-infra.
+- [ ] Release keystore; its SHA-1 in Firebase; `./tvc release platewise --aab … --track internal`; install; log every meal for 3 days; file bugs. Commit.
