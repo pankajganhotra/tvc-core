@@ -1,1 +1,18 @@
+PlateWise is a calorie and diet tracker that understands Indian food.
 
+SNAP YOUR PLATE
+Take a photo of your thali and PlateWise names each dish, guesses the portion in katoris, rotis and plates, and adds up calories and protein in seconds. Anything it is unsure about is highlighted so you can fix it with a tap. Half portion or double? One tap.
+
+OR JUST TYPE IT
+"2 aloo paratha with curd" works too. Meals you eat often are one tap away from Recents and Favourites.
+
+A PLAN BUILT ON YOUR BODY
+Tell PlateWise your height, weight, age and activity. It shows your BMI on Asian cut-offs, sets a daily calorie and protein target, and keeps the pace safe: it will not plan below a safe intake or faster than 1% of your weight a week.
+
+SEE WHEN YOU WILL GET THERE
+Log your weight now and then. PlateWise projects your goal date two ways, from your scale and from your food log, and tells you when they disagree (usually a sign portions are being underestimated).
+
+PRIVATE BY DESIGN
+No ads. No analytics. Your log is yours: delete your account and everything with it from Settings at any time. Photos are shrunk and stripped of location on your phone before Google's Gemini reads them, and PlateWise does not keep them.
+
+PlateWise gives estimates, not medical advice. Talk to a doctor before big changes to how you eat, and especially if you are pregnant, under 18 or managing a health condition.
