@@ -106,6 +106,16 @@
       "name": "Google ML Kit",
       "purpose": "On-device image processing (images are not uploaded)",
       "policyUrl": "https://developers.google.com/ml-kit/terms"
+    },
+    "firebase-ai-logic": {
+      "name": "Firebase AI Logic (Google Gemini API)",
+      "purpose": "Reading meal photos and descriptions into foods and calories",
+      "policyUrl": "https://ai.google.dev/gemini-api/terms"
+    },
+    "firebase-app-check": {
+      "name": "Firebase App Check (Play Integrity)",
+      "purpose": "Making sure requests come from the genuine app",
+      "policyUrl": "https://firebase.google.com/support/privacy"
     }
   },
   "testers": {

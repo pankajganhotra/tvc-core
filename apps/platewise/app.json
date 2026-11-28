@@ -1,0 +1,67 @@
+{
+  "slug": "platewise",
+  "name": "PlateWise",
+  "packageName": "in.co.thevibecoder.platewise",
+  "status": "development",
+  "tagline": "Snap your plate, know your calories",
+  "description": "A calorie and diet tracker that understands Indian food. Snap a photo of your plate and get the dishes, portions in bowls and pieces, and calories back in seconds; fix anything with a tap. Set a goal from your BMI and see when you will reach it, from both your log and your scale.",
+  "category": "Health & Fitness",
+  "platforms": [
+    "android"
+  ],
+  "repo": "https://github.com/pankajganhotra/platewise.git",
+  "privacy": {
+    "accounts": true,
+    "ads": false,
+    "analytics": false,
+    "crashReporting": false,
+    "purchases": false,
+    "childDirected": false,
+    "dataCollected": [
+      {
+        "type": "Name and email (your account)",
+        "purpose": "Sign-in",
+        "shared": false,
+        "optional": false
+      },
+      {
+        "type": "Body measurements (sex, year of birth, height, weight, goal weight)",
+        "purpose": "Your BMI, calorie target and goal dates",
+        "shared": false,
+        "optional": false
+      },
+      {
+        "type": "Food log",
+        "purpose": "Your meals, calories and protein",
+        "shared": false,
+        "optional": false
+      },
+      {
+        "type": "Meal photos and descriptions",
+        "purpose": "Read into foods and calories by Google Gemini; not stored by PlateWise",
+        "shared": true,
+        "optional": true
+      }
+    ],
+    "thirdParties": [
+      "firebase-auth",
+      "firebase-firestore",
+      "firebase-ai-logic",
+      "firebase-app-check",
+      "google-sign-in"
+    ],
+    "extra": "Meal photos are resized and stripped of location and other metadata on your phone, then sent to Google's Gemini API to identify the food. PlateWise does not store the photos. On Gemini's free tier, Google may use what is sent to improve its models. You can always add food by hand instead. PlateWise gives general estimates, not medical advice."
+  },
+  "signing": {},
+  "appLinks": false,
+  "web": {
+    "subdomain": false,
+    "vercelProject": "",
+    "url": ""
+  },
+  "kpiTargets": {
+    "rating": 4.3,
+    "crashRate": 0.0109,
+    "anrRate": 0.0047
+  }
+}
