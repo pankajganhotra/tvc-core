@@ -2,7 +2,7 @@
   "slug": "platewise",
   "name": "PlateWise",
   "packageName": "in.co.thevibecoder.platewise",
-  "status": "development",
+  "status": "internal",
   "tagline": "Snap your plate, know your calories",
   "description": "A calorie and diet tracker that understands Indian food. Snap a photo of your plate and get the dishes, portions in bowls and pieces, and calories back in seconds; fix anything with a tap. Set a goal from your BMI and see when you will reach it, from both your log and your scale.",
   "category": "Health & Fitness",

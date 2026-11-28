@@ -2,7 +2,7 @@
   "slug": "lifafa",
   "name": "Shagun Lifafa",
   "packageName": "in.co.thevibecoder.lifafa",
-  "status": "development",
+  "status": "internal",
   "tagline": "Wedding wishlist: guests give shagun toward what you are saving for",
   "description": "A wedding wishlist for India. The couple lists what they are saving for, such as a honeymoon or a first-home down payment, and guests give their shagun toward it by UPI, straight to the couple. Guests see how far each goal has got, never what anyone gave. The couple keeps a private shagun register of UPI, cash and gifts.",
   "category": "Lifestyle",

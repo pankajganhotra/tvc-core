@@ -1,0 +1,9 @@
+[
+  {
+    "at": "2026-11-28T16:15:00+00:00",
+    "track": "internal",
+    "versionCode": "1",
+    "status": "completed",
+    "notes": "First internal test: photo and text meal logging, daily calorie and protein targets, weight trend and goal dates."
+  }
+]

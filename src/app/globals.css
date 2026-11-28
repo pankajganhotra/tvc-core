@@ -223,3 +223,70 @@ pre {
 .policy td {
   @apply border-b border-surface-2 py-2 pr-4 align-top;
 }
+
+/*
+ * Homepage ("live studio"): a bright ground, one colour per business line, and a grotesque face.
+ * Scoped to .live so the app pages, policies and admin keep the dark editorial tokens above.
+ */
+.live {
+  --bg: #fbfbf8;
+  --surface: #f0efea;
+  --surface-2: #e4e2db;
+  --ink: #15130f;
+  --muted: #5f5b53;
+  --accent: #e0262d;
+  --accent-ink: #ffffff;
+  --accent-text: #c21c23;
+  --line-apps: #1e9e57;
+  --line-web: #2457f5;
+  --line-content: #ff6b1a;
+  --line-trading: #6a4df4;
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: var(--step-body);
+  line-height: 1.55;
+}
+body:has(.live) {
+  background: #fbfbf8;
+}
+.live :focus-visible {
+  outline-color: var(--accent);
+}
+.live ::selection {
+  background: var(--line-content);
+  color: #fff;
+}
+
+/* The hero wall: real app screens and reel frames drifting up in columns at different speeds. */
+@keyframes drift-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.drift {
+  animation: drift-up var(--drift, 60s) linear infinite;
+}
+.drift-col:hover .drift {
+  animation-play-state: paused;
+}
+
+/* The live dot: one soft pulse, the only ambient motion outside the wall. */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--line-apps) 55%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.live-dot {
+  animation: pulse-ring 1.8s var(--ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .live-dot {
+    animation: none;
+  }
+}
+.live .font-display,
+.live .font-sans {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}

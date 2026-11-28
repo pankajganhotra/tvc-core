@@ -1,10 +1,8 @@
 import Link from "next/link";
-import { IconGlyph } from "@/components/home/icon-glyph";
 import { ReleaseBoard, type BoardApp } from "@/components/home/release-board";
 import { Reveal } from "@/components/home/reveal";
-import { Showcase } from "@/components/home/showcase";
 import { SiteHeader, button, frame } from "@/components/site-chrome";
-import { appMedia, appScreens } from "@/content/media";
+import { appMedia } from "@/content/media";
 import { engagements, founder, processStages, proof, serviceFields, work } from "@/content/studio";
 import {
   appUrls,
@@ -17,7 +15,6 @@ import {
   testPagePath,
 } from "@/lib/registry";
 import type { App } from "@/lib/schema";
-
 
 const STAGE: Record<App["status"], string> = {
   idea: "Design",
@@ -67,212 +64,273 @@ function boardApps(apps: App[]): BoardApp[] {
   });
 }
 
+/** Real screens and reel frames for the hero wall, three columns drifting at different speeds. */
+const WALL: { src: string }[][] = [
+  [{ src: "/studio/pw-log.jpg" }, { src: "/studio/bw-chloe.jpg" }, { src: "/studio/kr-hop.jpg" }, { src: "/studio/lf-wishlist.jpg" }],
+  [{ src: "/studio/bw-leo.jpg" }, { src: "/studio/bb-play.jpg" }, { src: "/studio/pw-progress.jpg" }, { src: "/studio/bw-rooftop.jpg" }],
+  [{ src: "/studio/lf-share.jpg" }, { src: "/studio/bw-rose.jpg" }, { src: "/studio/kr-officer.jpg" }, { src: "/studio/pw-today.jpg" }],
+];
+
+const CAST = [
+  { key: "leo", name: "Leo Hart", line: "Underestimated, always one move ahead." },
+  { key: "chloe", name: "Chloe Sterling", line: "Judges you by what you drive." },
+  { key: "richard", name: "Richard Vance", line: "The boss who never says thank you." },
+  { key: "maya", name: "Maya Brooks", line: "Overlooked, until she isn't." },
+  { key: "tyler", name: "Tyler Blake", line: "Rented supercar, borrowed swagger." },
+  { key: "rose", name: "Grandma Rose", line: "Sees through everyone. Says so." },
+];
+
 export default function Home() {
   const { developer, social } = getShared();
   const mail = (subject: string) => `mailto:${developer.supportEmail}?subject=${encodeURIComponent(subject)}`;
   const apps = [...getPublicApps()].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
-  const icons = apps.filter((a) => hasIcon(a.slug)).map((a) => ({ slug: a.slug, name: a.name }));
   const board = boardApps(apps);
-  const bb = board.find((a) => a.slug === "brickblocker");
-  // A band of real screens under the board: Kafila Run's three, then Brick Blocker's start screen.
-  const screens = [
-    ...appScreens["kafila-run"].map((sc) => ({ ...sc, caption: `Kafila Run, ${sc.caption.toLowerCase()}` })),
-    { ...appScreens.brickblocker[0], caption: "Brick Blocker, start screen" },
-  ];
+  const onPlay = apps.filter((a) => a.status !== "development" && a.status !== "idea").length;
+  const latest = apps
+    .flatMap((a) => getReleases(a.slug).map((r) => r.at))
+    .sort()
+    .at(-1);
   const groups = [
     { name: "One-off, in US dollars", items: engagements.filter((e) => e.id === "sprint") },
     { name: "Monthly, in US dollars", items: engagements.filter((e) => e.id !== "sprint") },
   ];
   const price = (starts: string) => starts.replace(/^from \$/, "from ").replace(/k\b/, ",000").replace("4.5,000", "4,500");
 
+  const lines = [
+    {
+      id: "apps",
+      color: "bg-[var(--line-apps)]",
+      title: "Apps",
+      body: `${apps.length} Android apps of our own, from a brick breaker to a calorie tracker that reads Indian thalis.`,
+      href: "#apps",
+      cta: "See every app",
+      img: "/studio/pw-log.jpg",
+    },
+    {
+      id: "web",
+      color: "bg-[var(--line-web)]",
+      title: "Websites and SaaS",
+      body: "Web platforms, realtime systems and dashboards for founders, from the first Figma frame to production.",
+      href: "#work",
+      cta: "See client work",
+      img: null,
+    },
+    {
+      id: "content",
+      color: "bg-[var(--line-content)]",
+      title: "AI content",
+      body: "Brightwater, a Pixar-style world of short reversal stories, made with our own reel pipeline.",
+      href: "#content",
+      cta: "Meet the cast",
+      img: "/studio/bw-chloe.jpg",
+    },
+    {
+      id: "trading",
+      color: "bg-[var(--line-trading)]",
+      title: "Trading research",
+      body: "We backtest systematic strategies on index options before a single rupee goes in. Research first, always.",
+      href: null,
+      cta: null,
+      img: null,
+    },
+  ];
+
   return (
-    <>
+    <div className="live min-h-full">
       <Reveal />
       <SiteHeader
         links={[
           { label: "Apps", href: "#apps" },
-          { label: "Services", href: "#services" },
+          { label: "Content", href: "#content" },
           { label: "Work", href: "#work", wide: true },
           { label: "Pricing", href: "#pricing", wide: true },
         ]}
       />
 
       <main>
-        {/* Hero: the studio's name, its own app icons set in as the "o" */}
-        <section className={`${frame} flex min-h-[calc(100svh-6rem)] flex-col justify-between pb-10`}>
-          <h1
-            aria-label="The Vibe Coder"
-            className="my-auto text-center font-display text-[19vw] leading-[0.9] font-light tracking-[-0.05em] md:text-display md:whitespace-nowrap"
-          >
-            <span className="block md:inline">The Vibe </span>
-            <span className="block md:inline">
-              C<IconGlyph icons={icons} />
-              der
-            </span>
-          </h1>
-          <div className="grid gap-6 md:grid-cols-12 md:items-end">
-            <p className="text-lead leading-[1.45] md:col-span-6 md:col-start-5">
-              An independent studio in India, led by {founder.name}. We build web platforms, realtime systems and mobile
-              apps for founders, and ship {apps.length} apps of our own to Google Play.
+        {/* Hero: what TVC does on the left, a live wall of its own screens and characters on the right */}
+        <section className={`${frame} grid items-center gap-10 pt-6 pb-16 md:grid-cols-12 md:pt-10`}>
+          <div className="md:col-span-7">
+            <p className="inline-flex items-center gap-3 rounded-full bg-surface px-4 py-2 text-small">
+              <span aria-hidden className="live-dot size-2.5 rounded-full bg-[var(--line-apps)]" />
+              {onPlay} apps on Google Play{latest ? `, latest release ${dateFmt.format(new Date(latest))}` : ""}
             </p>
-            <div className="flex flex-wrap items-center gap-6 md:col-span-2 md:col-start-11 md:justify-end">
-              <a href={mail("New project")} className={`${button} w-full bg-accent text-accent-ink hover:bg-ink hover:text-bg md:w-auto`}>
+            <h1 className="mt-8 text-[clamp(3rem,8.4vw,7.75rem)] leading-[0.92] font-extrabold tracking-[-0.045em] [font-stretch:92%]">
+              We build apps, websites and AI shows, and ship every week.
+            </h1>
+            <p className="mt-8 max-w-[46ch] text-lead leading-[1.45] text-muted">
+              TVC is an independent studio in India, led by {founder.name}. We make products for founders and run our own:{" "}
+              {apps.length} apps, a Pixar-style reel world, and the pipelines behind them.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a href={mail("New project")} className={`${button} rounded-full bg-accent font-semibold text-accent-ink hover:bg-ink`}>
                 Start a project
+              </a>
+              <a href="#apps" className={`${button} rounded-full bg-surface font-semibold hover:bg-surface-2`}>
+                See our apps
               </a>
             </div>
           </div>
-        </section>
 
-        {/* Our apps: one real screenshot at three distances, then the live release board */}
-        <section id="apps" className="scroll-mt-6 pt-[var(--section-gap)]">
-          <Showcase
-            first="Our own apps,"
-            second="same pipeline."
-            image="/studio/bb-play.jpg"
-            alt="Brick Blocker gameplay: rows of glossy bricks, the ball in flight and the paddle"
-            caption={
-              bb?.release
-                ? `Brick Blocker, a one-thumb brick breaker. Build ${bb.release.versionCode} reached ${bb.release.track.toLowerCase()} on ${bb.release.date}.`
-                : "Brick Blocker, a one-thumb brick breaker."
-            }
-          />
-          <ReleaseBoard apps={board} initial="kafila-run" />
-          <ul className={`${frame} mt-[var(--section-gap)] grid grid-cols-2 gap-1.5 md:grid-cols-4`}>
-            {screens.map((sc, i) => (
-              <li key={sc.src} className="rise" data-step={i}>
-                <figure>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={sc.src} alt={sc.alt} width={720} height={1480} loading="lazy" className="aspect-[9/16] w-full bg-surface object-cover object-top" />
-                  <figcaption className="mt-3 text-small text-muted">{sc.caption}</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Services: one statement per colour field */}
-        <section id="services" className="mt-[var(--section-gap)] scroll-mt-6">
-          {serviceFields.map((f, i) => {
-            const mirror = i % 2 === 1;
-            const field = ["bg-paper text-paper-ink", "bg-red text-red-ink", "bg-surface-2 text-ink", "bg-paper text-paper-ink"][i];
-            const Heading = i === 0 ? "h2" : "h3";
-            return (
-              <div key={f.id} className={`${field} min-h-[64svh] md:min-h-[70svh]`}>
-                <div className={`${frame} grid min-h-[inherit] grid-rows-[auto_1fr_auto] py-[var(--margin)] md:grid-cols-12`}>
-                  <p
-                    className={`rise row-start-1 max-w-[30ch] pt-4 md:col-span-4 ${mirror ? "md:col-start-2" : "md:col-start-8"} ${
-                      mirror ? "text-right md:text-left" : ""
-                    }`}
-                    data-step={0}
-                  >
-                    {f.detail}
-                  </p>
-                  <Heading
-                    className={`rise row-start-3 font-display text-[13vw] leading-[0.92] font-light tracking-[-0.05em] md:col-span-12 md:text-display ${
-                      mirror ? "md:text-right" : ""
-                    }`}
-                    data-step={1}
-                  >
-                    {f.phrase}
-                  </Heading>
+          <div
+            aria-hidden
+            className="relative hidden h-[min(78svh,760px)] grid-cols-3 gap-3 overflow-hidden md:col-span-5 md:grid [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]"
+          >
+            {WALL.map((col, ci) => (
+              <div key={ci} className="drift-col overflow-hidden">
+                <div className="drift flex flex-col gap-3" style={{ ["--drift" as string]: `${[46, 62, 52][ci]}s`, marginTop: `${[0, -120, -60][ci]}px` }}>
+                  {[...col, ...col].map((t, i) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={i}
+                      src={t.src}
+                      alt=""
+                      width={360}
+                      height={i % 4 === 1 ? 360 : 640}
+                      className={`w-full rounded-2xl bg-surface object-cover object-top shadow-[0_8px_30px_-12px_rgb(21_19_15/0.35)] ${i % 4 === 1 ? "aspect-square" : "aspect-[9/16]"}`}
+                    />
+                  ))}
                 </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Four business lines, each in its own colour */}
+        <section aria-label="What TVC does" className={`${frame} grid gap-3 sm:grid-cols-2 lg:grid-cols-4`}>
+          {lines.map((l) => {
+            const inner = (
+              <>
+                <h2 className="text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] leading-[1] font-bold tracking-[-0.03em]">{l.title}</h2>
+                <p className="mt-4 max-w-[34ch] text-body leading-[1.45] text-white/90">{l.body}</p>
+                {l.img && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={l.img} alt="" width={320} height={240} loading="lazy" className="mt-6 aspect-[4/3] w-full rounded-xl object-cover object-top" />
+                )}
+                {l.cta && <span className="mt-auto pt-6 font-semibold underline decoration-2 underline-offset-[6px]">{l.cta}</span>}
+              </>
+            );
+            const cls = `${l.color} flex min-h-[22rem] flex-col rounded-3xl p-6 text-white md:p-8`;
+            return l.href ? (
+              <a key={l.id} href={l.href} className={`${cls} transition-transform duration-200 hover:-translate-y-1 active:scale-[0.99]`}>
+                {inner}
+              </a>
+            ) : (
+              <div key={l.id} className={cls}>
+                {inner}
               </div>
             );
           })}
         </section>
 
-        {/* Client work: the names as one paragraph, then what each was */}
-        <section id="work" className={`${frame} scroll-mt-6 pt-[var(--section-gap)]`}>
-          <div className="rise max-w-[58rem] text-lead leading-[1.45]" data-step={0}>
-            <h2 className="inline font-medium">Client work: </h2>
-            <p className="inline text-muted">
-              {work.map((w, i) => (
-                <span key={w.id}>
-                  {i === work.length - 1 ? "and " : ""}
-                  <span className="text-ink">{w.title.charAt(0).toLowerCase() + w.title.slice(1)}</span>
-                  {i < work.length - 1 ? ", " : "."}
-                </span>
-              ))}{" "}
-              Names withheld under NDA; references on request.
-            </p>
+        {/* Our apps: the live release board */}
+        <section id="apps" className="scroll-mt-6 pt-16">
+          <ReleaseBoard apps={board} initial={board.some((b) => b.slug === "platewise") ? "platewise" : (board[0]?.slug ?? "")} />
+        </section>
+
+        {/* Content: the Brightwater cast */}
+        <section id="content" className="mt-28 scroll-mt-6 bg-[var(--line-content)] py-20 text-white md:py-28">
+          <div className={frame}>
+            <div className="grid gap-8 md:grid-cols-12 md:items-end">
+              <h2 className="text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.9] font-extrabold tracking-[-0.045em] md:col-span-7">Brightwater</h2>
+              <p className="max-w-[44ch] text-lead leading-[1.45] md:col-span-5">
+                A sunny city where the people who judge by money keep getting outplayed by the people they underestimate. Short Pixar-style
+                reels, coming to Instagram and YouTube Shorts.
+              </p>
+            </div>
+            <ul className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+              {CAST.map((c) => (
+                <li key={c.key}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/studio/bw-${c.key}.jpg`} alt={`${c.name}, a Brightwater character`} width={256} height={256} loading="lazy" className="aspect-square w-full rounded-2xl bg-white/20 object-cover" />
+                  <p className="mt-3 font-bold">{c.name}</p>
+                  <p className="text-small text-white/85">{c.line}</p>
+                </li>
+              ))}
+            </ul>
           </div>
+        </section>
 
-          <dl className="rise mt-20 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4" data-step={1}>
-            {proof.map((p) => (
-              <div key={p.label}>
-                <dd className="font-display text-head leading-none font-light tracking-[-0.04em] tabular-nums">{p.value}</dd>
-                <dt className="mt-3 text-small text-muted">{p.label}</dt>
-              </div>
-            ))}
-          </dl>
-
-          <ul className="mt-20 grid gap-x-16 gap-y-14 md:grid-cols-2">
-            {work.map((w, i) => (
-              <li key={w.id} className="rise" data-step={i % 2}>
-                <h3 className="text-lead leading-[1.3] font-medium">{w.title}</h3>
-                <p className="mt-1 text-small text-muted">
-                  {w.sector}, {w.years} · {w.stack.join(", ")}
-                </p>
-                <p className="mt-4 max-w-[52ch]">{w.outcome}</p>
+        {/* Services: four short statements in a grid instead of four full screens */}
+        <section id="services" className={`${frame} scroll-mt-6 pt-28`}>
+          <h2 className="text-head leading-[1] font-bold tracking-[-0.035em]">For founders</h2>
+          <ul className="mt-12 grid gap-3 md:grid-cols-2">
+            {serviceFields.map((f, i) => (
+              <li key={f.id} className={`rounded-3xl p-8 md:p-10 ${i === 0 ? "bg-ink text-bg" : "bg-surface"}`}>
+                <h3 className="text-[clamp(1.75rem,1.2rem+1.8vw,2.75rem)] leading-[1] font-bold tracking-[-0.03em]">{f.phrase}</h3>
+                <p className={`mt-5 max-w-[48ch] ${i === 0 ? "text-bg/80" : "text-muted"}`}>{f.detail}</p>
               </li>
             ))}
           </ul>
         </section>
 
+        {/* Client work */}
+        <section id="work" className={`${frame} scroll-mt-6 pt-28`}>
+          <h2 className="text-head leading-[1] font-bold tracking-[-0.035em]">Client work</h2>
+          <dl className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {proof.map((p) => (
+              <div key={p.label} className="flex flex-col-reverse rounded-3xl bg-surface p-6">
+                <dt className="mt-3 text-small text-muted">{p.label}</dt>
+                <dd className="text-[clamp(2.25rem,1.5rem+2.5vw,3.5rem)] leading-none font-extrabold tracking-[-0.04em] tabular-nums">{p.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
+            {work.map((w) => (
+              <li key={w.id}>
+                <h3 className="text-lead leading-[1.3] font-bold">{w.title}</h3>
+                <p className="mt-1 text-small text-muted">
+                  {w.sector}, {w.years}. {w.stack.join(", ")}
+                </p>
+                <p className="mt-4 max-w-[52ch]">{w.outcome}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-12 text-muted">Names withheld under NDA; references on request.</p>
+        </section>
+
         {/* Process: the weekly loop as one bar, each stage as long as it really takes */}
-        <section id="process" className={`${frame} pt-[var(--section-gap)]`}>
-          <h2 className="rise font-display text-head leading-[1] font-light tracking-[-0.04em]" data-step={0}>
-            Shipped in weekly loops
-          </h2>
-          <ol data-ui className="rise mt-16 flex flex-col gap-1.5 md:flex-row" data-step={1}>
+        <section id="process" className={`${frame} pt-28`}>
+          <h2 className="text-head leading-[1] font-bold tracking-[-0.035em]">Shipped in weekly loops</h2>
+          <ol className="mt-12 flex flex-col gap-3 md:flex-row">
             {processStages.map((s, i) => {
-              const field = ["bg-paper text-paper-ink", "bg-red text-red-ink", "bg-surface-2 text-ink", "bg-muted text-bg"][i];
+              const field = ["bg-[var(--line-web)]", "bg-[var(--line-apps)]", "bg-[var(--line-content)]", "bg-[var(--line-trading)]"][i];
               return (
                 <li key={s.title} className="flex min-w-0 flex-col" style={{ flexGrow: s.weight, flexBasis: 0 }}>
-                  <div className={`${field} min-h-[4.5rem] p-5 md:h-[22vh]`} style={{ minHeight: undefined }}>
-                    <p className="text-lead leading-[1.15]">{s.duration}</p>
-                    <p className="mt-2 text-body md:hidden">{s.detail}</p>
+                  <div className={`${field} rounded-3xl p-6 text-white md:min-h-[11rem]`}>
+                    <p className="text-lead leading-[1.15] font-bold">{s.duration}</p>
+                    <p className="mt-2 text-white/90">{s.detail}</p>
                   </div>
-                  <p className="mt-4 hidden max-w-[22ch] pr-4 md:block">
-                    <span className="sr-only">{s.title}. </span>
-                    {s.detail}
-                  </p>
                 </li>
               );
             })}
           </ol>
         </section>
 
-        {/* Pricing, set like a menu */}
-        <section id="pricing" className={`${frame} scroll-mt-6 pt-[var(--section-gap)]`}>
+        {/* Pricing */}
+        <section id="pricing" className={`${frame} scroll-mt-6 pt-28`}>
           <div className="grid gap-12 md:grid-cols-12">
-            <div className="md:col-span-3">
-              <h2 className="rise font-display text-head leading-[1] font-light tracking-[-0.04em]" data-step={0}>
-                Ways to work
-              </h2>
-              <p className="rise mt-6 max-w-[28ch]" data-step={1}>
+            <div className="md:col-span-4">
+              <h2 className="text-head leading-[1] font-bold tracking-[-0.035em]">Ways to work</h2>
+              <p className="mt-6 max-w-[30ch] text-muted">
                 Starting prices, so you can tell quickly whether we fit. One senior engineer leads every engagement.
               </p>
-              <a
-                href={mail("Which engagement fits?")}
-                className="rise mt-6 inline-block text-accent-text underline decoration-1 underline-offset-[6px] transition-colors hover:text-ink"
-                data-step={2}
-              >
+              <a href={mail("Which engagement fits?")} className="mt-6 inline-block font-semibold text-accent-text underline decoration-2 underline-offset-[6px] hover:text-ink">
                 Ask which one fits
               </a>
             </div>
-            <div className="grid gap-x-16 md:col-span-8 md:col-start-5 lg:grid-cols-2">
-              {groups.map((g, gi) => (
-                <div key={g.name} className="rise" data-step={gi + 1}>
-                  <h3 className="mt-12 text-lead font-medium first:mt-0 lg:mt-0">{g.name}</h3>
-                  <ul className="mt-6 space-y-[22px]">
+            <div className="grid gap-3 md:col-span-8 lg:grid-cols-2">
+              {groups.map((g) => (
+                <div key={g.name} className="rounded-3xl bg-surface p-8">
+                  <h3 className="text-lead font-bold">{g.name}</h3>
+                  <ul className="mt-6 space-y-6">
                     {g.items.map((e) => (
                       <li key={e.id}>
                         <div className="flex items-baseline justify-between gap-6 text-lead">
-                          <span>{e.name}</span>
+                          <span className="font-semibold">{e.name}</span>
                           <span className="tabular-nums whitespace-nowrap">{price(e.starts)}</span>
                         </div>
-                        <p className="mt-1 max-w-[36ch] text-muted">
+                        <p className="mt-1 max-w-[40ch] text-muted">
                           {e.cadence}. {e.bestFor} {e.includes.join(", ")}.
                         </p>
                       </li>
@@ -284,23 +342,15 @@ export default function Home() {
           </div>
         </section>
 
-        {/* The close: the page's colours flip */}
-        <section id="contact" className="mt-[var(--section-gap)] bg-paper text-paper-ink">
-          <div className={`${frame} flex min-h-[80svh] flex-col justify-between py-[var(--margin)] md:min-h-[90svh]`}>
-            <h2 className="rise pt-[12vh] font-display text-[15vw] leading-[0.9] font-light tracking-[-0.05em] md:text-display" data-step={0}>
-              Ship yours
-              <br />
-              with us.
-            </h2>
-            <div className="grid gap-6 pb-6 md:grid-cols-12 md:items-end">
-              <p className="rise text-lead leading-[1.45] md:col-span-5" data-step={1}>
+        {/* The close */}
+        <section id="contact" className={`${frame} pt-28`}>
+          <div className="rounded-[2rem] bg-ink px-6 py-16 text-bg md:px-14 md:py-24">
+            <h2 className="text-[clamp(3rem,9vw,8.5rem)] leading-[0.9] font-extrabold tracking-[-0.045em]">Ship yours with us.</h2>
+            <div className="mt-12 grid gap-6 md:grid-cols-12 md:items-end">
+              <p className="text-lead leading-[1.45] text-bg/85 md:col-span-6">
                 Tell us what you&rsquo;re building and when it needs to be live. We reply within a working day.
               </p>
-              <a
-                href={mail("New project")}
-                className={`rise ${button} min-h-14 w-full bg-accent text-accent-ink hover:bg-paper-ink hover:text-paper md:col-span-3 md:col-start-10`}
-                data-step={2}
-              >
+              <a href={mail("New project")} className={`${button} min-h-14 rounded-full bg-accent font-semibold text-accent-ink hover:bg-bg hover:text-ink md:col-span-3 md:col-start-10`}>
                 Start a project
               </a>
             </div>
@@ -308,46 +358,30 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="relative overflow-hidden bg-red text-red-ink">
-        <div className={`${frame} grid gap-10 pt-24 pb-[calc(clamp(6rem,24vw,22rem)*0.75)] md:grid-cols-12`}>
-          <div className="md:col-span-7">
-            <h2 className="font-display text-head leading-[1] font-light tracking-[-0.04em]">
-              Or just say hello.
-            </h2>
-            <a
-              href={`mailto:${developer.supportEmail}`}
-              className={`${button} mt-8 w-full bg-red-ink text-red hover:bg-paper-ink hover:text-paper md:w-auto`}
-            >
+      <footer className={`${frame} mt-16 flex flex-wrap items-center justify-between gap-6 py-10 text-small text-muted`}>
+        <span>
+          © {new Date().getFullYear()} {developer.displayName}, {founder.location}
+        </span>
+        <ul className="flex flex-wrap gap-6">
+          <li>
+            <a href={`mailto:${developer.supportEmail}`} className="hover:text-ink">
               {developer.supportEmail}
             </a>
-          </div>
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 md:col-span-3 md:col-start-10 md:flex-col">
-            {social.instagram && (
-              <li>
-                <a href={social.instagram} target="_blank" rel="noopener noreferrer" className="underline decoration-1 underline-offset-[6px] hover:no-underline">
-                  Instagram
-                </a>
-              </li>
-            )}
+          </li>
+          {social.instagram && (
             <li>
-              <a href="#apps" className="underline decoration-1 underline-offset-[6px] hover:no-underline">Our apps</a>
+              <a href={social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
+                Instagram
+              </a>
             </li>
-            <li>
-              <Link href="/privacy" className="underline decoration-1 underline-offset-[6px] hover:no-underline">Privacy</Link>
-            </li>
-          </ul>
-        </div>
-        <div className={`${frame} relative z-10 flex flex-wrap justify-between gap-2 text-small`}>
-          <span>© {new Date().getFullYear()} {developer.displayName}</span>
-          <span>{founder.location}</span>
-        </div>
-        <p
-          aria-hidden
-          className="pointer-events-none -mb-[0.32em] pl-[var(--margin)] font-display text-[clamp(6rem,26vw,30rem)] leading-[0.8] font-medium tracking-[-0.06em] whitespace-nowrap select-none"
-        >
-          thevibecoder
-        </p>
+          )}
+          <li>
+            <Link href="/privacy" className="hover:text-ink">
+              Privacy
+            </Link>
+          </li>
+        </ul>
       </footer>
-    </>
+    </div>
   );
 }
