@@ -39,7 +39,7 @@ on:
         type: boolean
         default: true
       infra-repo:
-        description: owner/name of this apps-infra repo (for tools/play.py)
+        description: owner/name of this tvc-core repo (for tools/play.py)
         type: string
         default: ""
       java-version:
@@ -77,7 +77,7 @@ jobs:
 
       - uses: actions/checkout@v5
         with:
-          repository: ${{ inputs.infra-repo || format('{0}/apps-infra', github.repository_owner) }}
+          repository: ${{ inputs.infra-repo || format('{0}/tvc-core', github.repository_owner) }}
           token: ${{ secrets.INFRA_REPO_TOKEN || github.token }}
           path: .tvc-infra
           sparse-checkout: tools
