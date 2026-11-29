@@ -1,0 +1,7 @@
+{
+  "fetchedAt": "2026-11-29T12:20:19+00:00",
+  "errors": [
+    "reviews: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"The service is currently unavailable.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "vitals: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Google Play Developer Reporting API has not been used in project 819535076966 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/playdeveloperreporting.googleapis.com/overview?project=819535076966 then retry."
+  ]
+}
