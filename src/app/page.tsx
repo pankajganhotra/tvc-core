@@ -64,12 +64,6 @@ function boardApps(apps: App[]): BoardApp[] {
   });
 }
 
-/** Real screens and reel frames for the hero wall, three columns drifting at different speeds. */
-const WALL: { src: string }[][] = [
-  [{ src: "/studio/pw-log.jpg" }, { src: "/studio/bw-chloe.jpg" }, { src: "/studio/kr-hop.jpg" }, { src: "/studio/lf-wishlist.jpg" }],
-  [{ src: "/studio/bw-leo.jpg" }, { src: "/studio/bb-play.jpg" }, { src: "/studio/pw-progress.jpg" }, { src: "/studio/bw-rooftop.jpg" }],
-  [{ src: "/studio/lf-share.jpg" }, { src: "/studio/bw-rose.jpg" }, { src: "/studio/kr-officer.jpg" }, { src: "/studio/pw-today.jpg" }],
-];
 
 const CAST = [
   { key: "leo", name: "Leo Hart", line: "Underestimated, always one move ahead." },
@@ -85,11 +79,6 @@ export default function Home() {
   const mail = (subject: string) => `mailto:${developer.supportEmail}?subject=${encodeURIComponent(subject)}`;
   const apps = [...getPublicApps()].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
   const board = boardApps(apps);
-  const onPlay = apps.filter((a) => a.status !== "development" && a.status !== "idea").length;
-  const latest = apps
-    .flatMap((a) => getReleases(a.slug).map((r) => r.at))
-    .sort()
-    .at(-1);
   const groups = [
     { name: "One-off, in US dollars", items: engagements.filter((e) => e.id === "sprint") },
     { name: "Monthly, in US dollars", items: engagements.filter((e) => e.id !== "sprint") },
@@ -144,51 +133,22 @@ export default function Home() {
       />
 
       <main>
-        {/* Hero: what TVC does on the left, a live wall of its own screens and characters on the right */}
-        <section className={`${frame} grid items-center gap-10 pt-6 pb-16 md:grid-cols-12 md:pt-10`}>
-          <div className="md:col-span-7">
-            <p className="inline-flex items-center gap-3 text-small text-muted">
-              <span aria-hidden className="live-dot size-2 rounded-full bg-accent" />
-              {onPlay} apps on Google Play{latest ? `, latest release ${dateFmt.format(new Date(latest))}` : ""}
-            </p>
-            <h1 className="mt-6 max-w-[14ch] text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.04em]">
-              We build apps, websites and AI shows, and ship every week.
-            </h1>
-            <p className="mt-8 max-w-[46ch] text-lead leading-[1.45] text-muted">
-              TVC is an independent studio in India, led by {founder.name}. We make products for founders and run our own:{" "}
-              {apps.length} apps, a Pixar-style reel world, and the pipelines behind them.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a href={mail("New project")} className={`${button} rounded-full bg-accent font-medium text-accent-ink hover:bg-ink`}>
-                Start a project
-              </a>
-              <a href="#apps" className={`${button} rounded-full font-medium shadow-[inset_0_0_0_1px_var(--surface-2)] hover:bg-surface`}>
-                See our apps
-              </a>
-            </div>
-          </div>
-
-          <div
-            aria-hidden
-            className="relative hidden h-[min(78svh,760px)] grid-cols-3 gap-3 overflow-hidden md:col-span-5 md:grid [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]"
-          >
-            {WALL.map((col, ci) => (
-              <div key={ci} className="drift-col overflow-hidden">
-                <div className="drift flex flex-col gap-3" style={{ ["--drift" as string]: `${[46, 62, 52][ci]}s`, marginTop: `${[0, -120, -60][ci]}px` }}>
-                  {[...col, ...col].map((t, i) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      key={i}
-                      src={t.src}
-                      alt=""
-                      width={360}
-                      height={i % 4 === 1 ? 360 : 640}
-                      className={`w-full rounded-2xl bg-surface object-cover object-top shadow-[0_1px_2px_rgb(22_24_29/0.08)] ${i % 4 === 1 ? "aspect-square" : "aspect-[9/16]"}`}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
+        {/* Hero: who TVC is for and what it does; the app showcase lives further down */}
+        <section className={`${frame} pt-10 pb-20 md:pt-20 md:pb-28`}>
+          <h1 className="max-w-[16ch] text-[clamp(2.75rem,6.5vw,6rem)] leading-[0.98] font-semibold tracking-[-0.04em]">
+            We build apps, websites and AI shows, and ship every week.
+          </h1>
+          <p className="mt-8 max-w-[52ch] text-lead leading-[1.45] text-muted">
+            TVC is an independent studio in India, led by {founder.name}. We design, build and ship products for founders, from the first
+            Figma frame to production.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a href={mail("New project")} className={`${button} rounded-full bg-accent font-medium text-accent-ink hover:bg-ink`}>
+              Start a project
+            </a>
+            <a href="#work" className={`${button} rounded-full font-medium shadow-[inset_0_0_0_1px_var(--surface-2)] hover:bg-surface`}>
+              See work
+            </a>
           </div>
         </section>
 

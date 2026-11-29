@@ -83,11 +83,6 @@ export function ReleaseBoard({ apps, initial }: { apps: BoardApp[]; initial: str
                 <span className="text-muted">What changed: </span>
                 {app.release.notes}
               </p>
-              <pre className="mt-8 overflow-x-auto bg-surface p-5 text-small leading-7">
-                <code>
-                  <span className="text-muted">$ </span>./tvc release {app.slug} --aab app-release.aab --track {app.release.trackId} --commit
-                </code>
-              </pre>
             </>
           ) : (
             <p className="mt-10 max-w-[52ch] text-muted">Not on Google Play yet. It ships through the same pipeline once its first build is ready.</p>
