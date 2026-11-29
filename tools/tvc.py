@@ -18,6 +18,7 @@ import datetime as dt
 import io
 import json
 import os
+import pwd
 import re
 import secrets
 import shutil
@@ -85,11 +86,23 @@ def urls(app: dict) -> dict:
             "deleteAccount": f"{base}/delete-account", "support": f"{base}/support"}
 
 
+def tvc_path(p: str) -> str:
+    """Expand ~ for ~/.tvc state; falls back to the account's real home when $HOME is overridden (agent runs)."""
+    out = os.path.expanduser(p)
+    if p.startswith("~/") and not os.path.exists(out):
+        real = os.path.join(pwd.getpwuid(os.getuid()).pw_dir, p[2:])
+        if os.path.exists(real) or not os.path.exists(os.path.dirname(out)):
+            return real
+    return out
+
+
 def service_key() -> str:
-    key = os.environ.get("PLAY_SERVICE_ACCOUNT_JSON") or os.path.expanduser(
+    key = os.environ.get("PLAY_SERVICE_ACCOUNT_JSON") or tvc_path(
         shared()["playConsole"]["serviceAccountKey"])
     if not os.path.exists(key):
-        sys.exit(f"no Play service account key at {key}. See README → 'Play Console access'.")
+        sys.exit(f"no Play service account key at {key}.\n"
+                 "Create one (Play Console → Setup → API access → service account → JSON key), save it there, "
+                 "chmod 600, and invite the account in Play Console. See README → 'Play Console access'.")
     return key
 
 
@@ -157,7 +170,7 @@ KEYSTORE_NAMES = ("upload-keystore.p12", "upload-keystore.jks", "upload-keystore
 
 
 def keys_dir(slug: str) -> Path:
-    return Path(os.path.expanduser(shared()["android"]["keysDir"])) / slug
+    return Path(tvc_path(shared()["android"]["keysDir"])) / slug
 
 
 def keystore_path(slug: str) -> Path:
@@ -192,7 +205,7 @@ def keychain_get(slug: str, which: str = "store") -> str:
 def secret_file(account: str) -> Path:
     # shortcut: off macOS the password is a 0600 file next to the keystores, not an OS keyring;
     # switch to secret-tool/libsecret if this machine ever has other users.
-    return Path(os.path.expanduser(shared()["android"]["keysDir"])) / ".passwords" / account.replace(":", "__")
+    return Path(tvc_path(shared()["android"]["keysDir"])) / ".passwords" / account.replace(":", "__")
 
 
 def keychain_set(account: str, password: str) -> None:
@@ -352,7 +365,7 @@ def cmd_keys_backup(a):
     """Encrypted archive of every keystore plus its Keychain passwords (restorable without this Mac)."""
     import getpass
     import tarfile
-    root = Path(os.path.expanduser(shared()["android"]["keysDir"]))
+    root = Path(tvc_path(shared()["android"]["keysDir"]))
     slugs = sorted(d.name for d in root.iterdir() if d.is_dir() and not d.name.startswith(".")) if root.exists() else []
     if not slugs:
         sys.exit(f"no keystores under {root}")
@@ -413,6 +426,29 @@ def cmd_keys_gh_secrets(a):
     for name, value in values.items():
         subprocess.run(["gh", "secret", "set", name, "--repo", a.repo], input=value, text=True, check=True)
     print("done. Use .github/workflows/android-release.yml from this repo (see README).")
+
+
+def cmd_secrets(a):
+    """Print (never run) the `gh secret set` commands for an app's 5 Actions secrets; no values are echoed."""
+    load_app(a.slug)
+    ks, sa = keystore_path(a.slug), service_key_path()
+    pw = secret_file(a.slug)
+    print(f"# run these yourself; values come from files/keychain, none are printed here\n"
+          f"# keystore  {ks} {'(present)' if ks.exists() else '(MISSING: ./tvc keys gen/import)'}\n"
+          f"# play key  {sa} {'(present)' if os.path.exists(sa) else '(MISSING)'}")
+    repo = a.repo or "<owner>/<app-repo>"
+    pwsrc = f'"$(cat {pw})"' if not shutil.which("security") else \
+        f'"$(security find-generic-password -s {keychain_service()} -a {a.slug} -w)"'
+    for name, src in (("ANDROID_KEYSTORE_B64", f"base64 -w0 {ks} | gh secret set ANDROID_KEYSTORE_B64 --repo {repo}"),
+                      ("ANDROID_KEYSTORE_PASSWORD", f"printf %s {pwsrc} | gh secret set ANDROID_KEYSTORE_PASSWORD --repo {repo}"),
+                      ("ANDROID_KEY_ALIAS", f"printf %s {key_alias(load_app(a.slug))} | gh secret set ANDROID_KEY_ALIAS --repo {repo}"),
+                      ("ANDROID_KEY_PASSWORD", f"printf %s {pwsrc} | gh secret set ANDROID_KEY_PASSWORD --repo {repo}   # only if it differs; else omit"),
+                      ("PLAY_SERVICE_ACCOUNT_JSON", f"gh secret set PLAY_SERVICE_ACCOUNT_JSON --repo {repo} < {sa}")):
+        print(src)
+
+
+def service_key_path() -> str:
+    return os.environ.get("PLAY_SERVICE_ACCOUNT_JSON") or tvc_path(shared()["playConsole"]["serviceAccountKey"])
 
 
 # --- Play Console -----------------------------------------------------------
@@ -829,7 +865,7 @@ def cmd_domains(a):
 
 # --- free assets ------------------------------------------------------------
 
-ASSET_HOME = Path(os.path.expanduser("~/.tvc/assets"))
+ASSET_HOME = Path(tvc_path("~/.tvc/assets"))
 ASSET_UA = {"User-Agent": "thevibecoder-co-in/1.0 (+https://www.thevibecoder.co.in)"}
 CREDITS_BEGIN, CREDITS_END = "<!-- tvc:assets begin -->", "<!-- tvc:assets end -->"
 
@@ -1023,12 +1059,14 @@ def cmd_doctor(a):
         path = shutil.which(tool)
         print(f"{'✓' if path else '✗'} {tool:<9} {path or 'not found'}")
         ok &= bool(path) or tool in ("gh", "security")  # no `security` off macOS: passwords go to files
-    key = os.environ.get("PLAY_SERVICE_ACCOUNT_JSON") or os.path.expanduser(shared()["playConsole"]["serviceAccountKey"])
+    key = os.environ.get("PLAY_SERVICE_ACCOUNT_JSON") or tvc_path(shared()["playConsole"]["serviceAccountKey"])
     if os.path.exists(key):
         mode = oct(os.stat(key).st_mode & 0o777)
         print(f"{'✓' if mode == '0o600' else '!'} play key  {key} ({mode}{'' if mode == '0o600' else ' — chmod 600'})")
     else:
-        print(f"✗ play key  {key} missing (see README → Play Console access)")
+        print(f"✗ play key  {key} missing: create a service-account JSON key, invite it in Play Console, "
+              "chmod 600 (README → Play Console access). GitHub Actions reads the same JSON from the "
+              "PLAY_SERVICE_ACCOUNT_JSON secret (`./tvc secrets <slug>` prints the commands)")
     for slug in all_slugs():
         ks = keystore_path(slug)
         print(f"{'✓' if ks.exists() else '·'} keystore  {slug}: {ks if ks.exists() else 'not generated'}")
@@ -1093,6 +1131,11 @@ def main():
     s.add_argument("--repo", required=True, help="owner/name of the app's repo")
     s.add_argument("--with-play-key", action="store_true", help="also set PLAY_SERVICE_ACCOUNT_JSON")
     s.set_defaults(fn=cmd_keys_gh_secrets)
+
+    s = sub.add_parser("secrets", help="print gh secret set commands for an app's 5 Actions secrets (does not run them)")
+    s.add_argument("slug")
+    s.add_argument("--repo", help="owner/name of the app's repo")
+    s.set_defaults(fn=cmd_secrets)
 
     s = sub.add_parser("play", help="run any play.py command for an app (package + key filled in)")
     s.add_argument("slug")
