@@ -25,6 +25,7 @@ jobs:
       package-name: in.co.thevibecoder.PACKAGE
       framework: flutter          # or gradle
       track: ${{ inputs.track || 'internal' }}
+      upload: ${{ vars.PLAY_UPLOAD == 'true' }}   # repo variable; false = build + sign only
       release-notes: ${{ inputs.notes || github.ref_name }}
       version-code-offset: 0      # raise if Play already has higher versionCodes
     secrets: inherit
