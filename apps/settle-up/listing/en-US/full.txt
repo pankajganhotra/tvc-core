@@ -1,2 +1,11 @@
-Settle Up – Simple Expense Sharing for Friends & Groups
-Settle Up keeps track of who owes whom when you split expenses with friends: on a trip, in a shared flat or across any group activity.
+Settle Up keeps track of who owes whom when you split costs with friends: on a trip, in a shared flat, at dinner or across any group activity.
+
+• Create groups and add expenses in seconds
+• Split equally or by custom amounts
+• See live balances for every person in the group
+• Add friends by email; if they haven't joined yet, their share links to them automatically when they do
+• Settle up and keep a clear history of who paid what
+• Sign in with Google or email
+• Delete your account and data any time from Settings
+
+No ads. No tracking. Settle Up doesn't move money: it only helps you keep score so you can pay each other however you like.
