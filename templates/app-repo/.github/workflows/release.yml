@@ -1,6 +1,5 @@
 # Copy into an app repo as .github/workflows/release.yml and set PACKAGE below.
 # Secrets: run `./tvc keys gh-secrets <slug> --repo <owner>/<app-repo> --with-play-key` from apps-infra.
-# If apps-infra is private, also add INFRA_REPO_TOKEN (fine-grained PAT, contents:read on apps-infra).
 #
 #   push a tag v1.2.3      → internal track
 #   manual run             → pick any track
