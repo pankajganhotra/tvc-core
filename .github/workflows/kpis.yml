@@ -1,5 +1,5 @@
 # Daily KPI refresh: pull reviews, vitals and installs for every released app, commit
-# apps/*/kpis.json, and the push to main redeploys the admin dashboard via Vercel.
+# apps/*/kpis.json, and the push to main rebuilds the site through its Vercel deploy hook.
 # Needs repo secret TVC_PLAY_SERVICE_ACCOUNT_JSON (the service-account key JSON).
 name: KPIs
 
@@ -31,8 +31,12 @@ jobs:
           printf '%s' "$SA_JSON" > "$RUNNER_TEMP/play.json"
           PLAY_SERVICE_ACCOUNT_JSON="$RUNNER_TEMP/play.json" ./tvc kpi pull
       - name: Commit changes
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
           git add apps/*/kpis.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "no KPI changes"; exit 0; fi
           git -c user.name="tvc-bot" -c user.email="support@thevibecoder.co.in" commit -m "chore(kpi): daily refresh"
           git push
+          # pushes made with GITHUB_TOKEN do not trigger other workflows, so rebuild the site here
+          curl -fsS -X POST "$HOOK" > /dev/null

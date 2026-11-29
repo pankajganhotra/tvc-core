@@ -1,7 +1,7 @@
 // Validates shared/shared.json and every apps/<slug>/ against the schema. Run by CI and `tvc check`.
 import fs from "node:fs";
 import path from "node:path";
-import { getApps, getKpis, getReleases, getShared, readiness, thirdPartiesFor } from "../src/lib/registry";
+import { getApps, getKpis, getReleases, getShared, readiness, thirdPartiesFor } from "../lib/registry";
 
 let failed = false;
 const fail = (msg: string) => {
