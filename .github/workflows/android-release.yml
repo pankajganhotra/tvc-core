@@ -119,20 +119,11 @@ jobs:
           name: aab-${{ env.TVC_VERSION_CODE }}
           path: ${{ inputs.working-directory }}/${{ steps.aab.outputs.path }}
 
-      - name: Google auth (Play)
-        if: inputs.upload
-        id: gauth
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
-
       # Play edits API: insert edit -> upload bundle -> set track release -> commit.
       - name: Upload to Google Play
         if: inputs.upload
         env:
-          TOKEN: ${{ steps.gauth.outputs.access_token }}
+          SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           NOTES: ${{ inputs.release-notes }}
           PKG: ${{ inputs.package-name }}
           TRACK: ${{ inputs.track }}
@@ -140,6 +131,19 @@ jobs:
           AAB: ${{ steps.aab.outputs.path }}
         run: |
           set -euo pipefail
+          [ -n "$SA_JSON" ] || { echo "::error::PLAY_SERVICE_ACCOUNT_JSON secret missing"; exit 1; }
+          # Service-account JWT -> OAuth access token (same flow as tools/play.py; no third-party action).
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          umask 077
+          printf '%s' "$SA_JSON" | jq -r .private_key > "$RUNNER_TEMP/sa.pem"
+          NOW=$(date +%s)
+          HDR=$(printf '{"alg":"RS256","typ":"JWT"}' | b64)
+          CLM=$(printf '%s' "$SA_JSON" | jq -c --argjson n "$NOW" \
+            '{iss:.client_email, scope:"https://www.googleapis.com/auth/androidpublisher", aud:"https://oauth2.googleapis.com/token", iat:$n, exp:($n+3000)}' | b64)
+          SIG=$(printf '%s.%s' "$HDR" "$CLM" | openssl dgst -sha256 -sign "$RUNNER_TEMP/sa.pem" | b64)
+          TOKEN=$(curl -fsS https://oauth2.googleapis.com/token \
+            -d grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer -d "assertion=$HDR.$CLM.$SIG" | jq -r .access_token)
+          echo "::add-mask::$TOKEN"
           API=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/$PKG
           UP=https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/$PKG
           call() { curl -fsS -H "Authorization: Bearer $TOKEN" "$@"; }
@@ -156,4 +160,4 @@ jobs:
 
       - name: Clean up secrets
         if: always()
-        run: rm -f "$RUNNER_TEMP/upload-keystore" android/key.properties
+        run: rm -f "$RUNNER_TEMP/upload-keystore" "$RUNNER_TEMP/sa.pem" android/key.properties
