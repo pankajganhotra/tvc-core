@@ -25,7 +25,7 @@ try {
       fail((e as Error).message);
     }
     for (const f of ["title.txt", "short.txt", "full.txt"]) {
-      const file = path.join("apps", app.slug, "listing", "en-US", f);
+      const file = path.join(process.env.REGISTRY_DIR ?? ".", "apps", app.slug, "listing", "en-US", f);
       if (!fs.existsSync(file)) continue;
       const len = fs.readFileSync(file, "utf8").trim().length;
       const max = { "title.txt": 30, "short.txt": 80, "full.txt": 4000 }[f]!;
