@@ -30,6 +30,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import firebase  # noqa: E402  (Firebase REST helpers)
 import play  # noqa: E402  (vendored Play Console CLI)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -398,6 +399,11 @@ def cmd_keys_app_signing(a):
     if not re.fullmatch(r"([0-9A-F]{2}:){31}[0-9A-F]{2}", sha):
         sys.exit("expected SHA-256 like AB:CD:…  (Play Console → Test and release → App integrity → App signing)")
     app.setdefault("signing", {})["appSigningKeySha256"] = sha
+    if a.sha1:
+        sha1 = a.sha1.strip().upper()
+        if not re.fullmatch(r"([0-9A-F]{2}:){19}[0-9A-F]{2}", sha1):
+            sys.exit("expected SHA-1 like AB:CD:…")
+        app["signing"]["appSigningKeySha1"] = sha1
     save_app(app)
     print(f"recorded app signing key for {a.slug}; assetlinks.json updates on next deploy")
 
@@ -451,6 +457,123 @@ def service_key_path() -> str:
     return os.environ.get("PLAY_SERVICE_ACCOUNT_JSON") or tvc_path(shared()["playConsole"]["serviceAccountKey"])
 
 
+# --- Firebase / Play signing certs --------------------------------------------------
+# All dry runs unless --apply; idempotent; never delete, never touch billing.
+
+def cmd_play_shas(a):
+    app = load_app(a.slug)
+    key = service_key_path()
+    if not os.path.exists(key):
+        sys.exit("needs PLAY_SERVICE_ACCOUNT_JSON (or ~/.tvc/play-service-account.json): the Play service account "
+                 "from TVCA-5 (README → 'Play Console access'). Until then record the cert by hand: "
+                 f"./tvc keys app-signing {a.slug} <SHA-256>")
+    try:
+        got = firebase.play_app_signing(play, key, app["packageName"])
+    except (firebase.FirebaseError, play.PlayError) as e:
+        sys.exit(f"play shas: {e}")
+    sg = app.get("signing", {})
+    print(f"{a.slug}: Play app-signing cert (from versionCode {got['versionCode']})")
+    for label, field, val in (("SHA-1", "appSigningKeySha1", got.get("sha1")), ("SHA-256", "appSigningKeySha256", got.get("sha256"))):
+        new = firebase.colon(val) if val else None
+        state = "unchanged" if sg.get(field) == new else ("recorded" if not sg.get(field) else f"DIFFERS from recorded {sg[field]}")
+        print(f"  {label}: {new or '(not available)'}  [{state}]")
+    if not a.apply:
+        print("dry run: pass --apply to record these in apps/%s/app.json (signing.appSigningKeySha1/Sha256)" % a.slug)
+        return
+    for field, val in (("appSigningKeySha1", got.get("sha1")), ("appSigningKeySha256", got.get("sha256"))):
+        if val:
+            app.setdefault("signing", {})[field] = firebase.colon(val)
+    save_app(app)
+    print("recorded")
+
+
+def fb_target(a):
+    app = load_app(a.slug)
+    try:
+        api = firebase.Api()
+        return app, api, firebase.android_app(api, app)
+    except firebase.FirebaseError as e:
+        sys.exit(f"firebase: {e}")
+
+
+def cmd_firebase_add_shas(a):
+    app, api, info = fb_target(a)
+    have = {c["shaHash"] for c in api.call("GET", f"{firebase.FIREBASE}/{info['name']}/sha").get("certificates", [])}
+    todo = []
+    print(f"{a.slug}: Firebase project {firebase.project_id(app)}, Android app {info['appId']}")
+    for label, h in firebase.known_shas(app).items():
+        present = h in have
+        print(f"  {'✓ present' if present else '+ missing':<10} {label}: {firebase.colon(h)}")
+        if not present:
+            todo.append(h)
+    for want in ("Play app-signing SHA-1", "Play app-signing SHA-256"):
+        if want not in firebase.known_shas(app):
+            print(f"  ! {want} not recorded: run `./tvc play shas {a.slug} --apply` (needs the Play service account)")
+    if not todo:
+        print("nothing to add")
+        return
+    if not a.apply:
+        print(f"dry run: {len(todo)} to add; pass --apply")
+        return
+    for h in todo:
+        try:
+            api.call("POST", f"{firebase.FIREBASE}/{info['name']}/sha", {"shaHash": h, "certType": firebase.cert_type(h)})
+        except firebase.FirebaseError as e:
+            if "409" not in str(e):  # already exists
+                sys.exit(f"firebase: {e}")
+        print(f"  added {firebase.colon(h)}")
+
+
+def cmd_firebase_sync_config(a):
+    app, api, info = fb_target(a)
+    cfg = api.call("GET", f"{firebase.FIREBASE}/{info['name']}/config")
+    content = base64.b64decode(cfg["configFileContents"])
+    if a.out:
+        dest = Path(a.out).expanduser()
+    else:
+        repo = Path(a.repo_dir).expanduser() if a.repo_dir else Path(tvc_path("~/Projects")) / Path(app["repo"]).stem if app.get("repo") else None
+        dest = (repo and firebase.find_google_services(repo)) or None
+        if not dest:
+            sys.exit(f"no google-services.json found under {repo}; pass --out <path> (usually <app>/android/app/google-services.json)")
+    cur = dest.read_bytes() if dest.exists() else None
+    state = "new file" if cur is None else ("identical" if json.loads(cur) == json.loads(content) else "differs")
+    print(f"{a.slug}: google-services.json → {dest} [{state}]")
+    if state == "identical":
+        return
+    if not a.apply:
+        print("dry run: pass --apply to write")
+        return
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(content)
+    print("written")
+
+
+def cmd_firebase_auth_google(a):
+    app, api, info = fb_target(a)
+    pid = firebase.project_id(app)
+    cur = firebase.google_provider(api, pid)
+    if cur and cur.get("enabled"):
+        print(f"{a.slug}: Google sign-in already enabled in {pid} (web client {cur.get('clientId')}); nothing to do")
+        return
+    client = a.client_id or os.environ.get("TVC_GOOGLE_WEB_CLIENT_ID") or firebase.web_client_id(api, info)
+    secret = os.environ.get("TVC_GOOGLE_WEB_CLIENT_SECRET")
+    print(f"{a.slug}: Google sign-in is NOT enabled in {pid}")
+    print(f"  provider public name {app['name']!r}, support email {a.support_email or '(owner account, set in console consent)'}")
+    print(f"  web OAuth client: {client or 'none found'}; secret: {'from TVC_GOOGLE_WEB_CLIENT_SECRET' if secret else 'not provided'}")
+    if not (client and secret):
+        sys.exit("cannot enable from the CLI without a web OAuth client id + secret. Create the client once "
+                 "(Firebase console → Authentication → Sign-in method → Google → Enable, which auto-creates 'Web client "
+                 "(auto created by Google Service)'), or export TVC_GOOGLE_WEB_CLIENT_ID/SECRET and re-run with --apply.")
+    if not a.apply:
+        print("dry run: pass --apply to enable the provider")
+        return
+    try:
+        firebase.enable_google(api, pid, client, secret)
+    except firebase.FirebaseError as e:
+        sys.exit(f"firebase: {e}")
+    print("enabled; run `./tvc firebase sync-config %s --apply` to refresh google-services.json" % a.slug)
+
+
 # --- Play Console -----------------------------------------------------------
 
 def play_cmd(app: dict, *args):
@@ -458,6 +581,8 @@ def play_cmd(app: dict, *args):
 
 
 def cmd_play(a):
+    if a.args[:1] == ["shas"]:  # `tvc play <slug> shas [--apply]`
+        return cmd_play_shas(argparse.Namespace(slug=a.slug, apply="--apply" in a.args))
     app = load_app(a.slug)
     sys.exit(subprocess.run(play_cmd(app, *a.args)).returncode)
 
@@ -1121,6 +1246,7 @@ def main():
     s = k.add_parser("app-signing", help="record Play App Signing SHA-256 (for App Links)")
     s.add_argument("slug")
     s.add_argument("sha256")
+    s.add_argument("--sha1", help="also record the app-signing SHA-1 (for Firebase)")
     s.set_defaults(fn=cmd_keys_app_signing)
     s = k.add_parser("pem", help="export upload certificate (public) as PEM")
     s.add_argument("slug")
@@ -1136,6 +1262,24 @@ def main():
     s.add_argument("slug")
     s.add_argument("--repo", help="owner/name of the app's repo")
     s.set_defaults(fn=cmd_secrets)
+
+    fp = sub.add_parser("firebase", help="Firebase setup for an app (dry run unless --apply)").add_subparsers(dest="fb_cmd", required=True)
+    s = fp.add_parser("auth-google", help="enable the Google sign-in provider (Spark, no billing)")
+    s.add_argument("slug")
+    s.add_argument("--client-id", help="web OAuth client id (default: from google-services.json); secret via $TVC_GOOGLE_WEB_CLIENT_SECRET")
+    s.add_argument("--support-email")
+    s.add_argument("--apply", action="store_true")
+    s.set_defaults(fn=cmd_firebase_auth_google)
+    s = fp.add_parser("add-shas", help="add debug + upload + Play app-signing SHAs to the Firebase Android app")
+    s.add_argument("slug")
+    s.add_argument("--apply", action="store_true")
+    s.set_defaults(fn=cmd_firebase_add_shas)
+    s = fp.add_parser("sync-config", help="pull google-services.json into the app repo")
+    s.add_argument("slug")
+    s.add_argument("--repo-dir")
+    s.add_argument("--out")
+    s.add_argument("--apply", action="store_true")
+    s.set_defaults(fn=cmd_firebase_sync_config)
 
     s = sub.add_parser("play", help="run any play.py command for an app (package + key filled in)")
     s.add_argument("slug")

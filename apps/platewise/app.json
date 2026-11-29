@@ -57,7 +57,8 @@
     "uploadKeySha1": "20:07:AB:09:89:0A:8E:B2:7F:CB:01:E9:3B:0D:EA:98:C6:6C:06:D8",
     "uploadKeySha256": "33:16:41:CC:F7:E6:7A:AF:C9:47:30:4E:1A:DC:67:AC:ED:59:5C:0C:8B:7B:EB:FA:56:1E:76:28:87:77:05:0C",
     "keyAlias": "upload",
-    "createdAt": "2026-11-28"
+    "createdAt": "2026-11-28",
+    "appSigningKeySha1": "72:15:95:0B:75:72:5C:F6:0D:0F:C1:4D:75:CF:B3:C7:20:1C:E7:68"
   },
   "appLinks": false,
   "web": {
