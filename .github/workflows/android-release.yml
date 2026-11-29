@@ -38,10 +38,6 @@ on:
         description: false = build + sign only (artifact), true = also upload to Play
         type: boolean
         default: true
-      infra-repo:
-        description: owner/name of this apps-infra repo (for tools/play.py)
-        type: string
-        default: ""
       java-version:
         type: string
         default: "17"
@@ -60,9 +56,6 @@ on:
         required: false
       PLAY_SERVICE_ACCOUNT_JSON:
         required: false
-      INFRA_REPO_TOKEN:
-        description: read token for infra-repo if it is private
-        required: false
 
 jobs:
   release:
@@ -74,14 +67,6 @@ jobs:
       TVC_VERSION_CODE: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v5
-
-      - if: inputs.upload  # only play.py needs it; skipping lets build-only runs work without INFRA_REPO_TOKEN
-        uses: actions/checkout@v5
-        with:
-          repository: ${{ inputs.infra-repo || format('{0}/apps-infra', github.repository_owner) }}
-          token: ${{ secrets.INFRA_REPO_TOKEN || github.token }}
-          path: .tvc-infra
-          sparse-checkout: tools
 
       - uses: actions/setup-java@v5
         with:
@@ -134,20 +119,41 @@ jobs:
           name: aab-${{ env.TVC_VERSION_CODE }}
           path: ${{ inputs.working-directory }}/${{ steps.aab.outputs.path }}
 
+      - name: Google auth (Play)
+        if: inputs.upload
+        id: gauth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+
+      # Play edits API: insert edit -> upload bundle -> set track release -> commit.
       - name: Upload to Google Play
         if: inputs.upload
         env:
-          SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          TOKEN: ${{ steps.gauth.outputs.access_token }}
           NOTES: ${{ inputs.release-notes }}
+          PKG: ${{ inputs.package-name }}
+          TRACK: ${{ inputs.track }}
+          STATUS: ${{ inputs.status }}
+          AAB: ${{ steps.aab.outputs.path }}
         run: |
-          [ -n "$SA_JSON" ] || { echo "::error::PLAY_SERVICE_ACCOUNT_JSON secret missing"; exit 1; }
-          umask 077
-          printf '%s' "$SA_JSON" > "$RUNNER_TEMP/play.json"
-          python3 "$GITHUB_WORKSPACE/.tvc-infra/tools/play.py" --key "$RUNNER_TEMP/play.json" \
-            --package "${{ inputs.package-name }}" upload --aab "${{ steps.aab.outputs.path }}" \
-            --track "${{ inputs.track }}" --status "${{ inputs.status }}" \
-            ${NOTES:+--notes "$NOTES"} --commit
+          set -euo pipefail
+          API=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/$PKG
+          UP=https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/$PKG
+          call() { curl -fsS -H "Authorization: Bearer $TOKEN" "$@"; }
+          EDIT=$(call -X POST -H 'Content-Length: 0' "$API/edits" | jq -r .id)
+          VC=$(call -X POST -H 'Content-Type: application/octet-stream' \
+            --data-binary "@$AAB" "$UP/edits/$EDIT/bundles?uploadType=media" | jq -r .versionCode)
+          echo "uploaded versionCode $VC"
+          BODY=$(jq -n --arg t "$TRACK" --arg s "$STATUS" --arg n "$NOTES" --argjson vc "$VC" \
+            '{track:$t, releases:[{versionCodes:[($vc|tostring)], status:$s}
+              + (if $n != "" then {releaseNotes:[{language:"en-US", text:$n}]} else {} end)]}')
+          call -X PUT -H 'Content-Type: application/json' -d "$BODY" "$API/edits/$EDIT/tracks/$TRACK" >/dev/null
+          call -X POST -H 'Content-Length: 0' "$API/edits/$EDIT:commit" >/dev/null
+          echo "committed versionCode $VC to $TRACK ($STATUS)"
 
       - name: Clean up secrets
         if: always()
-        run: rm -f "$RUNNER_TEMP/upload-keystore" "$RUNNER_TEMP/play.json" android/key.properties
+        run: rm -f "$RUNNER_TEMP/upload-keystore" android/key.properties
