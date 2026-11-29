@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const appsDir = path.join(process.cwd(), "apps");
+const appsDir = path.join(process.env.REGISTRY_DIR ? path.resolve(process.env.REGISTRY_DIR) : process.cwd(), "apps");
 const outDir = path.join(process.cwd(), "public", "app-icons");
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
