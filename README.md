@@ -122,6 +122,24 @@ bounces. Free forwarding to your inbox, e.g. ImprovMX: add MX `mx1.improvmx.com`
    `pubsite_prod_rev_…` bucket id).
 5. `./tvc doctor` then `./tvc play <slug> check`.
 
+## Firebase setup without the console
+
+Needs `FIREBASE_TOKEN` (`firebase login:ci`; never printed). Free Spark tier only; no billing or delete calls.
+Every command is a **dry run** until `--apply`, and safe to re-run. The Firebase project is `tvc-<slug>`
+(override with `"firebase": {"projectId": "…"}` in `app.json`).
+
+| Command | What it does |
+|---|---|
+| `./tvc play <slug> shas [--apply]` | Reads the Play **app-signing** SHA-1/256 (Play API `generatedApks`; SHA-256 from the API, SHA-1 from the generated universal APK's certificate) and records them as `signing.appSigningKeySha1/Sha256`. Prints "needs PLAY_SERVICE_ACCOUNT_JSON" until the Play service account exists. By hand: `./tvc keys app-signing <slug> <SHA-256> --sha1 <SHA-1>`. |
+| `./tvc firebase add-shas <slug> [--apply]` | Adds debug + upload + Play app-signing SHAs to the Firebase Android app; skips any already present. |
+| `./tvc firebase sync-config <slug> [--apply] [--repo-dir D] [--out F]` | Writes `google-services.json` into the app repo (finds the existing one under `~/Projects/<repo>`); shows new / identical / differs first. |
+| `./tvc firebase auth-google <slug> [--apply]` | Enables the Google sign-in provider through Identity Toolkit `defaultSupportedIdpConfigs` (free; `initializeAuth` needs billing and is not used). Needs the project's web OAuth client: id from `google-services.json` (client_type 3) and secret in `TVC_GOOGLE_WEB_CLIENT_SECRET`. No-op if already enabled. |
+
+Order for a new app: first Play upload → `play <slug> shas --apply` → `firebase auth-google` → `firebase add-shas`
+→ `firebase sync-config`. The auto-created web client only appears once the provider is enabled the first time, so a brand-new
+project may still need that one console click; `auth-google` says so instead of guessing. It has been verified read-only
+against PlateWise and Lifafa (both already enabled) but not on a new project.
+
 ## Day-to-day
 
 ```sh
