@@ -1,11 +1,14 @@
 {
-  "fetchedAt": "2026-11-29T11:01:20+00:00",
-  "errors": [
-    "vitals: 403 {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Google Play Developer Reporting API has not been used in project 819535076966 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/playdeveloperreporting.googleapis.com/overview?project=819535076966 then retry."
-  ],
+  "fetchedAt": "2026-11-29T17:59:30+00:00",
+  "errors": [],
   "reviews": {
     "count": 0,
     "average": null,
     "latest": []
+  },
+  "vitals": {
+    "crashRate": null,
+    "anrRate": null,
+    "window": "2026-11-01..2026-11-29"
   }
 }
