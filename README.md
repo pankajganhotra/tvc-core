@@ -8,7 +8,7 @@ CI/CD.
 | --- | --- |
 | Shared identity, contact email, AdMob, tester groups, third-party catalog | `shared/shared.json` |
 | One folder per app (config, store listing, KPIs, release log, icon) | `apps/<slug>/` |
-| Public site, policy pages, admin dashboard | `src/app/` (Next.js 16, deployed on Vercel) |
+| Public site, policy pages, admin dashboard | separate repo `pankajganhotra/tvc-site` (reads this registry at build time) |
 | CLI | `./tvc` → `tools/tvc.py` (Python stdlib) + `tools/play.py` |
 | CI/CD | `.github/workflows/` |
 | Templates for app repos | `templates/` |
@@ -205,8 +205,8 @@ project, then `./tvc domains <slug> --project <name>` puts it on `<slug>.thevibe
 
 | Workflow | Trigger | Does |
 | --- | --- | --- |
-| `ci.yml` | PR, push to main | registry validation, lint, typecheck, build, CLI smoke test, blocks committed keys |
-| `post-deploy.yml` | Vercel production deploy | `tvc policy check` against the live site |
+| `ci.yml` | PR, push to main | registry validation, typecheck, CLI smoke test, blocks committed keys |
+| `redeploy-site.yml` | registry change on main | calls the tvc-site Vercel deploy hook (secret `VERCEL_DEPLOY_HOOK`) |
 | `kpis.yml` | daily 03:30 UTC, manual | pulls KPIs, commits `kpis.json` → redeploys dashboard. Secret: `TVC_PLAY_SERVICE_ACCOUNT_JSON` |
 | `android-release.yml` | called by app repos | Flutter/Gradle build → sign → upload AAB to a Play track |
 
@@ -218,6 +218,5 @@ Tag `v1.2.3` → internal track; manual run → any track.
 
 ```sh
 pnpm install
-pnpm dev           # admin needs no password in dev
-pnpm check && pnpm lint && pnpm typecheck && pnpm build
+pnpm check && pnpm exec tsc -p .
 ```

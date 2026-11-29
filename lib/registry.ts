@@ -11,7 +11,8 @@ import {
   type Shared,
 } from "./schema";
 
-const ROOT = process.cwd();
+// Registry root: this repo today; a checkout of tvc-core (REGISTRY_DIR) once the site is its own repo.
+const ROOT = process.env.REGISTRY_DIR ? path.resolve(process.env.REGISTRY_DIR) : process.cwd();
 const APPS_DIR = path.join(ROOT, "apps");
 
 function readJson(file: string): unknown {

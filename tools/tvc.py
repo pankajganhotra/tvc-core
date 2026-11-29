@@ -965,8 +965,7 @@ def cmd_policy_check(a):
 
 
 def cmd_deploy(a):
-    cmd = ["vercel", "deploy", "--yes"] + (["--prod"] if a.prod else [])
-    sys.exit(run(cmd, cwd=ROOT).returncode)
+    sys.exit("the site lives in its own repo (pankajganhotra/tvc-site); push there, or push a registry change here and the deploy hook rebuilds it")
 
 
 def cmd_domains(a):
@@ -974,11 +973,11 @@ def cmd_domains(a):
     app = load_app(a.slug)
     domain = shared()["developer"]["domain"]
     host = f"{a.slug}.{domain}"
-    project = a.project or app.get("web", {}).get("vercelProject") or "thevibecoder-co-in"
+    project = a.project or app.get("web", {}).get("vercelProject") or "tvc-site"
     rc = run(["vercel", "domains", "add", host, project], cwd=ROOT).returncode
     if rc == 0:
         web = app.setdefault("web", {})
-        if project == "thevibecoder-co-in":
+        if project == "tvc-site":
             web["subdomain"] = True
         else:
             web["vercelProject"] = project
@@ -1330,7 +1329,7 @@ def main():
     s.add_argument("--base", help="default: shared developer.website (use a preview URL to test)")
     s.set_defaults(fn=cmd_policy_check)
 
-    s = sub.add_parser("deploy", help="deploy the site with the Vercel CLI (CI normally does this)")
+    s = sub.add_parser("deploy", help="(moved) the site is deployed from the tvc-site repo")
     s.add_argument("--prod", action="store_true")
     s.set_defaults(fn=cmd_deploy)
 
