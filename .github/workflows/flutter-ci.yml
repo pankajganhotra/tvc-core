@@ -1,0 +1,35 @@
+# Reusable CI for every TVC Flutter app: analyze + test on each PR and push to main.
+# App repos call it from .github/workflows/ci.yml (see templates/app-repo).
+name: Flutter CI
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Folder that holds pubspec.yaml
+        type: string
+        default: "."
+      flutter-version:
+        description: Pin a Flutter version (empty = latest stable)
+        type: string
+        default: ""
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ inputs.flutter-version }}
+          cache: true
+      - run: flutter pub get
+      - name: Analyze (errors and warnings fail; infos don't)
+        run: flutter analyze --no-fatal-infos
+      - name: Test
+        run: if [ -d test ]; then flutter test; else echo "No test/ folder"; fi
