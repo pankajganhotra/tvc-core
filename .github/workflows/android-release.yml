@@ -146,7 +146,7 @@ jobs:
           echo "::add-mask::$TOKEN"
           API=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/$PKG
           UP=https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/$PKG
-          call() { curl -fsS -H "Authorization: Bearer $TOKEN" "$@"; }
+          call() { curl -sS --fail-with-body -H "Authorization: Bearer $TOKEN" "$@"; }
           EDIT=$(call -X POST -H 'Content-Length: 0' "$API/edits" | jq -r .id)
           VC=$(call -X POST -H 'Content-Type: application/octet-stream' \
             --data-binary "@$AAB" "$UP/edits/$EDIT/bundles?uploadType=media" | jq -r .versionCode)
