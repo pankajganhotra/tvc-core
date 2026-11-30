@@ -1,0 +1,8 @@
+[Unit]
+Description=Deploy tvc-site with the Vercel CLI when the tvc-core registry changes (stand-in for blocked GitHub Actions)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/tvc-site-deploy
+TimeoutStartSec=600
