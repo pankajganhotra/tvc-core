@@ -1,9 +1,10 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 abstract class AuthActions {
-  /// Native Google sign-in (Credential Manager on Android), then a Firebase credential sign-in.
+  /// Native Google sign-in (Credential Manager on Android) or popup on web, then a Firebase sign-in.
   /// Returns normally if the user cancels.
   Future<void> signInWithGoogle();
 
@@ -13,6 +14,9 @@ abstract class AuthActions {
   Future<void> deleteUser();
 }
 
+bool _popupCancelled(FirebaseAuthException e) =>
+    e.code == 'popup-closed-by-user' || e.code == 'cancelled-popup-request';
+
 class FirebaseAuthActions implements AuthActions {
   /// [serverClientId] is the web OAuth client (client_type 3) from google-services.json.
   FirebaseAuthActions({this.serverClientId});
@@ -21,10 +25,14 @@ class FirebaseAuthActions implements AuthActions {
   static Future<void>? _init;
 
   Future<OAuthCredential?> _googleCredential() async {
-    await (_init ??= GoogleSignIn.instance.initialize(serverClientId: serverClientId));
+    await (_init ??= GoogleSignIn.instance.initialize(
+      serverClientId: serverClientId,
+    ));
     try {
       final account = await GoogleSignIn.instance.authenticate();
-      return GoogleAuthProvider.credential(idToken: account.authentication.idToken);
+      return GoogleAuthProvider.credential(
+        idToken: account.authentication.idToken,
+      );
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) return null;
       rethrow;
@@ -33,6 +41,14 @@ class FirebaseAuthActions implements AuthActions {
 
   @override
   Future<void> signInWithGoogle() async {
+    if (kIsWeb) {
+      try {
+        await FirebaseAuth.instance.signInWithPopup(GoogleAuthProvider());
+      } on FirebaseAuthException catch (e) {
+        if (!_popupCancelled(e)) rethrow;
+      }
+      return;
+    }
     final cred = await _googleCredential();
     if (cred != null) await FirebaseAuth.instance.signInWithCredential(cred);
   }
@@ -48,6 +64,16 @@ class FirebaseAuthActions implements AuthActions {
       await user.delete();
     } on FirebaseAuthException catch (e) {
       if (e.code != 'requires-recent-login') rethrow;
+      if (kIsWeb) {
+        try {
+          await user.reauthenticateWithPopup(GoogleAuthProvider());
+        } on FirebaseAuthException catch (e) {
+          if (_popupCancelled(e)) return;
+          rethrow;
+        }
+        await user.delete();
+        return;
+      }
       final cred = await _googleCredential();
       if (cred == null) return;
       await user.reauthenticateWithCredential(cred);

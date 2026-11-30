@@ -112,7 +112,7 @@ export function playStoreUrl(app: App): string {
 }
 
 export function appUrls(app: App) {
-  const { website, domain } = getShared().developer;
+  const { website } = getShared().developer;
   const base = `${website}/apps/${app.slug}`;
   return {
     page: base,
@@ -120,7 +120,7 @@ export function appUrls(app: App) {
     terms: `${base}/terms`,
     deleteAccount: `${base}/delete-account`,
     support: `${base}/support`,
-    subdomain: app.web.subdomain || app.web.vercelProject ? `https://${app.slug}.${domain}` : "",
+    subdomain: app.web.appUrl,
   };
 }
 

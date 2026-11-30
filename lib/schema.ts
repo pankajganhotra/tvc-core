@@ -112,8 +112,10 @@ export const appSchema = z.object({
       subdomain: z.boolean().default(false),
       vercelProject: z.string().default(""),
       url: z.string().default(""),
+      appProject: z.string().default(""),
+      appUrl: z.union([z.literal(""), z.url()]).default(""),
     })
-    .default({ subdomain: false, vercelProject: "", url: "" }),
+    .default({ subdomain: false, vercelProject: "", url: "", appProject: "", appUrl: "" }),
   kpiTargets: z
     .object({
       rating: z.number().default(4.3),
