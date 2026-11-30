@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Local stand-in for tvc-core's redeploy-site.yml while GitHub Actions is blocked:
+# when apps/** or shared/** on tvc-core main change, deploy tvc-site to production with the Vercel CLI.
+# Usage: tvc-site-deploy [--force]
+set -euo pipefail
+# Fixed owner paths: Paperclip agents run with a different HOME but must use the host gh + Vercel logins.
+U=/home/user
+export GH_CONFIG_DIR=$U/.config/gh XDG_DATA_HOME=$U/.local/share XDG_CONFIG_HOME=$U/.config GIT_CONFIG_GLOBAL=$U/.gitconfig
+STATE=$U/.tvc/deploy
+SITE=$STATE/tvc-site
+mkdir -p "$STATE"
+export PATH="$U/.local/node/bin:$U/.local/bin:$PATH"
+
+# Registry fingerprint = last tvc-core commit touching apps/ or shared/
+sha=$(gh api 'repos/pankajganhotra/tvc-core/commits?sha=main&path=apps&per_page=1' -q '.[0].sha')
+sha2=$(gh api 'repos/pankajganhotra/tvc-core/commits?sha=main&path=shared&per_page=1' -q '.[0].sha')
+site=$(gh api repos/pankajganhotra/tvc-site/commits/main -q .sha)
+key="$sha:$sha2:$site"
+if [[ "${1:-}" != "--force" && -f $STATE/last && "$(cat $STATE/last)" == "$key" ]]; then exit 0; fi
+
+# Clean checkout of tvc-site main, so local edits never ship
+[[ -d $SITE/.git ]] || gh repo clone pankajganhotra/tvc-site "$SITE" -- -q
+git -C "$SITE" fetch -q origin main && git -C "$SITE" reset -q --hard origin/main && git -C "$SITE" clean -qfdx -e .vercel -e node_modules
+mkdir -p "$SITE/.vercel" && cp $U/Projects/tvc-site/.vercel/project.json "$SITE/.vercel/"
+
+cd "$SITE"
+pnpm install --frozen-lockfile --prefer-offline --silent >/dev/null
+out=$(npx -y vercel@latest deploy --prod --yes 2>"$STATE/vercel.log") || { tail -5 "$STATE/vercel.log" >&2; exit 1; }
+url=$(grep -oE 'https://[a-z0-9-]+\.vercel\.app' <<<"$out$(cat "$STATE/vercel.log")" | head -1)
+code=$(curl -s -o /dev/null -w '%{http_code}' https://www.thevibecoder.co.in/app-ads.txt)
+[[ $code == 200 ]] || { echo "deployed $url but app-ads.txt returned $code" >&2; exit 1; }
+echo "$key" > $STATE/last
+echo "$(date -Is) deployed $url (registry $sha ${sha2:0:7}, site ${site:0:7})"
