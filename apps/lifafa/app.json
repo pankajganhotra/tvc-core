@@ -69,5 +69,6 @@
     "rating": 4.3,
     "crashRate": 0.0109,
     "anrRate": 0.0047
-  }
+  },
+  "testUrl": "https://play.google.com/apps/internaltest/4701621997485531188"
 }
