@@ -184,7 +184,7 @@ app repo: https://github.com/{owner}/{slug}  (private, local {d})
   - put the Flutter project in app/; CI and release workflows are already in .github/workflows
   - add the tvc_core dependency (git url https://github.com/{owner}/tvc-core.git, path packages/tvc_core, ref v0.1.0)
   - secrets: ./tvc keys gh-secrets {slug} --repo {owner}/{slug} --with-play-key
-    and INFRA_REPO_TOKEN (fine-grained PAT, contents:read on {owner}/tvc-core): CI cannot fetch tvc_core without it""")
+    and TVC_CORE_TOKEN (fine-grained PAT, contents:read on {owner}/tvc-core): CI cannot fetch tvc_core without it""")
 
 
 def cmd_list(a):

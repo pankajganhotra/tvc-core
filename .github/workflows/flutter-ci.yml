@@ -14,7 +14,7 @@ on:
         type: string
         default: ""
     secrets:
-      INFRA_REPO_TOKEN:
+      TVC_CORE_TOKEN:
         description: read token for the private tvc-core repo (tvc_core git dependency)
         required: false
 
@@ -26,7 +26,7 @@ jobs:
       run:
         working-directory: ${{ inputs.working-directory }}
     env:
-      TVC_TOKEN: ${{ secrets.INFRA_REPO_TOKEN }}
+      TVC_TOKEN: ${{ secrets.TVC_CORE_TOKEN }}
     steps:
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2

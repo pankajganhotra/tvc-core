@@ -65,7 +65,7 @@ jobs:
         working-directory: ${{ inputs.working-directory }}
     env:
       TVC_VERSION_CODE: ${{ github.run_number }}
-      TVC_TOKEN: ${{ secrets.INFRA_REPO_TOKEN }}
+      TVC_TOKEN: ${{ secrets.TVC_CORE_TOKEN }}
     steps:
       - uses: actions/checkout@v5
 
