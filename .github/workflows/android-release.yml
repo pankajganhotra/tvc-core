@@ -65,6 +65,7 @@ jobs:
         working-directory: ${{ inputs.working-directory }}
     env:
       TVC_VERSION_CODE: ${{ github.run_number }}
+      TVC_TOKEN: ${{ secrets.INFRA_REPO_TOKEN }}
     steps:
       - uses: actions/checkout@v5
 
@@ -79,6 +80,10 @@ jobs:
           channel: stable
           flutter-version: ${{ inputs.flutter-version }}
           cache: true
+
+      - name: Git access to private tvc-core (tvc_core dependency)
+        if: env.TVC_TOKEN != ''
+        run: git config --global url."https://x-access-token:${TVC_TOKEN}@github.com/pankajganhotra/tvc-core".insteadOf "https://github.com/pankajganhotra/tvc-core"
 
       - name: Version code
         run: echo "TVC_VERSION_CODE=$(( ${{ github.run_number }} + ${{ inputs.version-code-offset }} ))" >> "$GITHUB_ENV"
