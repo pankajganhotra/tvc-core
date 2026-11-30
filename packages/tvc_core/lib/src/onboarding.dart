@@ -5,12 +5,7 @@ const _seenKey = 'tvc_onboarding_seen_v1';
 
 /// One onboarding page: an icon (or any [illustration]), a title and one line of text.
 class TvcOnboardingPage {
-  const TvcOnboardingPage({
-    required this.icon,
-    required this.title,
-    required this.body,
-    this.illustration,
-  });
+  const TvcOnboardingPage({required this.icon, required this.title, required this.body, this.illustration});
 
   final IconData icon;
   final String title;
@@ -23,11 +18,7 @@ class TvcOnboardingPage {
 /// Shows [child] straight away once onboarding has been seen; shows [TvcOnboarding] first on
 /// the first launch. Put it above sign-in: `home: TvcOnboardingGate(pages: ..., child: AuthGate())`.
 class TvcOnboardingGate extends StatefulWidget {
-  const TvcOnboardingGate({
-    super.key,
-    required this.pages,
-    required this.child,
-  });
+  const TvcOnboardingGate({super.key, required this.pages, required this.child});
 
   final List<TvcOnboardingPage> pages;
   final Widget child;
@@ -66,7 +57,7 @@ class _TvcOnboardingGateState extends State<TvcOnboardingGate> {
 /// Swipeable intro: page indicator, Skip, Next and Get started on the last page.
 class TvcOnboarding extends StatefulWidget {
   const TvcOnboarding({super.key, required this.pages, required this.onDone})
-    : assert(pages.length > 0);
+      : assert(pages.length > 0);
 
   final List<TvcOnboardingPage> pages;
 
@@ -94,10 +85,7 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
     if (MediaQuery.disableAnimationsOf(context)) {
       _controller.jumpToPage(_index + 1);
     } else {
-      _controller.nextPage(
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeOut,
-      );
+      _controller.nextPage(duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
     }
   }
 
@@ -108,67 +96,54 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
     final n = widget.pages.length;
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              // Keeps the layout steady: Skip is hidden, not removed, on the last page.
-              child: Visibility(
-                visible: !_last,
-                maintainSize: true,
-                maintainAnimation: true,
-                maintainState: true,
-                child: TextButton(
-                  onPressed: widget.onDone,
-                  child: const Text('Skip'),
+        child: Column(children: [
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            // Keeps the layout steady: Skip is hidden, not removed, on the last page.
+            child: Visibility(
+              visible: !_last,
+              maintainSize: true,
+              maintainAnimation: true,
+              maintainState: true,
+              child: TextButton(
+                onPressed: widget.onDone,
+                child: const Text('Skip'),
+              ),
+            ),
+          ),
+          Expanded(
+            child: PageView.builder(
+              controller: _controller,
+              itemCount: n,
+              onPageChanged: (i) => setState(() => _index = i),
+              itemBuilder: (_, i) => _PageBody(page: widget.pages[i], active: i == _index),
+            ),
+          ),
+          Semantics(
+            label: 'Page ${_index + 1} of $n',
+            excludeSemantics: true,
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              for (var i = 0; i < n; i++)
+                AnimatedContainer(
+                  duration: reduce ? Duration.zero : const Duration(milliseconds: 200),
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  height: 8,
+                  width: i == _index ? 24 : 8,
+                  decoration: BoxDecoration(
+                    color: i == _index ? scheme.primary : scheme.outlineVariant,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
                 ),
-              ),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton(onPressed: _next, child: Text(_last ? 'Get started' : 'Next')),
             ),
-            Expanded(
-              child: PageView.builder(
-                controller: _controller,
-                itemCount: n,
-                onPageChanged: (i) => setState(() => _index = i),
-                itemBuilder: (_, i) =>
-                    _PageBody(page: widget.pages[i], active: i == _index),
-              ),
-            ),
-            Semantics(
-              label: 'Page ${_index + 1} of $n',
-              excludeSemantics: true,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (var i = 0; i < n; i++)
-                    AnimatedContainer(
-                      duration: reduce
-                          ? Duration.zero
-                          : const Duration(milliseconds: 200),
-                      margin: const EdgeInsets.symmetric(horizontal: 4),
-                      height: 8,
-                      width: i == _index ? 24 : 8,
-                      decoration: BoxDecoration(
-                        color: i == _index
-                            ? scheme.primary
-                            : scheme.outlineVariant,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: _next,
-                  child: Text(_last ? 'Get started' : 'Next'),
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ]),
       ),
     );
   }
@@ -189,43 +164,24 @@ class _PageBody extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 32),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: box.maxHeight),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ExcludeSemantics(
-                child:
-                    page.illustration ??
-                    Container(
-                      width: 160,
-                      height: 160,
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.primaryContainer,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        page.icon,
-                        size: 80,
-                        color: theme.colorScheme.onPrimaryContainer,
-                      ),
-                    ),
-              ),
-              const SizedBox(height: 32),
-              Semantics(
-                header: true,
-                child: Text(
-                  page.title,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.headlineSmall,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                page.body,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyLarge,
-              ),
-            ],
-          ),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            ExcludeSemantics(
+              child: page.illustration ??
+                  Container(
+                    width: 160,
+                    height: 160,
+                    decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, shape: BoxShape.circle),
+                    child: Icon(page.icon, size: 80, color: theme.colorScheme.onPrimaryContainer),
+                  ),
+            ),
+            const SizedBox(height: 32),
+            Semantics(
+              header: true,
+              child: Text(page.title, textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
+            ),
+            const SizedBox(height: 12),
+            Text(page.body, textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
+          ]),
         ),
       ),
     );
