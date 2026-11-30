@@ -148,6 +148,43 @@ Next:
   5. Play Console (web, API can't): Create app → paste the URLs above in
      App content → Privacy policy / Data deletion; first AAB upload is manual.
   6. ./tvc play {slug} check            once the app exists in Play Console""")
+    if not a.no_repo:
+        create_app_repo(slug, pkg, a.owner, a.repo_dir)
+
+
+def create_app_repo(slug, pkg, owner, repo_dir):
+    """Private app repo from templates/app-repo: CI + release workflows, pushed to GitHub."""
+    if not shutil.which("gh"):
+        print("\ngh not installed: skipped the app repo. Copy templates/app-repo by hand.")
+        return
+    owner = owner or subprocess.run(["gh", "api", "user", "--jq", ".login"], capture_output=True, text=True).stdout.strip()
+    if not owner:
+        print("\ngh is not logged in: skipped the app repo. Run `gh auth login`, then re-run with a fresh slug or create it by hand.")
+        return
+    d = Path(os.path.expanduser(repo_dir or "~/Projects")) / slug
+    if d.exists():
+        print(f"\n{d} already exists: skipped the app repo.")
+        return
+    shutil.copytree(ROOT / "templates" / "app-repo", d)
+    for f in d.rglob("*"):
+        if f.is_file():
+            f.write_text(f.read_text().replace("OWNER/tvc-core", f"{owner}/tvc-core")
+                         .replace("in.co.thevibecoder.PACKAGE", pkg))
+    sh = lambda *c: run(c, cwd=d, check=True)
+    sh("git", "init", "-q", "-b", "main")
+    sh("git", "add", "-A")
+    who = []  # reuse this repo's git identity; a fresh repo has none
+    for k in ("user.name", "user.email"):
+        v = subprocess.run(["git", "-C", str(ROOT), "config", k], capture_output=True, text=True).stdout.strip()
+        who += ["-c", f"{k}={v}"]
+    sh("git", *who, "commit", "-qm", "App repo from tvc-core template")
+    sh("gh", "repo", "create", f"{owner}/{slug}", "--private", "--source", ".", "--push")
+    print(f"""
+app repo: https://github.com/{owner}/{slug}  (private, local {d})
+  - put the Flutter project in app/; CI and release workflows are already in .github/workflows
+  - add the tvc_core dependency (git url https://github.com/{owner}/tvc-core.git, path packages/tvc_core, ref v0.1.0)
+  - secrets: ./tvc keys gh-secrets {slug} --repo {owner}/{slug} --with-play-key
+    and INFRA_REPO_TOKEN (fine-grained PAT, contents:read on {owner}/tvc-core): CI cannot fetch tvc_core without it""")
 
 
 def cmd_list(a):
@@ -1208,6 +1245,9 @@ def main():
     s.add_argument("--name", required=True, help="display name (max 30 chars)")
     s.add_argument("--package", help="applicationId (default: <packagePrefix>.<slug>)")
     s.add_argument("--tagline")
+    s.add_argument("--no-repo", action="store_true", help="skip creating the private GitHub app repo")
+    s.add_argument("--owner", help="GitHub owner for the app repo (default: the gh login)")
+    s.add_argument("--repo-dir", help="where to clone the app repo (default: ~/Projects)")
     s.set_defaults(fn=cmd_new)
 
     s = sub.add_parser("import", help="adopt an existing Flutter/Android project into the registry")

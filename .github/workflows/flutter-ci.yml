@@ -13,6 +13,10 @@ on:
         description: Pin a Flutter version (empty = latest stable)
         type: string
         default: ""
+    secrets:
+      INFRA_REPO_TOKEN:
+        description: read token for the private tvc-core repo (tvc_core git dependency)
+        required: false
 
 jobs:
   check:
@@ -21,6 +25,8 @@ jobs:
     defaults:
       run:
         working-directory: ${{ inputs.working-directory }}
+    env:
+      TVC_TOKEN: ${{ secrets.INFRA_REPO_TOKEN }}
     steps:
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
@@ -28,6 +34,9 @@ jobs:
           channel: stable
           flutter-version: ${{ inputs.flutter-version }}
           cache: true
+      - name: Git access to private tvc-core (tvc_core dependency)
+        if: env.TVC_TOKEN != ''
+        run: git config --global url."https://x-access-token:${TVC_TOKEN}@github.com/pankajganhotra/tvc-core".insteadOf "https://github.com/pankajganhotra/tvc-core"
       - run: flutter pub get
       - name: Analyze (errors and warnings fail; infos don't)
         run: flutter analyze --no-fatal-infos
