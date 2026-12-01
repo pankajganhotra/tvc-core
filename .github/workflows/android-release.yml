@@ -122,11 +122,13 @@ jobs:
           AAB=$(find . -path '*/outputs/bundle/*release*/*.aab' -print -quit)
           [ -n "$AAB" ] || { echo "::error::no release .aab found"; exit 1; }
           echo "path=$AAB" >> "$GITHUB_OUTPUT"
+          # upload-artifact rejects './' patterns; give it a workspace-relative path
+          echo "artifact=$(realpath --relative-to="$GITHUB_WORKSPACE" "$AAB")" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
           name: aab-${{ env.TVC_VERSION_CODE }}
-          path: ${{ inputs.working-directory }}/${{ steps.aab.outputs.path }}
+          path: ${{ steps.aab.outputs.artifact }}
 
       - name: Google auth (Play)
         if: inputs.upload
