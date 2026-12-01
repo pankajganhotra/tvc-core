@@ -25,6 +25,6 @@ void main() {
   });
 
   test('tvcTheme honours brightness', () {
-    expect(tvcTheme(Colors.green, brightness: Brightness.dark).brightness, Brightness.dark);
+    expect(tvcTheme(TvcPalette.freshDark).brightness, Brightness.dark);
   });
 }
