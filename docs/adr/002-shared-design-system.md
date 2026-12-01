@@ -1,6 +1,6 @@
 # ADR 002: Shared design system in tvc_core
 
-Status: proposed (TVCA-62 / TVCA-69, parent TVCA-55). Date: 2026-11-30. Source spec: vault `00 Inbox/PlateWise UI research (TVCA-55)/PlateWise design system v1.md` (Pixel, TVCA-59). Colour/type/spacing values are defined there and are not repeated here; this ADR fixes the API, file layout and the open items.
+Status: proposed (TVCA-62 / TVCA-69, parent TVCA-55). Date: 2026-11-30, revised 2026-12-01 with the Lifafa design system (TVCA-60) and the web mirror (TVCA-61). Source spec: vault `00 Inbox/PlateWise UI research (TVCA-55)/PlateWise design system v1.md` (Pixel, TVCA-59). Colour/type/spacing values are defined there and are not repeated here; this ADR fixes the API, file layout and the open items.
 
 ## Context
 `tvc_core` (packages/tvc_core, v0.3.0) has `tvcTheme(Color seed, {brightness})`, which is only `ThemeData(colorSchemeSeed:)`. PlateWise calls it with `#2E7D5B`. `TvcOnboarding` (TVCA-49) reads `Theme.of(context).colorScheme` and `textTheme` only. Lifafa does not use `tvcTheme`: it has its own `lifafaTheme()` (paper/ink/sindoor red, serif headlines, radius 12-14) in `lifafa/app/lib/ui/theme.dart`.
@@ -73,3 +73,28 @@ Verify with `flutter analyze` and `flutter test` in `packages/tvc_core`.
 - One look across apps from one palette/token set; Lifafa can keep its own identity.
 - tvc_core grows a UI layer and ~600 KB of fonts. Every app that depends on it pays this, even apps that ignore the widgets.
 - The `tvcTheme` signature change breaks PlateWise until it migrates; the deprecated `tvcSeedTheme` is the bridge.
+
+## Addendum 2026-12-01: Lifafa and web
+
+### 8. Lifafa (TVCA-60: `Lifafa_Design_System.md`, `Lifafa_Screen_Specs.md`)
+- **What Lifafa shares:** `TvcPalette`/`tvcTheme`, `TvcTokens` (spacing, radii, shadows, motion), Inter body type, `TvcCard`, `TvcSheet`, `TvcPillButton`, `TvcEmptyState`, `TvcBottomBar`, the golden harness and contrast test.
+- **What stays in the Lifafa app** (`lifafa/app/lib/ui/components/`): `Envelope` (5 variants), `GoalCard`, `RegisterRow`, `ShareCard`, occasion overlays, particle configs. tvc_core never learns about envelopes or occasions.
+- **Motion helpers go in `TvcTokens`:** add a `spring` curve (`Cubic(0.34, 1.56, 0.64, 1)`), durations `instant 50 / fast 150 / base 250 / slow 350 / entrance 600 / entranceLong 800`, and `bool tvcReduceMotion(BuildContext)` (wraps `MediaQuery.disableAnimationsOf`). The envelope choreography itself is Lifafa code.
+- **Palette decision (conflict):** Pixel's Lifafa tokens use pink `#E91E63` / orange / green on white, but the shipped app and its guest web page use warm paper `#F6EFE3`, ink `#2A1C12`, sindoor red `#9E2A2B` (`lifafa/app/lib/ui/theme.dart`, `web/app/globals.css`). The architecture works with either because the palette is data. Default: **keep the shipped paper/sindoor palette as `lifafaLight`** and add a dark variant derived from it; Pixel decides in the Lifafa PR review whether to swap to the pink palette. The app and the guest page must change together, since the guest page mirrors the same constants.
+- **Type:** Inter (400/500/600) is the shared body face bundled in tvc_core; Plus Jakarta Sans is PlateWise's display face. Lifafa overrides `display*`/`headline*` with its own serif, bundled in the Lifafa app (OFL font only), not in tvc_core. `TvcTypography.textTheme(brightness, {displayFamily})` takes that parameter.
+- **Not in the first release:** particle systems and occasion overlays (Lifafa-only, after the Event screen ships). Pixel's doc names the shared package `lifafa_core`; we do **not** create it, the Lifafa components live in the app.
+- Pixel's Bolt breakdown reuses TVCA-61..65, which are now other issues; the real sub-issues are listed in the rollout below.
+
+### 9. Web mirror (tvc-site)
+- tvc-site already has its tokens (TVCA-71, merged): `--bg, --surface, --surface-2, --line, --ink, --muted, --faint, --accent, --accent-ink, --accent-text`, type steps and spacing in `.live` of `src/app/globals.css`. The web is cobalt-on-dark and the apps are not, so **values are not shared, names and roles are.**
+- Mapping (Flutter -> CSS): `scheme.surface -> --bg`, `surfaceContainerLow -> --surface`, `surfaceContainerHigh -> --surface-2`, `outlineVariant -> --line`, `onSurface -> --ink`, `onSurfaceVariant -> --muted`, `primary -> --accent`, `onPrimary -> --accent-ink`; `TvcTokens.radii.lg -> card radius`; motion durations/curves -> `--ease-*`/`--dur-*`.
+- **No codegen, no shared JSON.** Three consumers with different values do not justify a build step. The mapping above lives in this ADR; a contrast check runs on each side (Dart `contrast_test`, PR-stated ratios on the web).
+- Lifafa's guest page (`lifafa/web/app/globals.css`) keeps mirroring `lifafaLight` by hand; the Lifafa PR that touches the palette must touch both.
+
+### 10. Rollout status and order (replaces section "Build order for Bolt")
+Already shipped before this ADR, app-only: tvc-site tokens and page PRs (TVCA-71..77, merged), PlateWise Today/Progress/Onboarding PRs (TVCA-65/67/68, built on app-local tokens). The remaining work:
+1. **tvc_core 0.4.0** (new Bolt issue): palette, tokens, typography, component themes, fonts, widgets, harness, contrast test, onboarding token pass. Tag `v0.4.0` after Lens review and Pixel sign-off on the goldens. Two PRs are fine (theme layer, then widgets).
+2. **PlateWise re-base** onto tvc_core 0.4.0 (swap app-local tokens for `tvcTheme`/`TvcTokens`, then Log screen TVCA-66 which needs `TvcBottomBar`). One small PR per screen.
+3. **Lifafa** (new Bolt issues): theme migration PR (`lifafaLight/Dark`, own tokens, serif override), then Event, Register, Share, guest page PRs.
+4. **Web:** nothing structural; add the mapping table to the tvc-site README when TVCA-76 settles.
+Each PR: analyze/tests/build green, before/after screenshots, Lens review, Pixel sign-off. Gate ships to Play internal only; the site goes by branch/PR.
