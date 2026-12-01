@@ -1,6 +1,6 @@
 name: tvc_core
 description: Shared Firebase bootstrap, auth actions, delete-account dialog, onboarding, design-system theme and shared widgets for TVC apps.
-version: 0.2.1
+version: 0.4.0
 publish_to: none
 
 environment:
@@ -24,6 +24,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
+  uses-material-design: true
   fonts:
     - family: PlusJakartaSans
       fonts:

@@ -27,6 +27,13 @@ Future<void> loadTvcFonts() async {
     }
     await loader.load();
   }
+  // Icons render as boxes in tests unless the icon font is loaded too.
+  try {
+    final icons = FontLoader('MaterialIcons')..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+    await icons.load();
+  } catch (_) {
+    // No icon font in this bundle (app without uses-material-design): goldens show boxes.
+  }
   _loaded = true;
 }
 

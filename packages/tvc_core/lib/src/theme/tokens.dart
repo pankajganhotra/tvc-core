@@ -169,6 +169,10 @@ extension TvcContext on BuildContext {
     assert(t != null, 'No TvcTokens in the theme. Build the app theme with tvcTheme(TvcPalette...).');
     return t ?? TvcTokens.standard;
   }
+
+  /// Like [tvc] but falls back to [TvcTokens.standard] instead of asserting. For widgets that
+  /// must also work under an older app theme (onboarding under `lifafaTheme()`).
+  TvcTokens get tvcOrDefault => Theme.of(this).extension<TvcTokens>() ?? TvcTokens.standard;
 }
 
 /// True when the user asked the OS to reduce animation. Skip or shorten motion when it is.
