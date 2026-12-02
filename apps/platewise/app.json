@@ -65,7 +65,9 @@
   "web": {
     "subdomain": false,
     "vercelProject": "",
-    "url": ""
+    "url": "",
+    "appProject": "platewise-web",
+    "appUrl": "https://platewise.thevibecoder.co.in"
   },
   "kpiTargets": {
     "rating": 4.3,
