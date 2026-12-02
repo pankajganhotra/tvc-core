@@ -57,8 +57,8 @@
     "subdomain": false,
     "vercelProject": "",
     "url": "",
-    "appProject": "settleup-web",
-    "appUrl": "https://settleup.thevibecoder.co.in"
+    "appProject": "settle-up-web",
+    "appUrl": "https://settle-up.thevibecoder.co.in"
   },
   "kpiTargets": {
     "rating": 4.3,
