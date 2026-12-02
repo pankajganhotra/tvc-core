@@ -130,14 +130,31 @@ jobs:
           name: aab-${{ env.TVC_VERSION_CODE }}
           path: ${{ steps.aab.outputs.artifact }}
 
+      # Mint the Play token straight from the service-account key (no self-impersonation,
+      # so no IAM Credentials / token-creator grant is needed).
       - name: Google auth (Play)
         if: inputs.upload
         id: gauth
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+        env:
+          SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s' "$SA_JSON" > "$RUNNER_TEMP/play-sa.json"
+          pip install -q google-auth requests
+          TOKEN=$(python3 - "$RUNNER_TEMP/play-sa.json" <<'PY'
+          import sys
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import Request
+          c = service_account.Credentials.from_service_account_file(
+              sys.argv[1], scopes=["https://www.googleapis.com/auth/androidpublisher"])
+          c.refresh(Request())
+          print(c.token)
+          PY
+          )
+          echo "::add-mask::$TOKEN"
+          echo "access_token=$TOKEN" >> "$GITHUB_OUTPUT"
+          rm -f "$RUNNER_TEMP/play-sa.json"
 
       # Play edits API: insert edit -> upload bundle -> set track release -> commit.
       - name: Upload to Google Play
