@@ -154,10 +154,10 @@ Next:
   7. Web (non-game default): follow docs/adr/001-flutter-web-apps.md; appUrl {app['web']['appUrl']}
      is pre-filled, keep it only once the domain is live. Games: re-run with --game."""))
     if not a.no_repo:
-        create_app_repo(slug, pkg, a.owner, a.repo_dir)
+        create_app_repo(slug, pkg, a.owner, a.repo_dir, a.game)
 
 
-def create_app_repo(slug, pkg, owner, repo_dir):
+def create_app_repo(slug, pkg, owner, repo_dir, game=False):
     """Private app repo from templates/app-repo: CI + release workflows, pushed to GitHub."""
     if not shutil.which("gh"):
         print("\ngh not installed: skipped the app repo. Copy templates/app-repo by hand.")
@@ -171,6 +171,8 @@ def create_app_repo(slug, pkg, owner, repo_dir):
         print(f"\n{d} already exists: skipped the app repo.")
         return
     shutil.copytree(ROOT / "templates" / "app-repo", d)
+    if game:  # games are app-only: no web deploy workflow
+        (d / ".github" / "workflows" / "web.yml").unlink(missing_ok=True)
     for f in d.rglob("*"):
         if f.is_file():
             f.write_text(f.read_text().replace("OWNER/tvc-core", f"{owner}/tvc-core")
@@ -187,6 +189,8 @@ def create_app_repo(slug, pkg, owner, repo_dir):
     print(f"""
 app repo: https://github.com/{owner}/{slug}  (private, local {d})
   - put the Flutter project in app/; CI and release workflows are already in .github/workflows
+  - non-games: .github/workflows/web.yml deploys web (PR = preview, main = prod): set working-directory and the
+    <slug>-web Vercel project id (create the project first); repo secret VERCEL_TOKEN (owner adds it)
   - add the tvc_core dependency (git url https://github.com/{owner}/tvc-core.git, path packages/tvc_core, ref v0.1.0)
   - secrets: ./tvc keys gh-secrets {slug} --repo {owner}/{slug} --with-play-key
     and TVC_CORE_TOKEN (fine-grained PAT, contents:read on {owner}/tvc-core): CI cannot fetch tvc_core without it""")
