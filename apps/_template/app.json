@@ -21,6 +21,6 @@
   },
   "signing": {},
   "appLinks": false,
-  "web": { "subdomain": false, "vercelProject": "", "url": "" },
+  "web": { "subdomain": false, "vercelProject": "", "url": "", "appProject": "", "appUrl": "" },
   "kpiTargets": { "rating": 4.3, "crashRate": 0.0109, "anrRate": 0.0047 }
 }
