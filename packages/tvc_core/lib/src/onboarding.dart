@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'theme/tokens.dart';
+import 'ui/tvc_pill_button.dart';
+
 const _seenKey = 'tvc_onboarding_seen_v1';
 
 /// One onboarding page: an icon (or any [illustration]), a title and one line of text.
@@ -82,17 +85,18 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
 
   void _next() {
     if (_last) return widget.onDone();
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (tvcReduceMotion(context)) {
       _controller.jumpToPage(_index + 1);
     } else {
-      _controller.nextPage(duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+      _controller.nextPage(duration: context.tvcOrDefault.base, curve: context.tvcOrDefault.enter);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final reduce = MediaQuery.disableAnimationsOf(context);
+    final k = context.tvcOrDefault;
+    final reduce = tvcReduceMotion(context);
     final n = widget.pages.length;
     return Scaffold(
       body: SafeArea(
@@ -125,22 +129,22 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               for (var i = 0; i < n; i++)
                 AnimatedContainer(
-                  duration: reduce ? Duration.zero : const Duration(milliseconds: 200),
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  height: 8,
-                  width: i == _index ? 24 : 8,
+                  duration: reduce ? Duration.zero : k.fast,
+                  margin: EdgeInsets.symmetric(horizontal: k.xs),
+                  height: k.sm,
+                  width: i == _index ? k.xl : k.sm,
                   decoration: BoxDecoration(
                     color: i == _index ? scheme.primary : scheme.outlineVariant,
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(k.xs),
                   ),
                 ),
             ]),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
+            padding: EdgeInsets.fromLTRB(k.xl, k.gutter, k.xl, k.xl),
             child: SizedBox(
               width: double.infinity,
-              child: FilledButton(onPressed: _next, child: Text(_last ? 'Get started' : 'Next')),
+              child: TvcPillButton(onPressed: _next, label: _last ? 'Get started' : 'Next'),
             ),
           ),
         ]),
@@ -158,10 +162,11 @@ class _PageBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final k = context.tvcOrDefault;
     // Scrolls instead of overflowing when the system font size is large.
     return LayoutBuilder(
       builder: (_, box) => SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 32),
+        padding: EdgeInsets.symmetric(horizontal: k.xxl),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: box.maxHeight),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -174,12 +179,12 @@ class _PageBody extends StatelessWidget {
                     child: Icon(page.icon, size: 80, color: theme.colorScheme.onPrimaryContainer),
                   ),
             ),
-            const SizedBox(height: 32),
+            SizedBox(height: k.xxl),
             Semantics(
               header: true,
               child: Text(page.title, textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: k.md),
             Text(page.body, textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
           ]),
         ),
