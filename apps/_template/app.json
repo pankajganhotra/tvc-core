@@ -6,7 +6,7 @@
   "tagline": "",
   "description": "",
   "category": "",
-  "platforms": ["android"],
+  "platforms": ["android", "web"],
   "repo": "",
   "privacy": {
     "accounts": false,
@@ -21,6 +21,6 @@
   },
   "signing": {},
   "appLinks": false,
-  "web": { "subdomain": false, "vercelProject": "", "url": "", "appProject": "", "appUrl": "" },
+  "web": { "subdomain": false, "vercelProject": "", "url": "", "appProject": "__SLUG__-web", "appUrl": "https://__SLUG__.thevibecoder.co.in" },
   "kpiTargets": { "rating": 4.3, "crashRate": 0.0109, "anrRate": 0.0047 }
 }

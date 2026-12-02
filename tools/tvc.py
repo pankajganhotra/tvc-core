@@ -133,6 +133,9 @@ def cmd_new(a):
     app = load_app(slug)
     if a.tagline:
         app["tagline"] = a.tagline
+    if a.game:  # games are app-only: no web version
+        app["platforms"] = ["android"]
+        app["web"]["appProject"] = app["web"]["appUrl"] = ""
     save_app(app)
     u = urls(app)
     print(f"""created apps/{slug}/  ({a.name}, {pkg})
@@ -147,7 +150,9 @@ Next:
        delete account {u['deleteAccount']}
   5. Play Console (web, API can't): Create app → paste the URLs above in
      App content → Privacy policy / Data deletion; first AAB upload is manual.
-  6. ./tvc play {slug} check            once the app exists in Play Console""")
+  6. ./tvc play {slug} check            once the app exists in Play Console""" + ("" if a.game else f"""
+  7. Web (non-game default): follow docs/adr/001-flutter-web-apps.md; appUrl {app['web']['appUrl']}
+     is pre-filled, keep it only once the domain is live. Games: re-run with --game."""))
     if not a.no_repo:
         create_app_repo(slug, pkg, a.owner, a.repo_dir)
 
@@ -1245,6 +1250,7 @@ def main():
     s.add_argument("--name", required=True, help="display name (max 30 chars)")
     s.add_argument("--package", help="applicationId (default: <packagePrefix>.<slug>)")
     s.add_argument("--tagline")
+    s.add_argument("--game", action="store_true", help="game: Android only (default is Android + web, per ADR 001)")
     s.add_argument("--no-repo", action="store_true", help="skip creating the private GitHub app repo")
     s.add_argument("--owner", help="GitHub owner for the app repo (default: the gh login)")
     s.add_argument("--repo-dir", help="where to clone the app repo (default: ~/Projects)")
