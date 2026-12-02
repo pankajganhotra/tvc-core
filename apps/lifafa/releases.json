@@ -12,5 +12,12 @@
     "versionCode": "1",
     "status": "draft",
     "notes": "First internal test: create a wedding or housewarming wishlist, test your UPI ID with ₹1, share the guest link and QR code, and keep a register of every shagun."
+  },
+  {
+    "at": "2026-12-01T07:04:56+00:00",
+    "track": "internal",
+    "versionCode": "3",
+    "status": "completed",
+    "notes": "v1.0.0 (3): Lifafa UI 2/2 a-e (lifafa PR #11-#15)"
   }
 ]
