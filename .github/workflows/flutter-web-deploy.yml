@@ -1,0 +1,72 @@
+# Reusable web CD for TVC Flutter apps (ADR 001): `flutter build web`, then deploy the static build to Vercel.
+# Pull requests get a preview URL; pushes to main go to production. Data stays on Firebase; Vercel only hosts files.
+# App repos call it from .github/workflows/web.yml (see templates/app-repo). Games are app-only and don't use it.
+name: Flutter web deploy
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Folder that holds pubspec.yaml (and vercel.json)
+        type: string
+        default: "."
+      vercel-project-id:
+        description: Vercel project of the web app (<slug>-web), e.g. prj_...
+        type: string
+        required: true
+      vercel-org-id:
+        description: Vercel team
+        type: string
+        default: team_GSbXEZgAtf7QCZaOVPlfL7ts
+      flutter-version:
+        description: Pin a Flutter version (empty = latest stable)
+        type: string
+        default: ""
+    secrets:
+      VERCEL_TOKEN:
+        description: Vercel token that can deploy to the project (without it the build runs but nothing deploys)
+        required: false
+      TVC_CORE_TOKEN:
+        description: read token for tvc-core (tvc_core git dependency)
+        required: false
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: web-${{ github.repository }}-${{ github.ref }}
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    env:
+      TVC_TOKEN: ${{ secrets.TVC_CORE_TOKEN }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ inputs.vercel-org-id }}
+      VERCEL_PROJECT_ID: ${{ inputs.vercel-project-id }}
+      PROD: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ inputs.flutter-version }}
+          cache: true
+      - name: Git access to tvc-core (tvc_core dependency)
+        if: env.TVC_TOKEN != ''
+        run: git config --global url."https://x-access-token:${TVC_TOKEN}@github.com/pankajganhotra/tvc-core".insteadOf "https://github.com/pankajganhotra/tvc-core"
+      - run: flutter pub get
+      - run: flutter build web --release
+      - name: Ship the Vercel config (headers, SPA rewrites) with the build
+        run: if [ -f vercel.json ]; then cp vercel.json build/web/; fi
+      - name: Deploy to Vercel
+        if: env.VERCEL_TOKEN != ''
+        run: |
+          args=(deploy build/web --yes --token "$VERCEL_TOKEN")
+          if [ "$PROD" = true ]; then args+=(--prod); fi
+          url=$(npx --yes vercel@68.0.0 "${args[@]}")
+          echo "$([ "$PROD" = true ] && echo Production || echo Preview): $url" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: No VERCEL_TOKEN
+        if: env.VERCEL_TOKEN == ''
+        run: echo "::warning::VERCEL_TOKEN secret is not set, so the web build was not deployed."
