@@ -1,0 +1,18 @@
+# The website (tvc-site) reads this registry at build time, so a registry change must rebuild it.
+# VERCEL_DEPLOY_HOOK is the deploy hook of the tvc-site Vercel project.
+name: Redeploy site
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/**", "shared/**"]
+  workflow_dispatch:
+
+jobs:
+  hook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger tvc-site deploy
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: curl -fsS -X POST "$HOOK" > /dev/null

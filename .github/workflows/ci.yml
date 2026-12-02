@@ -1,5 +1,5 @@
-# Gate for every PR and push. Deploys themselves come from the Vercel Git integration
-# (preview per PR, production on main), which runs `pnpm check && pnpm build` as well.
+# Gate for every PR and push. The website is deployed from the tvc-site repo; registry changes
+# on main trigger it through redeploy-site.yml.
 name: CI
 
 on:
@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  site:
+  registry:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -24,9 +24,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Validate app registry
         run: pnpm check
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm build
+      - run: pnpm exec tsc -p .
 
   cli:
     runs-on: ubuntu-latest

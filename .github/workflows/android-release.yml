@@ -68,6 +68,7 @@ jobs:
         working-directory: ${{ inputs.working-directory }}
     env:
       TVC_VERSION_CODE: ${{ github.run_number }}
+      TVC_TOKEN: ${{ secrets.TVC_CORE_TOKEN }}
     steps:
       - uses: actions/checkout@v5
 
@@ -82,6 +83,10 @@ jobs:
           channel: stable
           flutter-version: ${{ inputs.flutter-version }}
           cache: true
+
+      - name: Git access to private tvc-core (tvc_core dependency)
+        if: env.TVC_TOKEN != ''
+        run: git config --global url."https://x-access-token:${TVC_TOKEN}@github.com/pankajganhotra/tvc-core".insteadOf "https://github.com/pankajganhotra/tvc-core"
 
       - name: Version code
         run: echo "TVC_VERSION_CODE=$(( ${{ github.run_number }} + ${{ inputs.version-code-offset }} ))" >> "$GITHUB_ENV"
@@ -121,46 +126,18 @@ jobs:
         run: |
           AAB=$(find . -path '*/outputs/bundle/*release*/*.aab' -print -quit)
           [ -n "$AAB" ] || { echo "::error::no release .aab found"; exit 1; }
-          echo "path=$AAB" >> "$GITHUB_OUTPUT"
-          # upload-artifact rejects './' patterns; give it a workspace-relative path
-          echo "artifact=$(realpath --relative-to="$GITHUB_WORKSPACE" "$AAB")" >> "$GITHUB_OUTPUT"
+          echo "path=${AAB#./}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
           name: aab-${{ env.TVC_VERSION_CODE }}
-          path: ${{ steps.aab.outputs.artifact }}
-
-      # Mint the Play token straight from the service-account key (no self-impersonation,
-      # so no IAM Credentials / token-creator grant is needed).
-      - name: Google auth (Play)
-        if: inputs.upload
-        id: gauth
-        env:
-          SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-        run: |
-          set -euo pipefail
-          umask 077
-          printf '%s' "$SA_JSON" > "$RUNNER_TEMP/play-sa.json"
-          pip install -q google-auth requests
-          TOKEN=$(python3 - "$RUNNER_TEMP/play-sa.json" <<'PY'
-          import sys
-          from google.oauth2 import service_account
-          from google.auth.transport.requests import Request
-          c = service_account.Credentials.from_service_account_file(
-              sys.argv[1], scopes=["https://www.googleapis.com/auth/androidpublisher"])
-          c.refresh(Request())
-          print(c.token)
-          PY
-          )
-          echo "::add-mask::$TOKEN"
-          echo "access_token=$TOKEN" >> "$GITHUB_OUTPUT"
-          rm -f "$RUNNER_TEMP/play-sa.json"
+          path: ${{ inputs.working-directory }}/${{ steps.aab.outputs.path }}
 
       # Play edits API: insert edit -> upload bundle -> set track release -> commit.
       - name: Upload to Google Play
         if: inputs.upload
         env:
-          TOKEN: ${{ steps.gauth.outputs.access_token }}
+          SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           NOTES: ${{ inputs.release-notes }}
           PKG: ${{ inputs.package-name }}
           TRACK: ${{ inputs.track }}
@@ -168,9 +145,22 @@ jobs:
           AAB: ${{ steps.aab.outputs.path }}
         run: |
           set -euo pipefail
+          [ -n "$SA_JSON" ] || { echo "::error::PLAY_SERVICE_ACCOUNT_JSON secret missing"; exit 1; }
+          # Service-account JWT -> OAuth access token (same flow as tools/play.py; no third-party action).
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          umask 077
+          printf '%s' "$SA_JSON" | jq -r .private_key > "$RUNNER_TEMP/sa.pem"
+          NOW=$(date +%s)
+          HDR=$(printf '{"alg":"RS256","typ":"JWT"}' | b64)
+          CLM=$(printf '%s' "$SA_JSON" | jq -c --argjson n "$NOW" \
+            '{iss:.client_email, scope:"https://www.googleapis.com/auth/androidpublisher", aud:"https://oauth2.googleapis.com/token", iat:$n, exp:($n+3000)}' | b64)
+          SIG=$(printf '%s.%s' "$HDR" "$CLM" | openssl dgst -sha256 -sign "$RUNNER_TEMP/sa.pem" | b64)
+          TOKEN=$(curl -fsS https://oauth2.googleapis.com/token \
+            -d grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer -d "assertion=$HDR.$CLM.$SIG" | jq -r .access_token)
+          echo "::add-mask::$TOKEN"
           API=https://androidpublisher.googleapis.com/androidpublisher/v3/applications/$PKG
           UP=https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/$PKG
-          call() { curl -fsS -H "Authorization: Bearer $TOKEN" "$@"; }
+          call() { curl -sS --fail-with-body -H "Authorization: Bearer $TOKEN" "$@"; }
           EDIT=$(call -X POST -H 'Content-Length: 0' "$API/edits" | jq -r .id)
           VC=$(call -X POST -H 'Content-Type: application/octet-stream' \
             --data-binary "@$AAB" "$UP/edits/$EDIT/bundles?uploadType=media" | jq -r .versionCode)
@@ -184,4 +174,4 @@ jobs:
 
       - name: Clean up secrets
         if: always()
-        run: rm -f "$RUNNER_TEMP/upload-keystore" android/key.properties
+        run: rm -f "$RUNNER_TEMP/upload-keystore" "$RUNNER_TEMP/sa.pem" android/key.properties

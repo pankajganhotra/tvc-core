@@ -5,5 +5,19 @@
     "versionCode": "1",
     "status": "completed",
     "notes": "First internal test: photo and text meal logging, daily calorie and protein targets, weight trend and goal dates."
+  },
+  {
+    "at": "2026-11-29T17:43:29+00:00",
+    "track": "alpha",
+    "versionCode": "2",
+    "status": "draft",
+    "notes": "v1.0.1"
+  },
+  {
+    "at": "2026-11-29T17:43:29+00:00",
+    "track": "internal",
+    "versionCode": "2",
+    "status": "completed",
+    "notes": "v1.0.1"
   }
 ]
