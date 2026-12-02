@@ -41,32 +41,36 @@ jobs:
       run:
         working-directory: ${{ inputs.working-directory }}
     env:
-      TVC_TOKEN: ${{ secrets.TVC_CORE_TOKEN }}
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      HAS_TVC_TOKEN: ${{ secrets.TVC_CORE_TOKEN != '' }}
+      HAS_VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN != '' }}
       VERCEL_ORG_ID: ${{ inputs.vercel-org-id }}
       VERCEL_PROJECT_ID: ${{ inputs.vercel-project-id }}
       PROD: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v5
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
           flutter-version: ${{ inputs.flutter-version }}
           cache: true
       - name: Git access to tvc-core (tvc_core dependency)
-        if: env.TVC_TOKEN != ''
+        if: env.HAS_TVC_TOKEN == 'true'
+        env:
+          TVC_TOKEN: ${{ secrets.TVC_CORE_TOKEN }}
         run: git config --global url."https://x-access-token:${TVC_TOKEN}@github.com/pankajganhotra/tvc-core".insteadOf "https://github.com/pankajganhotra/tvc-core"
       - run: flutter pub get
       - run: flutter build web --release
       - name: Ship the Vercel config (headers, SPA rewrites) with the build
         run: if [ -f vercel.json ]; then cp vercel.json build/web/; fi
       - name: Deploy to Vercel
-        if: env.VERCEL_TOKEN != ''
+        if: env.HAS_VERCEL_TOKEN == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           args=(deploy build/web --yes --token "$VERCEL_TOKEN")
           if [ "$PROD" = true ]; then args+=(--prod); fi
           url=$(npx --yes vercel@68.0.0 "${args[@]}")
           echo "$([ "$PROD" = true ] && echo Production || echo Preview): $url" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: No VERCEL_TOKEN
-        if: env.VERCEL_TOKEN == ''
+        if: env.HAS_VERCEL_TOKEN != 'true'
         run: echo "::warning::VERCEL_TOKEN secret is not set, so the web build was not deployed."
