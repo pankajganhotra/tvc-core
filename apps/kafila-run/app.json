@@ -48,6 +48,8 @@
     "uploadKeySha1": "FA:9B:0C:58:F2:AC:A4:C1:9F:72:52:99:CF:8F:B1:8C:0F:DA:29:5D",
     "uploadKeySha256": "18:6E:D3:03:2F:E0:5E:CE:9A:88:BC:B0:C8:EF:69:94:52:5C:CB:A7:72:AA:BA:CB:CA:DD:F7:5F:FD:3A:17:47",
     "keyAlias": "upload",
-    "createdAt": "2026-11-29"
+    "createdAt": "2026-11-29",
+    "appSigningKeySha1": "3D:78:D2:03:B8:73:E5:98:71:F6:C7:52:A0:74:7B:6E:E7:82:8A:17",
+    "appSigningKeySha256": "EB:08:F3:8A:01:3B:8D:C5:88:1C:AB:62:A7:97:C9:66:18:1F:9B:1C:E3:BC:2E:64:3F:6C:6B:5C:C4:DD:E3:E5"
   }
 }
