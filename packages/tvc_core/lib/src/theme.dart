@@ -1,5 +1,45 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Light and dark Material 3 themes from one seed colour.
-ThemeData tvcTheme(Color seed, {Brightness brightness = Brightness.light}) =>
+import 'theme/component_themes.dart';
+import 'theme/palette.dart';
+import 'theme/tokens.dart';
+import 'theme/typography.dart';
+
+export 'theme/palette.dart';
+export 'theme/tokens.dart';
+export 'theme/typography.dart';
+
+/// The TVC design-system theme for [palette] (brightness comes from the palette). Pass [tokens]
+/// to change spacing, radii or motion; [displayFamily] swaps the display face (see
+/// [TvcTypography.textTheme]).
+ThemeData tvcTheme(TvcPalette palette, {TvcTokens? tokens, String? displayFamily, String? displayPackage}) {
+  final k = tokens ?? TvcTokens.fromPalette(palette);
+  final scheme = palette.colorScheme;
+  final text = TvcTypography.textTheme(displayFamily: displayFamily, displayPackage: displayPackage)
+      .apply(bodyColor: palette.onSurface, displayColor: palette.onSurface);
+  return ThemeData(
+    useMaterial3: true,
+    brightness: palette.brightness,
+    colorScheme: scheme,
+    scaffoldBackgroundColor: palette.surface,
+    canvasColor: palette.surface,
+    textTheme: text,
+    splashFactory: InkSparkle.splashFactory,
+    filledButtonTheme: TvcComponentThemes.filledButton(palette, text),
+    outlinedButtonTheme: TvcComponentThemes.outlinedButton(palette, text),
+    textButtonTheme: TvcComponentThemes.textButton(palette, text),
+    chipTheme: TvcComponentThemes.chip(palette, k, text),
+    inputDecorationTheme: TvcComponentThemes.input(palette, k, text),
+    bottomSheetTheme: TvcComponentThemes.bottomSheet(palette, k),
+    cardTheme: TvcComponentThemes.card(palette, k),
+    navigationBarTheme: TvcComponentThemes.navigationBar(palette, text),
+    dialogTheme: TvcComponentThemes.dialog(palette, k, text),
+    snackBarTheme: TvcComponentThemes.snackBar(palette, k, text),
+    extensions: [k],
+  );
+}
+
+/// Old behaviour of `tvcTheme`: Material 3 from one seed colour.
+@Deprecated('Use tvcTheme(TvcPalette.freshLight / freshDark). Removed in 0.5.0.')
+ThemeData tvcSeedTheme(Color seed, {Brightness brightness = Brightness.light}) =>
     ThemeData(colorSchemeSeed: seed, brightness: brightness, useMaterial3: true);
