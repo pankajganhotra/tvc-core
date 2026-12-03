@@ -36,6 +36,7 @@ class TvcTokens extends ThemeExtension<TvcTokens> {
     this.spring = const Cubic(0.34, 1.56, 0.64, 1),
     this.positive = const Color(0xFF1F6B4A),
     this.info = const Color(0xFF2563A8),
+    this.webBackdrop = const Color(0xFF0B0D12),
   });
 
   /// Light-mode defaults.
@@ -47,6 +48,7 @@ class TvcTokens extends ThemeExtension<TvcTokens> {
         sheetShadow: palette.brightness == Brightness.dark ? const [] : standard.sheetShadow,
         positive: palette.positive,
         info: palette.info,
+        webBackdrop: palette.webBackdrop,
       );
 
   /// Spacing on a 4pt grid; [gutter] is the screen edge padding.
@@ -59,6 +61,9 @@ class TvcTokens extends ThemeExtension<TvcTokens> {
   final Duration instant, fast, base, slow, entrance, entranceLong;
   final Curve enter, exit, emphasized, spring;
   final Color positive, info;
+
+  /// Behind the `WebFrame` column on wide screens.
+  final Color webBackdrop;
 
   BorderRadius get borderSm => BorderRadius.circular(radiusSm);
   BorderRadius get borderMd => BorderRadius.circular(radiusMd);
@@ -94,6 +99,7 @@ class TvcTokens extends ThemeExtension<TvcTokens> {
     Curve? spring,
     Color? positive,
     Color? info,
+    Color? webBackdrop,
   }) =>
       TvcTokens(
         xs: xs ?? this.xs,
@@ -123,6 +129,7 @@ class TvcTokens extends ThemeExtension<TvcTokens> {
         spring: spring ?? this.spring,
         positive: positive ?? this.positive,
         info: info ?? this.info,
+        webBackdrop: webBackdrop ?? this.webBackdrop,
       );
 
   @override
@@ -158,6 +165,7 @@ class TvcTokens extends ThemeExtension<TvcTokens> {
       spring: t < 0.5 ? spring : other.spring,
       positive: Color.lerp(positive, other.positive, t)!,
       info: Color.lerp(info, other.info, t)!,
+      webBackdrop: Color.lerp(webBackdrop, other.webBackdrop, t)!,
     );
   }
 }

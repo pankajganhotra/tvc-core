@@ -57,6 +57,17 @@ void webFrameTests() {
     await pump(t, 1200);
     expect(t.getSize(find.byKey(const Key('c'))).width, 560);
   });
+  testWidgets('WebFrame paints a dark backdrop at 1440, none at 390', (t) async {
+    Color? backdrop() => t
+        .widgetList<ColoredBox>(find.descendant(of: find.byType(WebFrame), matching: find.byType(ColoredBox)))
+        .map((b) => b.color)
+        .where((c) => c == TvcPalette.freshLight.webBackdrop)
+        .firstOrNull;
+    await pump(t, 1440);
+    expect(backdrop(), const Color(0xFF0B0D12));
+    await pump(t, 390);
+    expect(backdrop(), isNull);
+  });
   testWidgets('WebFrame passes narrow screens through', (t) async {
     await pump(t, 400);
     expect(t.getSize(find.byKey(const Key('c'))).width, 400);

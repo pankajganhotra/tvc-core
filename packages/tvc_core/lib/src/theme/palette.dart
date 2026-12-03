@@ -25,7 +25,8 @@ class TvcPalette {
     required this.onError,
     required this.positive,
     required this.info,
-  });
+    Color? webBackdrop,
+  }) : webBackdrop = webBackdrop ?? (brightness == Brightness.dark ? const Color(0xFF050607) : const Color(0xFF0B0D12));
 
   final Brightness brightness;
   final Color primary, onPrimary, primaryContainer, onPrimaryContainer;
@@ -46,6 +47,10 @@ class TvcPalette {
 
   /// Semantic colours (also exposed by `TvcTokens`).
   final Color positive, info;
+
+  /// Colour behind the centred column of `WebFrame` on wide screens. Dark in both modes so the
+  /// column reads as a frame; defaults to #0B0D12 (light) / #050607 (dark). Apps may override.
+  final Color webBackdrop;
 
   static const freshLight = TvcPalette(
     brightness: Brightness.light,
