@@ -19,5 +19,12 @@
     "versionCode": "3",
     "status": "completed",
     "notes": "v1.0.0 (3): Lifafa UI 2/2 a-e (lifafa PR #11-#15)"
+  },
+  {
+    "at": "2026-12-03T01:18:23+00:00",
+    "track": "internal",
+    "versionCode": "5",
+    "status": "completed",
+    "notes": "v1.0.2 (5): guest 'I paid' claims, couple confirm/deny (lifafa PR #21, b5431e8)"
   }
 ]
