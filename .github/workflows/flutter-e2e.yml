@@ -1,0 +1,104 @@
+# Reusable end-to-end tests for TVC Flutter apps: the app's integration_test/ suite on an Android emulator,
+# against the Firebase Auth + Firestore emulators (a demo-* project, never production).
+# Runs in GitHub Actions so heavy emulator work never runs on the laptop. Repos are public, so minutes are free.
+# App repos call it from .github/workflows/e2e.yml (see templates/app-repo). Without integration_test/ it skips.
+name: Flutter E2E
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Folder that holds pubspec.yaml and integration_test/
+        type: string
+        default: "."
+      firebase-config:
+        description: firebase.json for the emulators, relative to the repo root (its emulators.*.port values are forwarded to the device)
+        type: string
+        default: firebase.e2e.json
+      firebase-project:
+        description: Emulator project id, must start with demo- so nothing can reach production
+        type: string
+        required: true
+      api-level:
+        description: Android API level of the emulator
+        type: number
+        default: 34
+      flutter-version:
+        description: Pin a Flutter version (empty = latest stable)
+        type: string
+        default: ""
+    secrets:
+      TVC_CORE_TOKEN:
+        description: read token for tvc-core (tvc_core git dependency)
+        required: false
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: e2e-${{ github.repository }}-${{ github.ref }}
+      cancel-in-progress: true
+    env:
+      HAS_TVC_TOKEN: ${{ secrets.TVC_CORE_TOKEN != '' }}
+      APP_DIR: ${{ inputs.working-directory }}
+      FB_CONFIG: ${{ inputs.firebase-config }}
+      FB_PROJECT: ${{ inputs.firebase-project }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Anything to run?
+        id: has
+        run: |
+          case "$FB_PROJECT" in demo-*) ;; *) echo "::error::firebase-project must start with demo-"; exit 1;; esac
+          if [ -d "$APP_DIR/integration_test" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "No $APP_DIR/integration_test, skipping"; fi
+      - name: Enable KVM (hardware-accelerated emulator)
+        if: steps.has.outputs.run == 'true'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: steps.has.outputs.run == 'true'
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        if: steps.has.outputs.run == 'true'
+        with:
+          channel: stable
+          flutter-version: ${{ inputs.flutter-version }}
+          cache: true
+      - name: Git access to tvc-core (tvc_core dependency)
+        if: steps.has.outputs.run == 'true' && env.HAS_TVC_TOKEN == 'true'
+        env:
+          TVC_TOKEN: ${{ secrets.TVC_CORE_TOKEN }}
+        run: git config --global url."https://x-access-token:${TVC_TOKEN}@github.com/pankajganhotra/tvc-core".insteadOf "https://github.com/pankajganhotra/tvc-core"
+      - name: flutter pub get
+        if: steps.has.outputs.run == 'true'
+        working-directory: ${{ inputs.working-directory }}
+        run: flutter pub get
+      - name: Start Firebase emulators
+        if: steps.has.outputs.run == 'true'
+        run: |
+          npx --yes firebase-tools@15.38.0 emulators:start --only auth,firestore \
+            --project "$FB_PROJECT" --config "$FB_CONFIG" > "$RUNNER_TEMP/emulators.log" 2>&1 &
+          ports=$(jq -r '.emulators | (.auth.port, .firestore.port) | select(. != null)' "$FB_CONFIG")
+          echo "PORTS=$(echo $ports)" >> "$GITHUB_ENV"
+          for p in $ports; do
+            for i in $(seq 90); do curl -s -o /dev/null "http://127.0.0.1:$p" && break; sleep 2; done
+            curl -s -o /dev/null "http://127.0.0.1:$p" || { cat "$RUNNER_TEMP/emulators.log"; echo "::error::emulator on $p did not start"; exit 1; }
+          done
+      - name: Integration tests on the Android emulator
+        if: steps.has.outputs.run == 'true'
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ inputs.api-level }}
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          working-directory: ${{ inputs.working-directory }}
+          # The app reaches the emulators at 127.0.0.1 on the device: forward each port to the runner.
+          script: for p in $PORTS; do adb reverse tcp:$p tcp:$p; done; flutter test integration_test -d emulator-5554 --reporter expanded
+      - name: Emulator log on failure
+        if: failure() && steps.has.outputs.run == 'true'
+        run: tail -n 200 "$RUNNER_TEMP/emulators.log" || true
