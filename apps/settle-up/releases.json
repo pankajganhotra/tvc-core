@@ -33,5 +33,19 @@
     "versionCode": "6",
     "status": "completed",
     "notes": "Sign in with Google or email. Add friends by email; placeholders link automatically when they join."
+  },
+  {
+    "at": "2026-12-04T05:50:00+00:00",
+    "track": "internal",
+    "versionCode": "19",
+    "status": "completed",
+    "notes": "Native Google sign-in via tvc_core, 3-page onboarding, optional display-only phone (TVCA-229)."
+  },
+  {
+    "at": "2026-12-04T05:50:00+00:00",
+    "track": "alpha",
+    "versionCode": "19",
+    "status": "completed",
+    "notes": "Native Google sign-in via tvc_core, 3-page onboarding, optional display-only phone (TVCA-229)."
   }
 ]
