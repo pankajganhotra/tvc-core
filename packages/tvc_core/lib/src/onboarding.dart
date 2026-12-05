@@ -116,7 +116,8 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
 
   Widget _dots(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final reduce = MediaQuery.disableAnimationsOf(context);
+    final k = context.tvcOrDefault;
+    final reduce = tvcReduceMotion(context);
     final n = widget.pages.length;
     // Visual only (not a tap target): spoken as "Page n of N".
     return Semantics(
@@ -125,13 +126,13 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
       child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
         for (var i = 0; i < n; i++)
           AnimatedContainer(
-            duration: reduce ? Duration.zero : const Duration(milliseconds: 200),
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            height: 8,
-            width: i == _index ? 24 : 8,
+            duration: reduce ? Duration.zero : k.fast,
+            margin: EdgeInsets.symmetric(horizontal: k.xs),
+            height: k.sm,
+            width: i == _index ? k.xl : k.sm,
             decoration: BoxDecoration(
               color: i == _index ? scheme.primary : scheme.outlineVariant,
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(k.xs),
             ),
           ),
       ]),
@@ -140,15 +141,7 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
 
   Widget _button() => SizedBox(
         width: double.infinity,
-        child: FilledButton(
-          style: FilledButton.styleFrom(
-            minimumSize: const Size.fromHeight(48),
-            tapTargetSize: MaterialTapTargetSize.padded,
-            visualDensity: VisualDensity.standard,
-          ),
-          onPressed: _next,
-          child: Text(_last ? 'Get started' : 'Next'),
-        ),
+        child: TvcPillButton(onPressed: _next, label: _last ? 'Get started' : 'Next'),
       );
 
   Widget _pages(bool compact, bool narrow, {required bool illustration}) => PageView.builder(
