@@ -261,9 +261,9 @@ class _PageBodyState extends State<_PageBody> {
           controller: _scroll,
           child: SingleChildScrollView(
             controller: _scroll,
-            padding: EdgeInsets.fromLTRB(widget.narrow ? 16 : 32, 0, widget.narrow ? 16 : 32, 16),
+            padding: EdgeInsets.fromLTRB(widget.narrow ? 16 : 32, 0, widget.narrow ? 16 : 32, 0),
             child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: box.maxHeight - 16),
+              constraints: BoxConstraints(minHeight: box.maxHeight),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 if (widget.illustration) ...[
                   ExcludeSemantics(child: _illustration(context, page, compact ? 72 : 160)),
