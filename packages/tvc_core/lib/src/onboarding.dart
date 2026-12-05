@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -92,108 +94,212 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
+  Widget _skip() => Align(
+        alignment: AlignmentDirectional.centerEnd,
+        // Keeps the layout steady: Skip is hidden, not removed, on the last page.
+        child: Visibility(
+          visible: !_last,
+          maintainSize: true,
+          maintainAnimation: true,
+          maintainState: true,
+          child: TextButton(
+            style: TextButton.styleFrom(
+              minimumSize: const Size(48, 48),
+              tapTargetSize: MaterialTapTargetSize.padded,
+              visualDensity: VisualDensity.standard, // web default (compact) shaves 8 px off the minimum
+            ),
+            onPressed: widget.onDone,
+            child: const Text('Skip'),
+          ),
+        ),
+      );
+
+  Widget _dots(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final k = context.tvcOrDefault;
     final reduce = tvcReduceMotion(context);
     final n = widget.pages.length;
+    // Visual only (not a tap target): spoken as "Page n of N".
+    return Semantics(
+      label: 'Page ${_index + 1} of $n',
+      excludeSemantics: true,
+      child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        for (var i = 0; i < n; i++)
+          AnimatedContainer(
+            duration: reduce ? Duration.zero : k.fast,
+            margin: EdgeInsets.symmetric(horizontal: k.xs),
+            height: k.sm,
+            width: i == _index ? k.xl : k.sm,
+            decoration: BoxDecoration(
+              color: i == _index ? scheme.primary : scheme.outlineVariant,
+              borderRadius: BorderRadius.circular(k.xs),
+            ),
+          ),
+      ]),
+    );
+  }
+
+  Widget _button() => SizedBox(
+        width: double.infinity,
+        child: TvcPillButton(onPressed: _next, label: _last ? 'Get started' : 'Next'),
+      );
+
+  Widget _pages(bool compact, bool narrow, {required bool illustration}) => PageView.builder(
+        controller: _controller,
+        itemCount: widget.pages.length,
+        onPageChanged: (i) => setState(() => _index = i),
+        itemBuilder: (_, i) => _PageBody(
+          page: widget.pages[i],
+          compact: compact,
+          narrow: narrow,
+          illustration: illustration,
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1);
     return Scaffold(
       body: SafeArea(
-        child: Column(children: [
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            // Keeps the layout steady: Skip is hidden, not removed, on the last page.
-            child: Visibility(
-              visible: !_last,
-              maintainSize: true,
-              maintainAnimation: true,
-              maintainState: true,
-              child: TextButton(
-                style: TextButton.styleFrom(
-                  minimumSize: const Size(48, 48),
-                  tapTargetSize: MaterialTapTargetSize.padded,
-                  visualDensity: VisualDensity.standard, // web default (compact) shaves 8 px off the minimum
-                ),
-                onPressed: widget.onDone,
-                child: const Text('Skip'),
+        child: LayoutBuilder(builder: (context, box) {
+          final w = box.maxWidth, h = box.maxHeight;
+          final compact = h < 480 || scale >= 1.5;
+          final narrow = w < 240;
+          final landscape = w > h && h < 480;
+          final footerPad = compact ? const EdgeInsets.fromLTRB(24, 8, 24, 12) : const EdgeInsets.fromLTRB(24, 20, 24, 24);
+          final gap = compact ? 8.0 : 20.0;
+
+          if (landscape) {
+            // Two columns: artwork on the left, text and controls on the right.
+            final page = widget.pages[_index];
+            return Row(children: [
+              Expanded(
+                flex: 35,
+                child: Center(child: ExcludeSemantics(child: _illustration(context, page, 72))),
               ),
-            ),
-          ),
-          Expanded(
-            child: PageView.builder(
-              controller: _controller,
-              itemCount: n,
-              onPageChanged: (i) => setState(() => _index = i),
-              itemBuilder: (_, i) => _PageBody(page: widget.pages[i], active: i == _index),
-            ),
-          ),
-          Semantics(
-            label: 'Page ${_index + 1} of $n',
-            excludeSemantics: true,
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              for (var i = 0; i < n; i++)
-                AnimatedContainer(
-                  duration: reduce ? Duration.zero : k.fast,
-                  margin: EdgeInsets.symmetric(horizontal: k.xs),
-                  height: k.sm,
-                  width: i == _index ? k.xl : k.sm,
-                  decoration: BoxDecoration(
-                    color: i == _index ? scheme.primary : scheme.outlineVariant,
-                    borderRadius: BorderRadius.circular(k.xs),
-                  ),
-                ),
-            ]),
-          ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(k.xl, k.gutter, k.xl, k.xl),
-            child: SizedBox(
-              width: double.infinity,
-              child: TvcPillButton(onPressed: _next, label: _last ? 'Get started' : 'Next'),
-            ),
-          ),
-        ]),
+              Expanded(
+                flex: 65,
+                child: Column(children: [
+                  _skip(),
+                  Expanded(child: _pages(true, narrow, illustration: false)),
+                  _dots(context),
+                  Padding(padding: footerPad.copyWith(top: gap, left: 0), child: _button()),
+                ]),
+              ),
+            ]);
+          }
+
+          final footer = Column(mainAxisSize: MainAxisSize.min, children: [
+            _dots(context),
+            Padding(padding: footerPad.copyWith(top: gap), child: _button()),
+          ]);
+          // Estimated room left for the body once Skip and the footer have their own height.
+          final room = h - 48 - (compact ? 96 : 136);
+          if (room < max(120, h * 0.28)) {
+            // Too short for the body plus controls: the whole screen scrolls as one.
+            return SingleChildScrollView(
+              child: Column(children: [
+                _skip(),
+                SizedBox(height: max(240, h * 0.6), child: _pages(compact, narrow, illustration: true)),
+                footer,
+              ]),
+            );
+          }
+          return Column(children: [
+            _skip(),
+            Expanded(child: _pages(compact, narrow, illustration: true)),
+            footer,
+          ]);
+        }),
       ),
     );
   }
 }
 
-class _PageBody extends StatelessWidget {
-  const _PageBody({required this.page, required this.active});
+Widget _illustration(BuildContext context, TvcOnboardingPage page, double size) {
+  final scheme = Theme.of(context).colorScheme;
+  return page.illustration ??
+      Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(color: scheme.primaryContainer, shape: BoxShape.circle),
+        child: Icon(page.icon, size: size / 2, color: scheme.onPrimaryContainer),
+      );
+}
+
+class _PageBody extends StatefulWidget {
+  const _PageBody({required this.page, required this.compact, required this.narrow, required this.illustration});
 
   final TvcOnboardingPage page;
-  final bool active;
+  final bool compact;
+  final bool narrow;
+  final bool illustration;
+
+  @override
+  State<_PageBody> createState() => _PageBodyState();
+}
+
+class _PageBodyState extends State<_PageBody> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final k = context.tvcOrDefault;
-    // Scrolls instead of overflowing when the system font size is large.
+    final page = widget.page;
+    final compact = widget.compact;
+    final titleStyle = widget.narrow ? theme.textTheme.titleLarge : theme.textTheme.headlineSmall;
+    // Scrolls (with a scrollbar and a fade at the bottom edge) instead of clipping.
     return LayoutBuilder(
-      builder: (_, box) => SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: k.xxl),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: box.maxHeight),
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            ExcludeSemantics(
-              child: page.illustration ??
-                  Container(
-                    width: 160,
-                    height: 160,
-                    decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, shape: BoxShape.circle),
-                    child: Icon(page.icon, size: 80, color: theme.colorScheme.onPrimaryContainer),
-                  ),
+      builder: (_, box) => Stack(children: [
+        Scrollbar(
+          controller: _scroll,
+          child: SingleChildScrollView(
+            controller: _scroll,
+            padding: EdgeInsets.fromLTRB(widget.narrow ? 16 : 32, 0, widget.narrow ? 16 : 32, 0),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: box.maxHeight),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                if (widget.illustration) ...[
+                  ExcludeSemantics(child: _illustration(context, page, compact ? 72 : 160)),
+                  SizedBox(height: compact ? 12 : 32),
+                ],
+                Semantics(
+                  header: true,
+                  child: Text(page.title, textAlign: TextAlign.center, style: titleStyle),
+                ),
+                SizedBox(height: compact ? 8 : 12),
+                Text(page.body, textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
+              ]),
             ),
-            SizedBox(height: k.xxl),
-            Semantics(
-              header: true,
-              child: Text(page.title, textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
-            ),
-            SizedBox(height: k.md),
-            Text(page.body, textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
-          ]),
+          ),
         ),
-      ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 16,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    theme.scaffoldBackgroundColor.withValues(alpha: 0),
+                    theme.scaffoldBackgroundColor,
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ]),
     );
   }
 }
