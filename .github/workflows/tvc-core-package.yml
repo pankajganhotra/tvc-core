@@ -1,0 +1,10 @@
+# Analyze + test the tvc_core package itself when it changes.
+name: tvc_core package
+on:
+  pull_request:
+    paths: ["packages/tvc_core/**", ".github/workflows/tvc-core-package.yml"]
+jobs:
+  check:
+    uses: ./.github/workflows/flutter-ci.yml
+    with:
+      working-directory: packages/tvc_core
