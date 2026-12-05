@@ -127,6 +127,6 @@ void main() {
   testWidgets('phone 390x844 keeps the large illustration', (t) async {
     await pumpAt(t, const Size(390, 844), 1);
     expectClear(t);
-    expect(t.getSize(find.byIcon(Icons.group)).width, 80);
+    expect(t.widget<Icon>(find.byIcon(Icons.group)).size, 80);
   });
 }
