@@ -84,4 +84,49 @@ void main() {
     await t.pump();
     expect(find.text('Two'), findsOneWidget);
   });
+
+  const long = TvcOnboardingPage(
+    icon: Icons.group,
+    title: 'Split every bill fairly',
+    body: 'Add friends, log what you spent and see who owes whom. Settle up in one tap when everyone is ready to pay.',
+  );
+
+  Future<void> pumpAt(WidgetTester t, Size size, double textScale) async {
+    t.view.physicalSize = size;
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(MaterialApp(
+      builder: (c, child) =>
+          MediaQuery(data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(textScale)), child: child!),
+      home: TvcOnboarding(pages: const [long, long], onDone: () {}),
+    ));
+    await t.pumpAndSettle();
+  }
+
+  void expectClear(WidgetTester t) {
+    final body = t.getRect(find.text(long.body).first);
+    final dots = t.getRect(find.byType(AnimatedContainer).first);
+    expect(body.overlaps(dots), isFalse, reason: 'body $body vs dots $dots');
+    expect(t.takeException(), isNull);
+    for (final b in [find.text('Next')]) {
+      final r = t.getRect(find.ancestor(of: b, matching: find.byType(FilledButton)));
+      expect(r.height, greaterThanOrEqualTo(48));
+    }
+  }
+
+  testWidgets('landscape 844x390: body does not sit under the dots', (t) async {
+    await pumpAt(t, const Size(844, 390), 1);
+    expectClear(t);
+  });
+
+  testWidgets('narrow 195x422 at 200% text: body does not sit under the dots', (t) async {
+    await pumpAt(t, const Size(195, 422), 2);
+    expectClear(t);
+  });
+
+  testWidgets('phone 390x844 keeps the large illustration', (t) async {
+    await pumpAt(t, const Size(390, 844), 1);
+    expectClear(t);
+    expect(t.getSize(find.byIcon(Icons.group)).width, 80);
+  });
 }
