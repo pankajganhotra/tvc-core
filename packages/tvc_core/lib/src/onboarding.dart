@@ -110,7 +110,11 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
               maintainAnimation: true,
               maintainState: true,
               child: TextButton(
-                style: TextButton.styleFrom(minimumSize: const Size(48, 48), tapTargetSize: MaterialTapTargetSize.padded),
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                  tapTargetSize: MaterialTapTargetSize.padded,
+                  visualDensity: VisualDensity.standard, // web default (compact) shaves 8 px off the minimum
+                ),
                 onPressed: widget.onDone,
                 child: const Text('Skip'),
               ),
