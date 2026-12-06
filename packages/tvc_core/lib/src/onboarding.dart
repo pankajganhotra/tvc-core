@@ -197,19 +197,21 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
           ]);
           // Estimated room left for the body once Skip and the footer have their own height.
           final room = h - 48 - (compact ? 96 : 136);
+          // Large text on a short screen: drop the artwork so the body can show in full.
+          final art = !(scale >= 1.5 && h < 600);
           if (room < max(120, h * 0.28)) {
             // Too short for the body plus controls: the whole screen scrolls as one.
             return SingleChildScrollView(
               child: Column(children: [
                 _skip(),
-                SizedBox(height: max(240, h * 0.6), child: _pages(compact, narrow, illustration: true)),
+                SizedBox(height: max(240, h * 0.6), child: _pages(compact, narrow, illustration: art)),
                 footer,
               ]),
             );
           }
           return Column(children: [
             _skip(),
-            Expanded(child: _pages(compact, narrow, illustration: true)),
+            Expanded(child: _pages(compact, narrow, illustration: art)),
             footer,
           ]);
         }),

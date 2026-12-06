@@ -124,6 +124,14 @@ void main() {
     expectClear(t);
   });
 
+  testWidgets('195x422 at 200% text: body is fully visible, not just scrollable (TVCA-482)', (t) async {
+    await pumpAt(t, const Size(195, 422), 2);
+    expect(find.byIcon(Icons.group), findsNothing);
+    final body = t.getRect(find.text(long.body).first);
+    final dots = t.getRect(find.byType(AnimatedContainer).first);
+    expect(body.bottom, lessThanOrEqualTo(dots.top), reason: 'body $body vs dots $dots');
+  });
+
   testWidgets('phone 390x844 keeps the large illustration', (t) async {
     await pumpAt(t, const Size(390, 844), 1);
     expectClear(t);
