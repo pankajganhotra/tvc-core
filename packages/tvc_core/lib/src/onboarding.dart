@@ -104,6 +104,8 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
           maintainState: true,
           child: TextButton(
             style: TextButton.styleFrom(
+              // onSurface, not the brand colour: Skip must reach 4.5:1 on any app theme.
+              foregroundColor: Theme.of(context).colorScheme.onSurface,
               minimumSize: const Size(48, 48),
               tapTargetSize: MaterialTapTargetSize.padded,
               visualDensity: VisualDensity.standard, // web default (compact) shaves 8 px off the minimum
