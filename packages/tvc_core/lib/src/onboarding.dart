@@ -199,12 +199,12 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
           final room = h - 48 - (compact ? 96 : 136);
           // Short screen, or large text on a small one: drop the artwork so the body can show in full.
           final art = !(h < 480 || (scale >= 1.5 && h < 600));
-          if (room < max(120, h * 0.28)) {
+          if (room < max(120, h * 0.28) || (narrow && h < 480)) {
             // Too short for the body plus controls: the whole screen scrolls as one.
             return SingleChildScrollView(
               child: Column(children: [
                 _skip(),
-                SizedBox(height: max(240, h * 0.6), child: _pages(compact, narrow, illustration: art)),
+                SizedBox(height: narrow ? h : max(240, h * 0.6), child: _pages(compact, narrow, illustration: art)),
                 footer,
               ]),
             );
