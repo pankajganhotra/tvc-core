@@ -197,8 +197,8 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
           ]);
           // Estimated room left for the body once Skip and the footer have their own height.
           final room = h - 48 - (compact ? 96 : 136);
-          // Large text on a short screen: drop the artwork so the body can show in full.
-          final art = !(scale >= 1.5 && h < 600);
+          // Short screen, or large text on a small one: drop the artwork so the body can show in full.
+          final art = !(h < 480 || (scale >= 1.5 && h < 600));
           if (room < max(120, h * 0.28)) {
             // Too short for the body plus controls: the whole screen scrolls as one.
             return SingleChildScrollView(
