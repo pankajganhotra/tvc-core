@@ -130,6 +130,12 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('195x422 at 100% text: artwork hidden, body clear of the dots (TVCA-623)', (t) async {
+    await pumpAt(t, const Size(195, 422), 1);
+    expect(find.byIcon(Icons.group), findsNothing);
+    expectClear(t);
+  });
+
   testWidgets('phone 390x844 keeps the large illustration', (t) async {
     await pumpAt(t, const Size(390, 844), 1);
     expectClear(t);
