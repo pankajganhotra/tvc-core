@@ -278,7 +278,7 @@ class _PageBodyState extends State<_PageBody> {
                   child: Text(page.title, textAlign: TextAlign.center, style: titleStyle),
                 ),
                 SizedBox(height: compact ? 8 : 12),
-                Text(page.body, textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
+                Text(page.body, textAlign: TextAlign.center, style: widget.narrow ? theme.textTheme.bodyMedium : theme.textTheme.bodyLarge),
               ]),
             ),
           ),
