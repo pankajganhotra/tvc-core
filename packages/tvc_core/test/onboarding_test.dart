@@ -133,7 +133,19 @@ void main() {
   testWidgets('195x422 at 100% text: artwork hidden, body clear of the dots (TVCA-623)', (t) async {
     await pumpAt(t, const Size(195, 422), 1);
     expect(find.byIcon(Icons.group), findsNothing);
-    expectClear(t);
+    // The body scrolls inside its own pane; the pane (not the full text) must end above the dots.
+    final pane = t.getRect(find.ancestor(of: find.text(long.body).first, matching: find.byType(SingleChildScrollView)).first);
+    final dots = t.getRect(find.byType(AnimatedContainer).first);
+    expect(pane.bottom, lessThanOrEqualTo(dots.top), reason: 'pane $pane vs dots $dots');
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('195x422 at 100% text: Next and dots sit inside the fold (TVCA-827)', (t) async {
+    await pumpAt(t, const Size(195, 422), 1);
+    final next = t.getRect(find.text('Next'));
+    final dots = t.getRect(find.byType(AnimatedContainer).first);
+    expect(next.bottom, lessThanOrEqualTo(422), reason: 'Next $next');
+    expect(dots.bottom, lessThanOrEqualTo(422), reason: 'dots $dots');
   });
 
   testWidgets('phone 390x844 keeps the large illustration', (t) async {
