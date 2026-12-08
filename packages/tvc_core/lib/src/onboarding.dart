@@ -204,7 +204,7 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
             return SingleChildScrollView(
               child: Column(children: [
                 _skip(),
-                SizedBox(height: narrow ? h : max(240, h * 0.6), child: _pages(compact, narrow, illustration: art)),
+                SizedBox(height: narrow ? max(240.0, h - 48 - 112) : max(240, h * 0.6), child: _pages(compact, narrow, illustration: art)),
                 footer,
               ]),
             );

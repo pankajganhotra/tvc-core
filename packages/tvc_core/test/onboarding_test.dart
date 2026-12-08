@@ -136,6 +136,14 @@ void main() {
     expectClear(t);
   });
 
+  testWidgets('195x422 at 100% text: Next and dots sit inside the fold (TVCA-827)', (t) async {
+    await pumpAt(t, const Size(195, 422), 1);
+    final next = t.getRect(find.text('Next'));
+    final dots = t.getRect(find.byType(AnimatedContainer).first);
+    expect(next.bottom, lessThanOrEqualTo(422), reason: 'Next $next');
+    expect(dots.bottom, lessThanOrEqualTo(422), reason: 'dots $dots');
+  });
+
   testWidgets('phone 390x844 keeps the large illustration', (t) async {
     await pumpAt(t, const Size(390, 844), 1);
     expectClear(t);
