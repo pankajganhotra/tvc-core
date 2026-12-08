@@ -44,3 +44,22 @@ jobs:
           if git ls-files | grep -E '\.(jks|keystore|p12|pem)$|key\.properties$|service-account.*\.json$'; then
             echo "::error::signing keys or service-account files must never be committed"; exit 1
           fi
+
+  web-template:
+    name: web-app template builds
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: templates/web-app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: templates/web-app/package.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      # Fresh scaffold: no lockfile is committed, so this resolves like a new product would.
+      - run: pnpm install --ignore-workspace --no-frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm build
