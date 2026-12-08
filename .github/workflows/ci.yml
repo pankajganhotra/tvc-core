@@ -60,6 +60,6 @@ jobs:
         with:
           node-version: 24
       # Fresh scaffold: no lockfile is committed, so this resolves like a new product would.
-      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm install --ignore-workspace --no-frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm build
