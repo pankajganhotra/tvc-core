@@ -31,7 +31,8 @@
   "web": {
     "subdomain": false,
     "vercelProject": "",
-    "url": ""
+    "url": "",
+    "appUrl": "https://brickblocker.thevibecoder.co.in"
   },
   "kpiTargets": {
     "rating": 4.3,
