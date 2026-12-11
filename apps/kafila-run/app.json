@@ -18,12 +18,27 @@
     "purchases": false,
     "childDirected": false,
     "dataCollected": [
-      "Advertising ID",
-      "Approximate location (from IP, for ads)",
-      "App interactions and diagnostics (ad SDK)"
+      {
+        "type": "Advertising ID",
+        "purpose": "Ads (Google AdMob)",
+        "shared": true,
+        "optional": false
+      },
+      {
+        "type": "Approximate location (from IP)",
+        "purpose": "Ads (Google AdMob)",
+        "shared": true,
+        "optional": false
+      },
+      {
+        "type": "App interactions and diagnostics",
+        "purpose": "Ad delivery and measurement (Google AdMob SDK)",
+        "shared": true,
+        "optional": false
+      }
     ],
     "thirdParties": [
-      "Google AdMob"
+      "admob"
     ],
     "extra": ""
   },
