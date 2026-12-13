@@ -168,8 +168,8 @@ jobs:
           BODY=$(jq -n --arg t "$TRACK" --arg s "$STATUS" --arg n "$NOTES" --argjson vc "$VC" \
             '{track:$t, releases:[{versionCodes:[($vc|tostring)], status:$s}
               + (if $n != "" then {releaseNotes:[{language:"en-US", text:$n}]} else {} end)]}')
-          call -X PUT -H 'Content-Type: application/json' -d "$BODY" "$API/edits/$EDIT/tracks/$TRACK" >/dev/null
-          call -X POST -H 'Content-Length: 0' "$API/edits/$EDIT:commit" >/dev/null
+          call -X PUT -H 'Content-Type: application/json' -d "$BODY" "$API/edits/$EDIT/tracks/$TRACK" | jq -c "{track,releases}"
+          call -X POST -H 'Content-Length: 0' "$API/edits/$EDIT:commit" | jq -c "{id}"
           echo "committed versionCode $VC to $TRACK ($STATUS)"
 
       - name: Clean up secrets
