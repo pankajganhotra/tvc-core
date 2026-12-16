@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 const _tabular = [FontFeature.tabularFigures()];
 const _fallback = ['Roboto'];
 
-/// Type scale of the TVC design system (11 slots, none under 16px: owner readable-type rule). Fonts are bundled in this package
+/// Type scale of the TVC design system (15 slots, none under 16px: owner readable-type rule). Fonts are bundled in this package
 /// (Plus Jakarta Sans for display/headings, Inter for body/labels; both OFL).
 abstract final class TvcTypography {
   static const _package = 'tvc_core';
@@ -35,9 +35,13 @@ abstract final class TvcTypography {
     return TextTheme(
       displayLarge: display(48, 52, FontWeight.w800, spacing: -0.48),
       displayMedium: display(36, 40, FontWeight.w700),
+      displaySmall: display(32, 38, FontWeight.w700),
+      headlineLarge: display(30, 36, FontWeight.w700),
       headlineMedium: display(28, 34, FontWeight.w700),
+      headlineSmall: display(24, 30, FontWeight.w700),
       titleLarge: display(22, 28, FontWeight.w700),
       titleMedium: body(16, 24, FontWeight.w600),
+      titleSmall: body(16, 24, FontWeight.w600),
       bodyLarge: body(16, 24, FontWeight.w400),
       bodyMedium: body(16, 24, FontWeight.w400),
       labelLarge: body(16, 24, FontWeight.w600),

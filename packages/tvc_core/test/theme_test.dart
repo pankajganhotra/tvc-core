@@ -7,7 +7,7 @@ void main() {
   test('no text style in tvcTheme is under 16px', () {
     for (final p in [TvcPalette.freshLight, TvcPalette.freshDark]) {
       final t = tvcTheme(p).textTheme;
-      for (final s in [t.displayLarge, t.displayMedium, t.headlineMedium, t.titleLarge, t.titleMedium, t.bodyLarge, t.bodyMedium, t.labelLarge, t.labelMedium, t.bodySmall, t.labelSmall]) {
+      for (final s in [t.displayLarge, t.displayMedium, t.displaySmall, t.headlineLarge, t.headlineMedium, t.headlineSmall, t.titleLarge, t.titleMedium, t.titleSmall, t.bodyLarge, t.bodyMedium, t.bodySmall, t.labelLarge, t.labelMedium, t.labelSmall]) {
         expect(s!.fontSize, greaterThanOrEqualTo(16));
       }
     }
