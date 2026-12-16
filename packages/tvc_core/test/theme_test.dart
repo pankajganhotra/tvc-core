@@ -4,6 +4,14 @@ import 'package:tvc_core/testing.dart';
 import 'package:tvc_core/tvc_core.dart';
 
 void main() {
+  test('no text style in tvcTheme is under 16px', () {
+    for (final p in [TvcPalette.freshLight, TvcPalette.freshDark]) {
+      final t = tvcTheme(p).textTheme;
+      for (final s in [t.displayLarge, t.displayMedium, t.headlineMedium, t.titleLarge, t.titleMedium, t.bodyLarge, t.bodyMedium, t.labelLarge, t.labelMedium, t.bodySmall, t.labelSmall]) {
+        expect(s!.fontSize, greaterThanOrEqualTo(16));
+      }
+    }
+  });
   test('tvcTheme builds an explicit scheme and carries TvcTokens', () {
     final t = tvcTheme(TvcPalette.freshLight);
     expect(t.colorScheme.primary, const Color(0xFF1F6B4A));
