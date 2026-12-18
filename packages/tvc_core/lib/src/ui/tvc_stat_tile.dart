@@ -36,3 +36,31 @@ class TvcStatTile extends StatelessWidget {
     );
   }
 }
+
+/// Two or three [TvcStatTile]s side by side with equal widths. From about 150% text size the
+/// tiles stack full-width instead, so labels never break mid-word ("Pen / ding").
+class TvcStatRow extends StatelessWidget {
+  const TvcStatRow({super.key, required this.tiles, this.spacing = 12});
+
+  final List<TvcStatTile> tiles;
+  final double spacing;
+
+  @override
+  Widget build(BuildContext context) {
+    final large = MediaQuery.textScalerOf(context).scale(16) >= 24;
+    if (large) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: spacing,
+        children: tiles,
+      );
+    }
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: spacing,
+        children: [for (final t in tiles) Expanded(child: t)],
+      ),
+    );
+  }
+}

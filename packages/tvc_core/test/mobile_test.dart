@@ -144,6 +144,20 @@ void main() {
     expect(t.getSize(find.widgetWithText(TextButton, 'Small')).height, 48);
   });
 
+  testWidgets('stat row: side by side at 100%, stacked full-width at 200% text', (t) async {
+    const row = TvcStatRow(tiles: [
+      TvcStatTile(label: 'Pending', value: '12'),
+      TvcStatTile(label: 'Expiring', value: '3'),
+      TvcStatTile(label: 'Verified', value: '41'),
+    ]);
+    await pumpThemed(t, row);
+    final y1 = t.getTopLeft(find.text('Pending')).dy;
+    expect(t.getTopLeft(find.text('Verified')).dy, y1);
+    await pumpThemed(t, row, textScale: 2);
+    expect(t.takeException(), isNull);
+    expect(t.getTopLeft(find.text('Verified')).dy, greaterThan(t.getTopLeft(find.text('Pending')).dy));
+  });
+
   testWidgets('haptics switch off silences everything', (t) async {
     TvcHaptics.enabled = false;
     addTearDown(() => TvcHaptics.enabled = true);

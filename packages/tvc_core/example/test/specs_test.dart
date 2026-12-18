@@ -67,7 +67,8 @@ void main() {
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
     await t.pumpWidget(const GalleryApp());
-    await t.pumpAndSettle();
+    // The States tab's skeleton pulses forever by design, so never pumpAndSettle here.
+    await t.pump(const Duration(milliseconds: 400));
     for (final tab in ['States', 'Apps', 'Theme', 'Widgets']) {
       await t.tap(find.text(tab).last);
       await t.pump(const Duration(milliseconds: 400));
