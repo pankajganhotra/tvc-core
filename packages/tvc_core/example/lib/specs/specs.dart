@@ -65,6 +65,33 @@ class _Money extends StatelessWidget {
   }
 }
 
+/// Three round quick actions in a row; from about 150% text they become full-width rows so the
+/// labels never break mid-word ("Add expens / e").
+class _QuickActions extends StatelessWidget {
+  const _QuickActions(this.actions);
+  final List<(IconData, String)> actions;
+  @override
+  Widget build(BuildContext context) {
+    final k = context.tvc;
+    if (MediaQuery.textScalerOf(context).scale(16) >= 24) {
+      return TvcRowGroup(
+        children: [
+          for (final (icon, label) in actions)
+            TvcListRow(
+              leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
+              title: label,
+              onTap: () {},
+            ),
+        ],
+      );
+    }
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: k.lg),
+      child: Row(children: [for (final (icon, label) in actions) _QuickAction(icon, label)]),
+    );
+  }
+}
+
 class _QuickAction extends StatelessWidget {
   const _QuickAction(this.icon, this.label);
   final IconData icon;
@@ -126,16 +153,11 @@ class SettleUpHome extends StatelessWidget {
                   deltaPositive: true,
                 ),
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: k.lg),
-                child: const Row(
-                  children: [
-                    _QuickAction(Icons.add, 'Add expense'),
-                    _QuickAction(Icons.handshake_outlined, 'Settle up'),
-                    _QuickAction(Icons.group_add_outlined, 'New group'),
-                  ],
-                ),
-              ),
+              const _QuickActions([
+                (Icons.add, 'Add expense'),
+                (Icons.handshake_outlined, 'Settle up'),
+                (Icons.group_add_outlined, 'New group'),
+              ]),
               SizedBox(height: k.lg),
               TvcRowGroup(
                 title: 'Groups',
@@ -607,12 +629,7 @@ class KycClients extends StatelessWidget {
       final (String label, IconData icon, Color fg, Color bg) = switch (st) {
         _Kyc.verified => ('Verified', Icons.verified_outlined, s.onPrimaryContainer, s.primaryContainer),
         _Kyc.pending => ('Pending', Icons.schedule, s.onSurface, s.surfaceContainerHigh),
-        _Kyc.expiring => (
-          'Expiring',
-          Icons.warning_amber_rounded,
-          s.onSecondaryContainer,
-          s.secondaryContainer,
-        ),
+        _Kyc.expiring => ('Expiring', Icons.warning_amber_rounded, s.onSecondaryContainer, s.secondaryContainer),
         _Kyc.rejected => ('Rejected', Icons.error_outline, s.onError, s.error),
       };
       // Bounded so the Flexible label below can wrap even when the row hands the trailing

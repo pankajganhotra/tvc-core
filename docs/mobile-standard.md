@@ -4,9 +4,9 @@ This standard is for phones only. It is built from 12 top-rated apps and from Ma
 Apple's Human Interface Guidelines (research: vault `30 Resources/Mobile Design Standard/research.md`),
 **not** from the website. Only three rules are shared with the web:
 
-- **Readable type.** Body text is 16 sp (`bodyLarge`), with 14 sp only for secondary metadata.
+- **Readable type.** Every text style is 16 sp or larger (body is `bodyLarge`). Secondary metadata is quieter through colour (`onSurfaceVariant`), never a smaller size.
   Text meets WCAG AA contrast and every screen reflows at 200% text.
-- **One accent per product.** Status colours (error, warning) are the only other colours.
+- **One accent per product.** The only other colours are status colours: green for positive or done, orange/amber for warning, red for error. Status colour always comes with an icon or word, never alone.
 - **Honest content.** No fake numbers, testimonials or "trusted by" claims in shipped screens.
 
 Everything below lives in `packages/tvc_core` and is exported from `package:tvc_core/tvc_core.dart`.

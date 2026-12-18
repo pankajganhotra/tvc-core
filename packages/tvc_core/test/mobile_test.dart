@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -156,6 +157,29 @@ void main() {
     await pumpThemed(t, row, textScale: 2);
     expect(t.takeException(), isNull);
     expect(t.getTopLeft(find.text('Verified')).dy, greaterThan(t.getTopLeft(find.text('Pending')).dy));
+  });
+
+  testWidgets('progress ring: centre text stays inside the inner circle at 200% text', (t) async {
+    await pumpThemed(
+      t,
+      const Center(child: TvcProgressRing(value: 1420, target: 1896, label: 'left today', unit: 'kcal', stroke: 14)),
+      textScale: 2,
+    );
+    final ring = t.getRect(find.byType(TvcProgressRing));
+    final innerRadius = ring.width / 2 - 14 - 8; // at least 8 dp of air between text and stroke
+    for (final s in ['1420', 'left today', 'kcal']) {
+      final r = t.getRect(find.text(s));
+      for (final corner in [r.topLeft, r.topRight, r.bottomLeft, r.bottomRight]) {
+        expect((corner - ring.center).distance, lessThanOrEqualTo(innerRadius), reason: '"$s" touches the ring');
+      }
+    }
+  });
+
+  testWidgets('hero number never wraps its value at 200% text', (t) async {
+    await pumpThemed(t, const Padding(padding: EdgeInsets.all(20), child: TvcHeroNumber(value: '₹38,50,000', caption: 'Shagun received')), textScale: 2);
+    final value = t.renderObject<RenderParagraph>(find.text('₹38,50,000', findRichText: true));
+    final boxes = value.getBoxesForSelection(const TextSelection(baseOffset: 0, extentOffset: 10));
+    expect(boxes.map((b) => b.top.round()).toSet(), hasLength(1));
   });
 
   testWidgets('haptics switch off silences everything', (t) async {

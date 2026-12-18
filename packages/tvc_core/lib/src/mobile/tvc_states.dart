@@ -123,13 +123,20 @@ class TvcHeroNumber extends StatelessWidget {
       child: Column(crossAxisAlignment: align, mainAxisSize: MainAxisSize.min, children: [
         if (caption != null) Text(caption!, style: text.bodyLarge?.copyWith(color: s.onSurfaceVariant)),
         SizedBox(height: k.xs),
-        Text.rich(
-          TextSpan(children: [
-            TextSpan(text: value, style: text.displayLarge),
-            if (unit != null)
-              TextSpan(text: ' $unit', style: text.titleLarge?.copyWith(color: s.onSurfaceVariant)),
-          ]),
-          textAlign: center ? TextAlign.center : TextAlign.start,
+        // A number never wraps ("₹38,50 / 0"): at large text it scales down to fit the width.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: center ? Alignment.center : AlignmentDirectional.centerStart,
+          child: Text.rich(
+            TextSpan(children: [
+              TextSpan(text: value, style: text.displayLarge),
+              if (unit != null)
+                TextSpan(text: ' $unit', style: text.titleLarge?.copyWith(color: s.onSurfaceVariant)),
+            ]),
+            maxLines: 1,
+            softWrap: false,
+            textAlign: center ? TextAlign.center : TextAlign.start,
+          ),
         ),
         if (delta != null) ...[
           SizedBox(height: k.xs),
