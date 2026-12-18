@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'mobile/mobile.dart';
 import 'theme/component_themes.dart';
 import 'theme/palette.dart';
 import 'theme/tokens.dart';
@@ -35,7 +36,10 @@ ThemeData tvcTheme(TvcPalette palette, {TvcTokens? tokens, String? displayFamily
     navigationBarTheme: TvcComponentThemes.navigationBar(palette, text),
     dialogTheme: TvcComponentThemes.dialog(palette, k, text),
     snackBarTheme: TvcComponentThemes.snackBar(palette, k, text),
-    extensions: [k],
+    listTileTheme: TvcComponentThemes.listTile(palette, k, text),
+    pageTransitionsTheme: TvcMotion.pageTransitions,
+    materialTapTargetSize: MaterialTapTargetSize.padded,
+    extensions: [k, TvcComponentThemes.woltSheet(palette, k)],
   );
 }
 

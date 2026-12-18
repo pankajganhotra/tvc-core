@@ -62,7 +62,7 @@ class TvcBottomBar extends StatelessWidget {
         child: SafeArea(
           top: false,
           child: SizedBox(
-            height: 72,
+            height: 80,
             child: MediaQuery.withClampedTextScaling(
               maxScaleFactor: 1.3,
               child: Row(children: [
