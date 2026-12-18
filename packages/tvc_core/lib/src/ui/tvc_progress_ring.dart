@@ -52,9 +52,11 @@ class TvcProgressRing extends StatelessWidget {
             painter: _RingPainter(fraction: f, stroke: stroke, track: scheme.primaryContainer, colour: colour),
             child: child,
           ),
+          // The centre fits the square inscribed in the inner circle, so at large text the
+          // number never comes within 8 dp of the stroke.
           child: Center(
-            child: Padding(
-              padding: EdgeInsets.all(stroke + k.sm),
+            child: SizedBox.square(
+              dimension: (size - 2 * stroke) / math.sqrt2 - 2 * k.sm,
               child: centre ??
                   FittedBox(
                     fit: BoxFit.scaleDown,

@@ -49,6 +49,7 @@ Future<ByteData> _read(String path) async {
 
 /// Pumps [widget] inside a [MaterialApp] with the TVC theme at a phone-sized surface, for goldens.
 /// [palette] defaults to fresh light/dark by [brightness]; [textScale] 2.0 is the 200% check.
+/// Pass `settle: false` when the widget animates forever (loading spinner, skeleton).
 Future<void> pumpThemed(
   WidgetTester tester,
   Widget widget, {
@@ -57,6 +58,7 @@ Future<void> pumpThemed(
   double textScale = 1.0,
   Size size = const Size(390, 844),
   bool scaffold = true,
+  bool settle = true,
 }) async {
   if (!_loaded) {
     // The engine reports the new fonts a moment later; wait so it lands inside this test.
@@ -68,6 +70,10 @@ Future<void> pumpThemed(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  // flutter_test draws elevation as a hard black outline by default; goldens are design specs,
+  // so render real soft shadows instead.
+  debugDisableShadows = false;
+  addTearDown(() => debugDisableShadows = true);
   final p = palette ?? (brightness == Brightness.dark ? TvcPalette.freshDark : TvcPalette.freshLight);
   await tester.pumpWidget(MaterialApp(
     debugShowCheckedModeBanner: false,
@@ -78,5 +84,6 @@ Future<void> pumpThemed(
     ),
     home: scaffold ? Scaffold(body: widget) : widget,
   ));
-  await tester.pumpAndSettle();
+  // [settle] false: for widgets with endless animations (spinners, skeleton pulse).
+  settle ? await tester.pumpAndSettle() : await tester.pump(const Duration(milliseconds: 400));
 }

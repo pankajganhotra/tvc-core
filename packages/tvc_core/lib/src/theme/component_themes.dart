@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:wolt_modal_sheet/wolt_modal_sheet.dart';
 
 import 'palette.dart';
 import 'tokens.dart';
@@ -9,7 +10,7 @@ abstract final class TvcComponentThemes {
   static const _pill = StadiumBorder();
 
   static ButtonStyle _button(TextTheme text, {required Color bg, required Color fg, BorderSide? side}) => ButtonStyle(
-        minimumSize: const WidgetStatePropertyAll(Size(64, 52)),
+        minimumSize: const WidgetStatePropertyAll(Size(64, 56)),
         shape: const WidgetStatePropertyAll(_pill),
         textStyle: WidgetStatePropertyAll(text.labelLarge),
         padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 24)),
@@ -79,7 +80,7 @@ abstract final class TvcComponentThemes {
       );
 
   static NavigationBarThemeData navigationBar(TvcPalette p, TextTheme t) => NavigationBarThemeData(
-        height: 72,
+        height: 80,
         backgroundColor: p.surfaceContainerLow,
         indicatorColor: p.primaryContainer,
         indicatorShape: _pill,
@@ -105,5 +106,37 @@ abstract final class TvcComponentThemes {
         contentTextStyle: t.bodyMedium?.copyWith(color: p.surface),
         actionTextColor: p.brightness == Brightness.light ? p.primaryContainer : p.primary,
         shape: RoundedRectangleBorder(borderRadius: k.borderMd),
+      );
+
+  static WoltModalSheetThemeData woltSheet(TvcPalette p, TvcTokens k) => WoltModalSheetThemeData(
+        backgroundColor: p.surfaceContainerHigh,
+        surfaceTintColor: Colors.transparent,
+        modalBarrierColor: const Color(0x66000000),
+        showDragHandle: true,
+        dragHandleColor: p.outline,
+        dragHandleSize: const Size(36, 4),
+        topBarShadowColor: Colors.transparent,
+        sabGradientColor: p.surfaceContainerHigh,
+        navBarHeight: 64,
+      );
+
+  static ListTileThemeData listTile(TvcPalette p, TvcTokens k, TextTheme t) => ListTileThemeData(
+        minTileHeight: 56,
+        contentPadding: EdgeInsets.symmetric(horizontal: k.gutter),
+        titleTextStyle: t.bodyLarge?.copyWith(color: p.onSurface, fontWeight: FontWeight.w500),
+        subtitleTextStyle: t.bodyMedium?.copyWith(color: p.onSurfaceVariant),
+        iconColor: p.onSurfaceVariant,
+      );
+
+  static FloatingActionButtonThemeData fab(TvcPalette p, TextTheme t) => FloatingActionButtonThemeData(
+        backgroundColor: p.primary,
+        foregroundColor: p.onPrimary,
+        elevation: 2,
+        highlightElevation: 4,
+        shape: const StadiumBorder(),
+        extendedTextStyle: t.labelLarge,
+        extendedPadding: const EdgeInsets.symmetric(horizontal: 20),
+        sizeConstraints: const BoxConstraints.tightFor(width: 56, height: 56),
+        extendedSizeConstraints: const BoxConstraints(minHeight: 56, minWidth: 80),
       );
 }

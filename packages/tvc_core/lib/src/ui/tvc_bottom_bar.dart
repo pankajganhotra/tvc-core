@@ -62,7 +62,7 @@ class TvcBottomBar extends StatelessWidget {
         child: SafeArea(
           top: false,
           child: SizedBox(
-            height: 72,
+            height: 80,
             child: MediaQuery.withClampedTextScaling(
               maxScaleFactor: 1.3,
               child: Row(children: [
@@ -136,11 +136,19 @@ class _Item extends StatelessWidget {
             ),
           ),
           SizedBox(height: k.xs),
-          Text(
-            destination.label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(color: colour),
+          // Labels (already capped at 1.3x by the bar) scale down to their slot with a gap, so
+          // neighbours never run together ("FriendsActiv…"). Screen readers get the full label.
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: k.xs),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                destination.label,
+                maxLines: 1,
+                softWrap: false,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(color: colour),
+              ),
+            ),
           ),
         ]),
       ),
