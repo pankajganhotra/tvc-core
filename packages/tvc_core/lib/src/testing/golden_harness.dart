@@ -70,6 +70,10 @@ Future<void> pumpThemed(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  // flutter_test draws elevation as a hard black outline by default; goldens are design specs,
+  // so render real soft shadows instead.
+  debugDisableShadows = false;
+  addTearDown(() => debugDisableShadows = true);
   final p = palette ?? (brightness == Brightness.dark ? TvcPalette.freshDark : TvcPalette.freshLight);
   await tester.pumpWidget(MaterialApp(
     debugShowCheckedModeBanner: false,

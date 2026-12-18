@@ -608,7 +608,7 @@ class KycClients extends StatelessWidget {
         _Kyc.verified => ('Verified', Icons.verified_outlined, s.onPrimaryContainer, s.primaryContainer),
         _Kyc.pending => ('Pending', Icons.schedule, s.onSurface, s.surfaceContainerHigh),
         _Kyc.expiring => (
-          'Expires in 9 days',
+          'Expiring',
           Icons.warning_amber_rounded,
           s.onSecondaryContainer,
           s.secondaryContainer,
