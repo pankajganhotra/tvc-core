@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "id": "hampi-vijayanagara",
+  "series": "itihaas",
+  "title": {
+    "en": "Vijayanagara: the city a traveller compared to Rome",
+    "hi": "विजयनगर: जिसे एक यात्री ने रोम जितना बड़ा बताया"
+  },
+  "hook": {
+    "en": "A Portuguese visitor said this Indian capital was as large as Rome. Today it is the ruins of Hampi.",
+    "hi": "एक पुर्तगाली यात्री ने कहा कि यह भारतीय राजधानी रोम जितनी बड़ी है। आज यह हम्पी के खंडहर हैं।"
+  },
+  "era": {
+    "en": "Vijayanagara Empire",
+    "hi": "विजयनगर साम्राज्य"
+  },
+  "when": {
+    "sortYear": 1520,
+    "label": {
+      "en": "1336-1565 CE",
+      "hi": "1336-1565 ईस्वी"
+    }
+  },
+  "place": {
+    "en": "Hampi, Vijayanagara district, Karnataka",
+    "hi": "हम्पी, विजयनगर ज़िला, कर्नाटक"
+  },
+  "tags": [
+    "vijayanagara",
+    "hampi",
+    "karnataka",
+    "travellers",
+    "medieval"
+  ],
+  "cards": [
+    {
+      "heading": {
+        "en": "Two brothers, one city",
+        "hi": "दो भाई, एक नगर"
+      },
+      "body": {
+        "en": "The Vijayanagara Empire was founded in 1336 by two brothers, Harihara and Bukka of the Sangama dynasty. Its capital rose on the Tungabhadra river.",
+        "hi": "विजयनगर साम्राज्य की स्थापना 1336 में संगम वंश के दो भाइयों, हरिहर और बुक्का, ने की। इसकी राजधानी तुंगभद्रा नदी के किनारे बसी।"
+      },
+      "sourceIds": [
+        "s2"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Krishnadevaraya",
+        "hi": "कृष्णदेवराय"
+      },
+      "body": {
+        "en": "The empire reached its peak under Krishnadevaraya, who ruled from 1509 to 1529. He won major wars and was also a poet who wrote in Telugu.",
+        "hi": "साम्राज्य कृष्णदेवराय के समय (1509 से 1529) अपने शिखर पर पहुँचा। उन्होंने बड़े युद्ध जीते और वे तेलुगु में लिखने वाले कवि भी थे।"
+      },
+      "sourceIds": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "heading": {
+        "en": "As large as Rome",
+        "hi": "रोम जितना बड़ा"
+      },
+      "body": {
+        "en": "Domingo Paes, a Portuguese visitor around 1520, wrote that the city was as large as Rome and very beautiful, and called it the best-provided city in the world.",
+        "hi": "लगभग 1520 में आए पुर्तगाली यात्री डोमिंगो पेस ने लिखा कि यह नगर रोम जितना बड़ा और बहुत सुंदर है, और इसे दुनिया का सबसे भरपूर सामान वाला नगर कहा।"
+      },
+      "sourceIds": [
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Markets and temples",
+        "hi": "बाज़ार और मंदिर"
+      },
+      "body": {
+        "en": "The city had long bazaar streets in front of its temples. Paes described a busy market of precious stones.",
+        "hi": "नगर में मंदिरों के सामने लंबे बाज़ार थे। पेस ने क़ीमती पत्थरों के एक भीड़ भरे बाज़ार का वर्णन किया।"
+      },
+      "sourceIds": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "heading": {
+        "en": "The stone chariot",
+        "hi": "पत्थर का रथ"
+      },
+      "body": {
+        "en": "In the Vitthala temple complex stands a shrine carved in the shape of a chariot. It appears on the back of India's ₹50 note issued since 2017.",
+        "hi": "विट्ठल मंदिर परिसर में रथ के आकार का एक पत्थर का मंदिर है। यह 2017 से जारी ₹50 के नोट के पीछे छपा है।"
+      },
+      "sourceIds": [
+        "s1",
+        "s5"
+      ]
+    },
+    {
+      "heading": {
+        "en": "1565: the fall",
+        "hi": "1565: पतन"
+      },
+      "body": {
+        "en": "In 1565 an alliance of Deccan sultanates defeated Vijayanagara's army at the Battle of Talikota. The capital was plundered and largely abandoned.",
+        "hi": "1565 में दक्कन की सल्तनतों के गठबंधन ने तालीकोटा की लड़ाई में विजयनगर की सेना को हराया। राजधानी को लूटा गया और वह लगभग उजड़ गई।"
+      },
+      "sourceIds": [
+        "s2",
+        "s1"
+      ]
+    },
+    {
+      "heading": {
+        "en": "World Heritage",
+        "hi": "विश्व धरोहर"
+      },
+      "body": {
+        "en": "The ruins, known as the Group of Monuments at Hampi, became a UNESCO World Heritage Site in 1986.",
+        "hi": "ये खंडहर, जिन्हें 'हम्पी के स्मारक समूह' कहा जाता है, 1986 में यूनेस्को विश्व धरोहर स्थल बने।"
+      },
+      "sourceIds": [
+        "s1"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "Which river runs past Hampi?",
+        "hi": "हम्पी के पास से कौन-सी नदी बहती है?"
+      },
+      "options": [
+        {
+          "en": "Kaveri",
+          "hi": "कावेरी"
+        },
+        {
+          "en": "Tungabhadra",
+          "hi": "तुंगभद्रा"
+        },
+        {
+          "en": "Godavari",
+          "hi": "गोदावरी"
+        }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "en": "The capital was built on the Tungabhadra river.",
+        "hi": "राजधानी तुंगभद्रा नदी के किनारे बनी थी।"
+      }
+    },
+    {
+      "question": {
+        "en": "Which Hampi monument is on the ₹50 note?",
+        "hi": "हम्पी का कौन-सा स्मारक ₹50 के नोट पर है?"
+      },
+      "options": [
+        {
+          "en": "The stone chariot",
+          "hi": "पत्थर का रथ"
+        },
+        {
+          "en": "The Lotus Mahal",
+          "hi": "लोटस महल"
+        },
+        {
+          "en": "The Elephant Stables",
+          "hi": "हाथीख़ाना"
+        }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "en": "The stone chariot of the Vitthala temple is on the ₹50 note issued since 2017.",
+        "hi": "विट्ठल मंदिर का पत्थर का रथ 2017 से जारी ₹50 के नोट पर है।"
+      }
+    },
+    {
+      "question": {
+        "en": "Which battle ended Vijayanagara's power in 1565?",
+        "hi": "1565 में किस लड़ाई ने विजयनगर की ताक़त ख़त्म की?"
+      },
+      "options": [
+        {
+          "en": "Battle of Panipat",
+          "hi": "पानीपत की लड़ाई"
+        },
+        {
+          "en": "Battle of Haldighati",
+          "hi": "हल्दीघाटी की लड़ाई"
+        },
+        {
+          "en": "Battle of Talikota",
+          "hi": "तालीकोटा की लड़ाई"
+        }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "en": "Talikota, 1565, after which the capital was sacked.",
+        "hi": "तालीकोटा, 1565, जिसके बाद राजधानी लूटी गई।"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Group of Monuments at Hampi",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/241",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s2",
+      "title": "Vijayanagara Empire",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s3",
+      "title": "Krishnadevaraya",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/biography/Krishna-Deva-Raya",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s4",
+      "title": "Domingo Paes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Domingo_Paes",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s5",
+      "title": "Indian 50-rupee note",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Indian_50-rupee_note",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "factCheck": {
+    "status": "passed",
+    "checkedOn": "2026-12-18",
+    "method": "Every claim in the English cards, quiz and Short checked against the cited source pages by an independent reviewer (live fetch; Wayback snapshot where Britannica/UNESCO block bots), plus wrong quiz options and Hindi meaning parity. Fixes applied, then re-validated with `pnpm check`.",
+    "notes": [
+      "₹50 note with the Hampi chariot was issued 2017, not 2018.",
+      "Horses and cloth in the bazaar not in sources: cut to precious stones (Paes).",
+      "'Sacked over several months' not in sources: now 'plundered and largely abandoned'.",
+      "Krishnadevaraya Britannica URL corrected."
+    ]
+  },
+  "short": {
+    "title": {
+      "en": "The Indian city as big as Rome",
+      "hi": "रोम जितना बड़ा भारतीय नगर"
+    },
+    "beats": [
+      {
+        "say": {
+          "en": "Around 1520, a Portuguese traveller reached a city in south India and could not believe his eyes.",
+          "hi": "लगभग 1520 में, एक पुर्तगाली यात्री दक्षिण भारत के एक नगर पहुँचा और हैरान रह गया।"
+        },
+        "caption": {
+          "en": "c. 1520 CE",
+          "hi": "लगभग 1520 ईस्वी"
+        }
+      },
+      {
+        "say": {
+          "en": "He wrote that it was as large as Rome, and the best-provided city in the world.",
+          "hi": "उसने लिखा कि ये नगर रोम जितना बड़ा है, और दुनिया में सबसे भरपूर।"
+        },
+        "caption": {
+          "en": "'As large as Rome'",
+          "hi": "'रोम जितना बड़ा'"
+        }
+      },
+      {
+        "say": {
+          "en": "This was Vijayanagara, capital of an empire founded in 1336.",
+          "hi": "ये था विजयनगर, 1336 में बने साम्राज्य की राजधानी।"
+        },
+        "caption": {
+          "en": "Vijayanagara, founded 1336",
+          "hi": "विजयनगर, स्थापना 1336"
+        }
+      },
+      {
+        "say": {
+          "en": "Its king, Krishnadevaraya, won wars and wrote poetry in Telugu.",
+          "hi": "इसके राजा कृष्णदेवराय युद्ध भी जीतते थे और तेलुगु में कविता भी लिखते थे।"
+        },
+        "caption": {
+          "en": "Krishnadevaraya, 1509-1529",
+          "hi": "कृष्णदेवराय, 1509-1529"
+        }
+      },
+      {
+        "say": {
+          "en": "Its markets were famous for precious stones.",
+          "hi": "इसके बाज़ार क़ीमती पत्थरों के लिए मशहूर थे।"
+        },
+        "caption": {
+          "en": "A market of precious stones",
+          "hi": "क़ीमती पत्थरों का बाज़ार"
+        }
+      },
+      {
+        "say": {
+          "en": "In 1565 it lost the Battle of Talikota, and the city was plundered and abandoned.",
+          "hi": "1565 में ये तालीकोटा की लड़ाई हार गया, और नगर लूटकर उजाड़ दिया गया।"
+        },
+        "caption": {
+          "en": "1565: Talikota, then ruin",
+          "hi": "1565: तालीकोटा, फिर विनाश"
+        }
+      },
+      {
+        "say": {
+          "en": "Its ruins are Hampi. Its stone chariot is on the back of your fifty rupee note.",
+          "hi": "इसके खंडहर हैं हम्पी। और इसका पत्थर का रथ आपके पचास रुपये के नोट के पीछे है।"
+        },
+        "caption": {
+          "en": "Hampi's stone chariot: ₹50 note",
+          "hi": "हम्पी का रथ: ₹50 का नोट"
+        }
+      }
+    ],
+    "question": {
+      "en": "Check your fifty rupee note. Did you know? Comment below.",
+      "hi": "अपना पचास का नोट देखिए। क्या आपको पता था? कमेंट कीजिए।"
+    }
+  }
+}

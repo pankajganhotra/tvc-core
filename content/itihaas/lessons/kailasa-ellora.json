@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "id": "kailasa-ellora",
+  "series": "itihaas",
+  "title": {
+    "en": "Kailasa: a temple carved from one rock",
+    "hi": "कैलास: एक ही चट्टान से तराशा मंदिर"
+  },
+  "hook": {
+    "en": "They didn't build this temple. They carved it, from the top down, out of a single hillside.",
+    "hi": "यह मंदिर बनाया नहीं गया। इसे एक ही पहाड़ी से, ऊपर से नीचे की ओर, तराशा गया।"
+  },
+  "era": {
+    "en": "Rashtrakuta dynasty",
+    "hi": "राष्ट्रकूट वंश"
+  },
+  "when": {
+    "sortYear": 760,
+    "label": {
+      "en": "8th century CE",
+      "hi": "8वीं सदी ईस्वी"
+    }
+  },
+  "place": {
+    "en": "Ellora, near Chhatrapati Sambhajinagar (Aurangabad), Maharashtra",
+    "hi": "एलोरा, छत्रपति संभाजीनगर (औरंगाबाद) के पास, महाराष्ट्र"
+  },
+  "tags": [
+    "architecture",
+    "ellora",
+    "rashtrakuta",
+    "maharashtra",
+    "early-medieval"
+  ],
+  "cards": [
+    {
+      "heading": {
+        "en": "Cave 16",
+        "hi": "गुफा 16"
+      },
+      "body": {
+        "en": "The Kailasa temple is Cave 16 at Ellora in Maharashtra. It is a full temple, with a shrine, halls, gateway and courtyard, cut out of the basalt rock of a hillside.",
+        "hi": "कैलास मंदिर महाराष्ट्र के एलोरा में गुफा संख्या 16 है। यह पूरा मंदिर है, जिसमें गर्भगृह, मंडप, द्वार और आँगन हैं, और सब कुछ पहाड़ी की बेसाल्ट चट्टान को काटकर बना है।"
+      },
+      "sourceIds": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Carved, not built",
+        "hi": "बनाया नहीं, तराशा गया"
+      },
+      "body": {
+        "en": "Nothing was added. The carvers cut deep trenches into the rock, then removed stone from the top down, leaving the temple standing in the middle as one piece.",
+        "hi": "इसमें कुछ जोड़ा नहीं गया। कारीगरों ने चट्टान में गहरी खाइयाँ काटीं, फिर ऊपर से नीचे पत्थर हटाते गए, और बीच में पूरा मंदिर एक ही टुकड़े के रूप में खड़ा रह गया।"
+      },
+      "sourceIds": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "heading": {
+        "en": "A huge amount of rock",
+        "hi": "बहुत सारी चट्टान"
+      },
+      "body": {
+        "en": "A popular estimate puts the rock removed at around 200,000 tonnes, all cut by hand with hammers and chisels. Published estimates vary widely.",
+        "hi": "एक लोकप्रिय अनुमान के अनुसार लगभग 2,00,000 टन चट्टान हटाई गई, और सब कुछ हाथ से, हथौड़े और छेनी से। अलग-अलग स्रोतों के अनुमान काफ़ी अलग हैं।"
+      },
+      "sourceIds": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Who made it",
+        "hi": "किसने बनवाया"
+      },
+      "body": {
+        "en": "The temple is generally credited to the Rashtrakuta king Krishna I, who ruled in the 8th century (about 756 to 773 CE), though work may have continued under later rulers.",
+        "hi": "आमतौर पर यह मंदिर 8वीं सदी के राष्ट्रकूट राजा कृष्ण प्रथम (लगभग 756 से 773 ईस्वी) का माना जाता है, हालाँकि बाद के शासकों के समय भी काम चलता रहा होगा।"
+      },
+      "sourceIds": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Mount Kailash in stone",
+        "hi": "पत्थर में कैलास पर्वत"
+      },
+      "body": {
+        "en": "It is dedicated to Shiva and designed to recall Mount Kailash, his mythical home. Its walls are covered in large sculpted scenes from the epics and the Puranas.",
+        "hi": "यह शिव को समर्पित है और उनके पौराणिक निवास कैलास पर्वत की याद दिलाने के लिए बनाया गया। इसकी दीवारें महाकाव्यों और पुराणों के बड़े-बड़े मूर्ति दृश्यों से भरी हैं।"
+      },
+      "sourceIds": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Three faiths, side by side",
+        "hi": "तीन धर्म, साथ-साथ"
+      },
+      "body": {
+        "en": "Ellora has 34 caves made between about 600 and 1000 CE: Buddhist, Hindu and Jain monuments cut into the same cliff, next to each other.",
+        "hi": "एलोरा में लगभग 600 से 1000 ईस्वी के बीच बनी 34 गुफाएँ हैं: बौद्ध, हिंदू और जैन स्मारक, एक ही चट्टान में, एक-दूसरे के बग़ल में।"
+      },
+      "sourceIds": [
+        "s1"
+      ]
+    },
+    {
+      "heading": {
+        "en": "World Heritage",
+        "hi": "विश्व धरोहर"
+      },
+      "body": {
+        "en": "The Ellora Caves became a UNESCO World Heritage Site in 1983.",
+        "hi": "एलोरा की गुफाएँ 1983 में यूनेस्को विश्व धरोहर स्थल बनीं।"
+      },
+      "sourceIds": [
+        "s1"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "Which cave number is the Kailasa temple at Ellora?",
+        "hi": "एलोरा में कैलास मंदिर कौन-सी गुफा है?"
+      },
+      "options": [
+        {
+          "en": "Cave 1",
+          "hi": "गुफा 1"
+        },
+        {
+          "en": "Cave 16",
+          "hi": "गुफा 16"
+        },
+        {
+          "en": "Cave 32",
+          "hi": "गुफा 32"
+        }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "en": "Kailasa is Cave 16.",
+        "hi": "कैलास गुफा संख्या 16 है।"
+      }
+    },
+    {
+      "question": {
+        "en": "Which dynasty is the temple credited to?",
+        "hi": "यह मंदिर किस वंश का माना जाता है?"
+      },
+      "options": [
+        {
+          "en": "Rashtrakuta",
+          "hi": "राष्ट्रकूट"
+        },
+        {
+          "en": "Maurya",
+          "hi": "मौर्य"
+        },
+        {
+          "en": "Chola",
+          "hi": "चोल"
+        }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "en": "It is generally credited to the Rashtrakuta king Krishna I.",
+        "hi": "आमतौर पर इसे राष्ट्रकूट राजा कृष्ण प्रथम का माना जाता है।"
+      }
+    },
+    {
+      "question": {
+        "en": "Which faiths have caves at Ellora?",
+        "hi": "एलोरा में किन धर्मों की गुफाएँ हैं?"
+      },
+      "options": [
+        {
+          "en": "Only Hindu",
+          "hi": "सिर्फ़ हिंदू"
+        },
+        {
+          "en": "Hindu and Buddhist",
+          "hi": "हिंदू और बौद्ध"
+        },
+        {
+          "en": "Buddhist, Hindu and Jain",
+          "hi": "बौद्ध, हिंदू और जैन"
+        }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "en": "All three, side by side in the same cliff.",
+        "hi": "तीनों, एक ही चट्टान में साथ-साथ।"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Ellora Caves",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/243",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s2",
+      "title": "Ellora Caves",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/place/Ellora-Caves",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s3",
+      "title": "Kailasa temple, Ellora",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kailasa_temple,_Ellora",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s4",
+      "title": "Kailasa Temple",
+      "publisher": "Lonely Planet",
+      "url": "https://www.lonelyplanet.com/points-of-interest/kailasa-temple/1292851",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "factCheck": {
+    "status": "passed",
+    "checkedOn": "2026-12-18",
+    "method": "Every claim in the English cards, quiz and Short checked against the cited source pages by an independent reviewer (live fetch; Wayback snapshot where Britannica/UNESCO block bots), plus wrong quiz options and Hindi meaning parity. Fixes applied, then re-validated with `pnpm check`.",
+    "notes": [
+      "200,000 tonnes is a popular estimate, published figures vary widely: labelled as such.",
+      "Britannica URL updated to canonical place/Ellora-Caves."
+    ]
+  },
+  "short": {
+    "title": {
+      "en": "The temple carved from one rock",
+      "hi": "एक चट्टान से तराशा मंदिर"
+    },
+    "beats": [
+      {
+        "say": {
+          "en": "This temple in Maharashtra was never built. It was carved.",
+          "hi": "महाराष्ट्र का ये मंदिर कभी बनाया नहीं गया। इसे तराशा गया।"
+        },
+        "caption": {
+          "en": "Kailasa, Ellora Cave 16",
+          "hi": "कैलास, एलोरा गुफा 16"
+        }
+      },
+      {
+        "say": {
+          "en": "In the eighth century, carvers cut deep trenches into a basalt hillside.",
+          "hi": "आठवीं सदी में कारीगरों ने बेसाल्ट की पहाड़ी में गहरी खाइयाँ काटीं।"
+        },
+        "caption": {
+          "en": "8th century CE",
+          "hi": "8वीं सदी ईस्वी"
+        }
+      },
+      {
+        "say": {
+          "en": "Then they removed rock from the top down, until a whole temple stood inside the hill, in one piece.",
+          "hi": "फिर ऊपर से नीचे चट्टान हटाते गए, जब तक पहाड़ी के अंदर एक पूरा मंदिर, एक ही टुकड़े में, खड़ा न हो गया।"
+        },
+        "caption": {
+          "en": "Cut from the top down",
+          "hi": "ऊपर से नीचे तराशा"
+        }
+      },
+      {
+        "say": {
+          "en": "One popular estimate says around two hundred thousand tonnes of rock were removed, by hand.",
+          "hi": "एक लोकप्रिय अनुमान है कि लगभग दो लाख टन चट्टान हटाई गई, हाथ से।"
+        },
+        "caption": {
+          "en": "~200,000 tonnes? By hand",
+          "hi": "~2 लाख टन? हाथ से"
+        }
+      },
+      {
+        "say": {
+          "en": "It is credited to the Rashtrakuta king Krishna the first, and dedicated to Shiva.",
+          "hi": "इसे राष्ट्रकूट राजा कृष्ण प्रथम का माना जाता है, और ये शिव को समर्पित है।"
+        },
+        "caption": {
+          "en": "Rashtrakuta king Krishna I",
+          "hi": "राष्ट्रकूट राजा कृष्ण प्रथम"
+        }
+      },
+      {
+        "say": {
+          "en": "Around it, Ellora has Buddhist, Hindu and Jain caves, side by side in the same cliff.",
+          "hi": "इसके आसपास एलोरा में बौद्ध, हिंदू और जैन गुफाएँ हैं, एक ही चट्टान में साथ-साथ।"
+        },
+        "caption": {
+          "en": "Buddhist · Hindu · Jain caves",
+          "hi": "बौद्ध · हिंदू · जैन गुफाएँ"
+        }
+      },
+      {
+        "say": {
+          "en": "One mistake, and there was no way to add the stone back.",
+          "hi": "एक भी ग़लती, और पत्थर वापस जोड़ने का कोई रास्ता नहीं था।"
+        },
+        "caption": {
+          "en": "No room for a mistake",
+          "hi": "ग़लती की कोई गुंजाइश नहीं"
+        }
+      }
+    ],
+    "question": {
+      "en": "Which is more impressive, Kailasa or the pyramids? Comment your pick.",
+      "hi": "ज़्यादा कमाल का क्या है, कैलास या पिरामिड? कमेंट में बताइए।"
+    }
+  }
+}

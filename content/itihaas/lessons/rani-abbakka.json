@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "id": "rani-abbakka",
+  "series": "itihaas",
+  "title": {
+    "en": "Rani Abbakka of Ullal",
+    "hi": "उल्लाल की रानी अब्बक्का"
+  },
+  "hook": {
+    "en": "In the 1500s the Portuguese ruled the Indian Ocean. A coastal queen refused to pay them.",
+    "hi": "1500 के दशक में हिंद महासागर पर पुर्तगालियों का दबदबा था। एक तटीय रानी ने उन्हें कर देने से इनकार कर दिया।"
+  },
+  "era": {
+    "en": "16th-century coastal Karnataka",
+    "hi": "16वीं सदी का तटीय कर्नाटक"
+  },
+  "when": {
+    "sortYear": 1555,
+    "label": {
+      "en": "c. 1550s-1570s",
+      "hi": "लगभग 1550-1570 का दशक"
+    }
+  },
+  "place": {
+    "en": "Ullal, near Mangaluru, Karnataka",
+    "hi": "उल्लाल, मंगलुरु के पास, कर्नाटक"
+  },
+  "tags": [
+    "women-in-history",
+    "karnataka",
+    "portuguese",
+    "navy",
+    "medieval"
+  ],
+  "cards": [
+    {
+      "heading": {
+        "en": "A port queen",
+        "hi": "बंदरगाह की रानी"
+      },
+      "body": {
+        "en": "Abbakka Chowta ruled Ullal, a small port town near today's Mangaluru on the Karnataka coast, in the 16th century. Abbakka herself was Jain.",
+        "hi": "अब्बक्का चौटा ने 16वीं सदी में उल्लाल पर राज किया, जो कर्नाटक के तट पर आज के मंगलुरु के पास एक छोटा बंदरगाह नगर था। अब्बक्का स्वयं जैन थीं।"
+      },
+      "sourceIds": [
+        "s1"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Inheritance through the mother",
+        "hi": "माँ की ओर से विरासत"
+      },
+      "body": {
+        "en": "The Chowtas followed a matrilineal system, where the right to rule passed through the female line. That is how Abbakka came to the throne.",
+        "hi": "चौटा परिवार मातृवंशीय व्यवस्था मानता था, जिसमें राज करने का अधिकार स्त्री वंश से आगे बढ़ता था। इसी तरह अब्बक्का गद्दी पर आईं।"
+      },
+      "sourceIds": [
+        "s1"
+      ]
+    },
+    {
+      "heading": {
+        "en": "The Portuguese demand",
+        "hi": "पुर्तगालियों की माँग"
+      },
+      "body": {
+        "en": "From their base in Goa, the Portuguese tried to control trade on the west coast. They demanded tribute and controlled which ships could sail. Abbakka refused to pay.",
+        "hi": "गोवा के अपने ठिकाने से पुर्तगाली पश्चिमी तट के व्यापार पर क़ब्ज़ा करना चाहते थे। वे कर माँगते थे और तय करते थे कि कौन-से जहाज़ चलेंगे। अब्बक्का ने कर देने से इनकार कर दिया।"
+      },
+      "sourceIds": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Allies on the coast",
+        "hi": "तट पर साथी"
+      },
+      "body": {
+        "en": "She kept trading with Arab merchants and built alliances with other powers, including the Zamorin of Calicut, against the Portuguese.",
+        "hi": "उन्होंने अरब व्यापारियों से व्यापार जारी रखा और पुर्तगालियों के ख़िलाफ़ कालीकट के ज़मोरिन समेत दूसरी शक्तियों से गठबंधन किया।"
+      },
+      "sourceIds": [
+        "s1"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Decades of resistance",
+        "hi": "दशकों का प्रतिरोध"
+      },
+      "body": {
+        "en": "The Portuguese attacked Ullal several times over the following decades. Local accounts remember her leading the defence herself, sometimes in night attacks.",
+        "hi": "अगले कई दशकों में पुर्तगालियों ने उल्लाल पर कई बार हमला किया। स्थानीय कथाएँ याद करती हैं कि वे ख़ुद मोर्चा संभालती थीं, कई बार रात के हमलों में भी।"
+      },
+      "sourceIds": [
+        "s1"
+      ]
+    },
+    {
+      "heading": {
+        "en": "One queen or two?",
+        "hi": "एक रानी या दो?"
+      },
+      "body": {
+        "en": "Records are thin, and historians think the name may cover two or more queens of the same family, all called Abbakka, possibly a mother and her daughters. Much of her story survives in folk songs.",
+        "hi": "दस्तावेज़ बहुत कम हैं, और इतिहासकार मानते हैं कि इस नाम के पीछे एक ही परिवार की दो या अधिक रानियाँ हो सकती हैं, सभी का नाम अब्बक्का, शायद माँ और बेटियाँ। उनकी कहानी का बड़ा हिस्सा लोकगीतों में बचा है।"
+      },
+      "sourceIds": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Remembered today",
+        "hi": "आज भी याद"
+      },
+      "body": {
+        "en": "Coastal Karnataka holds an annual festival in her name. India Post issued a special cover for her in 2003 and a stamp in 2023, and an Indian Coast Guard ship is named after her.",
+        "hi": "तटीय कर्नाटक में हर साल उनके नाम पर उत्सव होता है। डाक विभाग ने 2003 में उन पर विशेष आवरण और 2023 में डाक टिकट जारी किया, और भारतीय तटरक्षक बल का एक जहाज़ उनके नाम पर है।"
+      },
+      "sourceIds": [
+        "s1",
+        "s3"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "Which town did Rani Abbakka rule?",
+        "hi": "रानी अब्बक्का ने किस नगर पर राज किया?"
+      },
+      "options": [
+        {
+          "en": "Ullal",
+          "hi": "उल्लाल"
+        },
+        {
+          "en": "Kochi",
+          "hi": "कोच्चि"
+        },
+        {
+          "en": "Surat",
+          "hi": "सूरत"
+        }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "en": "Ullal is near today's Mangaluru in Karnataka.",
+        "hi": "उल्लाल कर्नाटक में आज के मंगलुरु के पास है।"
+      }
+    },
+    {
+      "question": {
+        "en": "Which European power did she resist?",
+        "hi": "उन्होंने किस यूरोपीय शक्ति का विरोध किया?"
+      },
+      "options": [
+        {
+          "en": "The Dutch",
+          "hi": "डच"
+        },
+        {
+          "en": "The Portuguese",
+          "hi": "पुर्तगाली"
+        },
+        {
+          "en": "The British",
+          "hi": "अंग्रेज़"
+        }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "en": "The Portuguese, based in Goa, demanded tribute from coastal rulers.",
+        "hi": "गोवा में बसे पुर्तगाली तटीय शासकों से कर माँगते थे।"
+      }
+    },
+    {
+      "question": {
+        "en": "How did the right to rule pass in the Chowta family?",
+        "hi": "चौटा परिवार में राज करने का अधिकार कैसे आगे बढ़ता था?"
+      },
+      "options": [
+        {
+          "en": "To the eldest son",
+          "hi": "सबसे बड़े बेटे को"
+        },
+        {
+          "en": "By election",
+          "hi": "चुनाव से"
+        },
+        {
+          "en": "Through the female line",
+          "hi": "स्त्री वंश से"
+        }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "en": "The family was matrilineal, so Abbakka inherited the throne.",
+        "hi": "परिवार मातृवंशीय था, इसलिए अब्बक्का को गद्दी मिली।"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Abbakka Chowta",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Abbakka_Chowta",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s2",
+      "title": "Cartaz (Portuguese naval trade licence)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cartaz",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s3",
+      "title": "Rani Abbakka-class patrol vessel",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rani_Abbakka-class_patrol_vessel",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s4",
+      "title": "Rani Abbakka",
+      "publisher": "Indira Gandhi National Centre for the Arts (IGNCA)",
+      "url": "https://ignca.gov.in/?p=15915",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "factCheck": {
+    "status": "passed",
+    "checkedOn": "2026-12-18",
+    "method": "Every claim in the English cards, quiz and Short checked against the cited source pages by an independent reviewer (live fetch; Wayback snapshot where Britannica/UNESCO block bots), plus wrong quiz options and Hindi meaning parity. Fixes applied, then re-validated with `pnpm check`.",
+    "notes": [
+      "2003 was a special postal cover, not a stamp; the stamp came in 2023.",
+      "Dead ICGS URL replaced; IGNCA added for the multiple-Abbakkas view (two or more queens).",
+      "'Chowtas were Jain' narrowed to 'Abbakka herself was Jain'.",
+      "Ship-pass control cited to Cartaz article."
+    ]
+  },
+  "short": {
+    "title": {
+      "en": "The queen who wouldn't pay",
+      "hi": "कर न देने वाली रानी"
+    },
+    "beats": [
+      {
+        "say": {
+          "en": "In the fifteen hundreds, Portuguese ships controlled trade on India's west coast.",
+          "hi": "पंद्रह सौ के दशक में भारत के पश्चिमी तट के व्यापार पर पुर्तगाली जहाज़ों का क़ब्ज़ा था।"
+        },
+        "caption": {
+          "en": "1500s: Portuguese at sea",
+          "hi": "1500 का दशक: समुद्र पर पुर्तगाली"
+        }
+      },
+      {
+        "say": {
+          "en": "They demanded tribute from every coastal ruler.",
+          "hi": "वे हर तटीय शासक से कर माँगते थे।"
+        },
+        "caption": {
+          "en": "Pay tribute, or else",
+          "hi": "कर दो, वरना…"
+        }
+      },
+      {
+        "say": {
+          "en": "In Ullal, near Mangaluru, one queen said no. Her name was Abbakka Chowta.",
+          "hi": "मंगलुरु के पास उल्लाल में, एक रानी ने मना कर दिया। उनका नाम था अब्बक्का चौटा।"
+        },
+        "caption": {
+          "en": "Rani Abbakka of Ullal",
+          "hi": "उल्लाल की रानी अब्बक्का"
+        }
+      },
+      {
+        "say": {
+          "en": "She kept trading with Arab merchants and allied with the Zamorin of Calicut.",
+          "hi": "उन्होंने अरब व्यापारियों से व्यापार जारी रखा और कालीकट के ज़मोरिन से हाथ मिलाया।"
+        },
+        "caption": {
+          "en": "Allies: the Zamorin of Calicut",
+          "hi": "साथी: कालीकट के ज़मोरिन"
+        }
+      },
+      {
+        "say": {
+          "en": "The Portuguese attacked Ullal again and again over the following decades.",
+          "hi": "अगले कई दशकों तक पुर्तगाली उल्लाल पर बार-बार हमला करते रहे।"
+        },
+        "caption": {
+          "en": "Decades of attacks",
+          "hi": "दशकों तक हमले"
+        }
+      },
+      {
+        "say": {
+          "en": "Folk songs say she led the defence herself, even in night raids.",
+          "hi": "लोकगीत कहते हैं कि वे ख़ुद मोर्चा संभालती थीं, रात के हमलों में भी।"
+        },
+        "caption": {
+          "en": "Folk songs: she led the defence",
+          "hi": "लोकगीत: रानी ने संभाला मोर्चा"
+        }
+      },
+      {
+        "say": {
+          "en": "Today a Coast Guard ship carries her name.",
+          "hi": "आज भारतीय तटरक्षक बल का एक जहाज़ उनके नाम पर है।"
+        },
+        "caption": {
+          "en": "ICGS Rani Abbakka",
+          "hi": "आईसीजीएस रानी अब्बक्का"
+        }
+      }
+    ],
+    "question": {
+      "en": "Had you heard of Rani Abbakka before today? Yes or no in the comments.",
+      "hi": "क्या आपने आज से पहले रानी अब्बक्का का नाम सुना था? कमेंट में हाँ या ना लिखिए।"
+    }
+  }
+}

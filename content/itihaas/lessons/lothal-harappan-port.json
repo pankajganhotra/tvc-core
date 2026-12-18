@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "id": "lothal-harappan-port",
+  "series": "itihaas",
+  "title": {
+    "en": "Lothal: a Harappan port town",
+    "hi": "लोथल: हड़प्पा का बंदरगाह नगर"
+  },
+  "hook": {
+    "en": "Over 4,000 years ago, a small town in Gujarat built one of the world's oldest known docks.",
+    "hi": "4,000 साल से भी पहले, गुजरात के एक छोटे नगर ने दुनिया की सबसे पुरानी ज्ञात गोदियों में से एक बनाई।"
+  },
+  "era": {
+    "en": "Harappan (Indus Valley) Civilisation",
+    "hi": "हड़प्पा (सिंधु घाटी) सभ्यता"
+  },
+  "when": {
+    "sortYear": -2300,
+    "label": {
+      "en": "c. 2300-1900 BCE",
+      "hi": "लगभग 2300-1900 ईसा पूर्व"
+    }
+  },
+  "place": {
+    "en": "Lothal, Ahmedabad district, Gujarat",
+    "hi": "लोथल, अहमदाबाद ज़िला, गुजरात"
+  },
+  "tags": [
+    "harappan",
+    "indus-valley",
+    "trade",
+    "archaeology",
+    "ancient"
+  ],
+  "cards": [
+    {
+      "heading": {
+        "en": "Found in 1954",
+        "hi": "1954 में खोज"
+      },
+      "body": {
+        "en": "Archaeologist S. R. Rao of the Archaeological Survey of India found Lothal in 1954 and led excavations there in the following years.",
+        "hi": "भारतीय पुरातत्व सर्वेक्षण के पुरातत्वविद एस. आर. राव ने 1954 में लोथल खोजा और अगले कुछ सालों तक वहाँ खुदाई का नेतृत्व किया।"
+      },
+      "sourceIds": [
+        "s2"
+      ]
+    },
+    {
+      "heading": {
+        "en": "A Harappan town",
+        "hi": "हड़प्पा का एक नगर"
+      },
+      "body": {
+        "en": "Lothal belonged to the Harappan, or Indus Valley, civilisation, the same culture as Harappa and Mohenjo-daro. It was a small town, but an important one.",
+        "hi": "लोथल हड़प्पा यानी सिंधु घाटी सभ्यता का हिस्सा था, उसी संस्कृति का जिसके नगर हड़प्पा और मोहनजोदड़ो थे। यह छोटा नगर था, पर अहम था।"
+      },
+      "sourceIds": [
+        "s1"
+      ]
+    },
+    {
+      "heading": {
+        "en": "The great basin",
+        "hi": "विशाल बेसिन"
+      },
+      "body": {
+        "en": "On the town's east side is a large brick-lined basin. Rao identified it as a dockyard connected by channels to a river, which would make it one of the oldest known docks in the world.",
+        "hi": "नगर के पूर्वी हिस्से में ईंटों से बना एक बड़ा बेसिन है। राव ने इसे नदी से नहरों द्वारा जुड़ी गोदी (डॉकयार्ड) माना, जिससे यह दुनिया की सबसे पुरानी ज्ञात गोदियों में से एक बनती है।"
+      },
+      "sourceIds": [
+        "s2"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Dock or water tank?",
+        "hi": "गोदी या पानी का टैंक?"
+      },
+      "body": {
+        "en": "Not every archaeologist agrees. Some argue the basin was a reservoir for fresh water. The dockyard reading is the most common one, but it is still debated.",
+        "hi": "हर पुरातत्वविद इससे सहमत नहीं है। कुछ का कहना है कि यह मीठे पानी का जलाशय था। गोदी वाली व्याख्या सबसे आम है, लेकिन इस पर अब भी बहस है।"
+      },
+      "sourceIds": [
+        "s2"
+      ]
+    },
+    {
+      "heading": {
+        "en": "A bead factory",
+        "hi": "मनकों का कारख़ाना"
+      },
+      "body": {
+        "en": "Lothal had workshops for beads made of carnelian and other stones, and for shell and copper work. Its goods travelled far along Harappan trade routes.",
+        "hi": "लोथल में कार्नेलियन और दूसरे पत्थरों के मनके बनाने की कार्यशालाएँ थीं, साथ ही शंख और ताँबे का काम भी होता था। यहाँ का माल हड़प्पा के व्यापार मार्गों से दूर-दूर तक जाता था।"
+      },
+      "sourceIds": [
+        "s2"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Drains and planning",
+        "hi": "नालियाँ और योजना"
+      },
+      "body": {
+        "en": "Like other Harappan towns, Lothal had a planned layout, brick houses, and covered drains. Harappan cities also used standardised weights.",
+        "hi": "दूसरे हड़प्पा नगरों की तरह लोथल में भी योजनाबद्ध बसावट, ईंटों के घर और ढकी हुई नालियाँ थीं। हड़प्पा के नगरों में मानक बाट (वज़न) भी इस्तेमाल होते थे।"
+      },
+      "sourceIds": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "heading": {
+        "en": "A script nobody can read",
+        "hi": "एक लिपि जिसे कोई नहीं पढ़ पाया"
+      },
+      "body": {
+        "en": "Seals from Lothal carry Indus script. Despite many attempts, nobody has convincingly deciphered it, so we still cannot read what the people of Lothal wrote.",
+        "hi": "लोथल की मुहरों पर सिंधु लिपि है। कई कोशिशों के बावजूद इसे अब तक कोई पक्के तौर पर नहीं पढ़ पाया, इसलिए हम आज भी नहीं जानते कि लोथल के लोगों ने क्या लिखा।"
+      },
+      "sourceIds": [
+        "s2",
+        "s3"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "In which state is Lothal?",
+        "hi": "लोथल किस राज्य में है?"
+      },
+      "options": [
+        {
+          "en": "Rajasthan",
+          "hi": "राजस्थान"
+        },
+        {
+          "en": "Gujarat",
+          "hi": "गुजरात"
+        },
+        {
+          "en": "Haryana",
+          "hi": "हरियाणा"
+        }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "en": "Lothal is in Ahmedabad district, Gujarat.",
+        "hi": "लोथल गुजरात के अहमदाबाद ज़िले में है।"
+      }
+    },
+    {
+      "question": {
+        "en": "Who found Lothal in 1954?",
+        "hi": "1954 में लोथल किसने खोजा?"
+      },
+      "options": [
+        {
+          "en": "S. R. Rao",
+          "hi": "एस. आर. राव"
+        },
+        {
+          "en": "R. D. Banerji",
+          "hi": "आर. डी. बनर्जी"
+        },
+        {
+          "en": "John Marshall",
+          "hi": "जॉन मार्शल"
+        }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "en": "S. R. Rao of the ASI found and excavated Lothal.",
+        "hi": "भारतीय पुरातत्व सर्वेक्षण के एस. आर. राव ने लोथल खोजा और खुदाई की।"
+      }
+    },
+    {
+      "question": {
+        "en": "What do some archaeologists think the big basin really was?",
+        "hi": "कुछ पुरातत्वविद बड़े बेसिन को असल में क्या मानते हैं?"
+      },
+      "options": [
+        {
+          "en": "A swimming pool",
+          "hi": "तरणताल"
+        },
+        {
+          "en": "A grain store",
+          "hi": "अनाज भंडार"
+        },
+        {
+          "en": "A fresh-water reservoir",
+          "hi": "मीठे पानी का जलाशय"
+        }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "en": "The dockyard reading is common, but some argue it stored fresh water.",
+        "hi": "गोदी वाली व्याख्या आम है, पर कुछ मानते हैं कि इसमें मीठा पानी जमा होता था।"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Lothal",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/place/Lothal",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s2",
+      "title": "Lothal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lothal",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s3",
+      "title": "Indus civilization",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/topic/Indus-civilization",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "factCheck": {
+    "status": "passed",
+    "checkedOn": "2026-12-18",
+    "method": "Every claim in the English cards, quiz and Short checked against the cited source pages by an independent reviewer (live fetch; Wayback snapshot where Britannica/UNESCO block bots), plus wrong quiz options and Hindi meaning parity. Fixes applied, then re-validated with `pnpm check`.",
+    "notes": [
+      "Britannica page is an index entry; detailed claims cited to Wikipedia only.",
+      "Date range aligned to source: c. 2300-1900 BCE.",
+      "Dockyard vs reservoir debate stated explicitly."
+    ]
+  },
+  "short": {
+    "title": {
+      "en": "A 4,000-year-old port in Gujarat",
+      "hi": "गुजरात का 4,000 साल पुराना बंदरगाह"
+    },
+    "beats": [
+      {
+        "say": {
+          "en": "Over four thousand years ago, a small town in Gujarat was trading across the region.",
+          "hi": "चार हज़ार साल से भी पहले, गुजरात का एक छोटा नगर दूर-दूर तक व्यापार कर रहा था।"
+        },
+        "caption": {
+          "en": "Lothal, c. 2300-1900 BCE",
+          "hi": "लोथल, लगभग 2300-1900 ई.पू."
+        }
+      },
+      {
+        "say": {
+          "en": "It was Lothal, part of the Harappan civilisation, found in 1954 by S. R. Rao.",
+          "hi": "ये था लोथल, हड़प्पा सभ्यता का नगर, जिसे 1954 में एस. आर. राव ने खोजा।"
+        },
+        "caption": {
+          "en": "Found 1954 by S. R. Rao",
+          "hi": "1954 में एस. आर. राव की खोज"
+        }
+      },
+      {
+        "say": {
+          "en": "Its biggest feature is a huge brick basin. Rao called it a dockyard, one of the oldest in the world.",
+          "hi": "इसकी सबसे बड़ी चीज़ है ईंटों का विशाल बेसिन। राव ने इसे गोदी कहा, दुनिया की सबसे पुरानी में से एक।"
+        },
+        "caption": {
+          "en": "A dockyard?",
+          "hi": "एक गोदी?"
+        }
+      },
+      {
+        "say": {
+          "en": "Some archaeologists disagree. They think it was a fresh water tank. The debate is still open.",
+          "hi": "कुछ पुरातत्वविद सहमत नहीं हैं। वे इसे मीठे पानी का टैंक मानते हैं। बहस अब भी जारी है।"
+        },
+        "caption": {
+          "en": "Or a water tank? Still debated",
+          "hi": "या पानी का टैंक? बहस जारी"
+        }
+      },
+      {
+        "say": {
+          "en": "Either way, Lothal made beads, worked shell and copper, and had covered drains.",
+          "hi": "जो भी हो, लोथल में मनके बनते थे, शंख और ताँबे का काम होता था, और ढकी नालियाँ थीं।"
+        },
+        "caption": {
+          "en": "Beads, copper, covered drains",
+          "hi": "मनके, ताँबा, ढकी नालियाँ"
+        }
+      },
+      {
+        "say": {
+          "en": "And its seals carry a script that nobody has been able to read.",
+          "hi": "और इसकी मुहरों पर ऐसी लिपि है जिसे आज तक कोई नहीं पढ़ पाया।"
+        },
+        "caption": {
+          "en": "Indus script: still unread",
+          "hi": "सिंधु लिपि: अब तक अनपढ़ी"
+        }
+      }
+    ],
+    "question": {
+      "en": "Dockyard or water tank? Pick a side in the comments.",
+      "hi": "गोदी या पानी का टैंक? कमेंट में अपना जवाब लिखिए।"
+    }
+  }
+}
