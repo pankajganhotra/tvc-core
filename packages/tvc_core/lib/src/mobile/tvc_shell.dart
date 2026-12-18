@@ -190,3 +190,26 @@ class TvcBottomActionBar extends StatelessWidget {
     );
   }
 }
+
+/// A screen whose content fills the height with the main action pinned low (use [Spacer]s in
+/// [child]'s Column), and that scrolls instead of overflowing when text is large or the phone is
+/// short. Game menus, onboarding-like screens, confirmations.
+class TvcFillScroll extends StatelessWidget {
+  const TvcFillScroll({super.key, required this.child, this.padding = EdgeInsets.zero});
+
+  /// Usually a Column. Must not contain lazy scrollables (ListView/GridView): they have no
+  /// intrinsic height.
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, c) => SingleChildScrollView(
+          padding: padding,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: c.maxHeight - padding.vertical),
+            child: IntrinsicHeight(child: child),
+          ),
+        ),
+      );
+}

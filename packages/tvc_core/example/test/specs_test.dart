@@ -1,0 +1,78 @@
+import 'dart:math' as math;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tvc_core/testing.dart';
+import 'package:tvc_core_gallery/main.dart';
+import 'package:tvc_core_gallery/palettes.dart';
+import 'package:tvc_core_gallery/specs/specs.dart';
+
+double _lum(Color c) {
+  double lin(double v) => v <= 0.03928 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+  return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+}
+
+double contrast(Color a, Color b) {
+  final la = _lum(a), lb = _lum(b);
+  return (la > lb ? la + 0.05 : lb + 0.05) / (la > lb ? lb + 0.05 : la + 0.05);
+}
+
+void main() {
+  group('palettes meet WCAG AA', () {
+    for (final app in AppPalettes.all) {
+      for (final p in [app.light, app.dark]) {
+        test('${app.name} ${p.brightness.name}', () {
+          final pairs = {
+            'onSurface/surface': (p.onSurface, p.surface),
+            'onSurfaceVariant/surface': (p.onSurfaceVariant, p.surface),
+            'onSurfaceVariant/card': (p.onSurfaceVariant, p.surfaceContainerLow),
+            'onPrimary/primary': (p.onPrimary, p.primary),
+            'onPrimaryContainer/primaryContainer': (p.onPrimaryContainer, p.primaryContainer),
+            'onSecondaryContainer/secondaryContainer': (p.onSecondaryContainer, p.secondaryContainer),
+            'primary/surface (text buttons)': (p.primary, p.surface),
+            'secondary/card (owe amounts)': (p.secondary, p.surfaceContainerLow),
+            'positive/card (owed amounts)': (p.positive, p.surfaceContainerLow),
+            'onError/error': (p.onError, p.error),
+          };
+          for (final e in pairs.entries) {
+            expect(contrast(e.value.$1, e.value.$2), greaterThanOrEqualTo(4.5), reason: e.key);
+          }
+        });
+      }
+    }
+  });
+
+  for (final spec in AppSpec.all) {
+    for (final dark in [false, true]) {
+      if (spec.palettes.light == spec.palettes.dark && !dark) continue; // dark-only games
+      final mode = dark ? 'dark' : 'light';
+      testWidgets('${spec.slug} after $mode', (t) async {
+        await pumpThemed(t, Builder(builder: spec.builder),
+            palette: dark ? spec.palettes.dark : spec.palettes.light, scaffold: false);
+        expect(t.takeException(), isNull);
+        await expectLater(find.byType(MaterialApp), matchesGoldenFile('specs/${spec.slug}_after_$mode.png'));
+      });
+    }
+    testWidgets('${spec.slug} reflows at 200% text', (t) async {
+      await pumpThemed(t, Builder(builder: spec.builder),
+          palette: spec.darkFirst ? spec.palettes.dark : spec.palettes.light, scaffold: false, textScale: 2);
+      expect(t.takeException(), isNull);
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('specs/${spec.slug}_after_text200.png'));
+    });
+  }
+
+  testWidgets('gallery opens every tab', (t) async {
+    await loadTvcFonts();
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(const GalleryApp());
+    await t.pumpAndSettle();
+    for (final tab in ['States', 'Apps', 'Theme', 'Widgets']) {
+      await t.tap(find.text(tab).last);
+      await t.pump(const Duration(milliseconds: 400));
+    }
+    expect(find.text('Primary'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+}

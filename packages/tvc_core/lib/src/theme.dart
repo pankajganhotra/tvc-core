@@ -37,6 +37,7 @@ ThemeData tvcTheme(TvcPalette palette, {TvcTokens? tokens, String? displayFamily
     dialogTheme: TvcComponentThemes.dialog(palette, k, text),
     snackBarTheme: TvcComponentThemes.snackBar(palette, k, text),
     listTileTheme: TvcComponentThemes.listTile(palette, k, text),
+    floatingActionButtonTheme: TvcComponentThemes.fab(palette, text),
     pageTransitionsTheme: TvcMotion.pageTransitions,
     materialTapTargetSize: MaterialTapTargetSize.padded,
     extensions: [k, TvcComponentThemes.woltSheet(palette, k)],

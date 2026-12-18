@@ -47,6 +47,9 @@ class TvcListRow extends StatelessWidget {
     final k = context.tvc;
     final s = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
+    // At large text sizes (about 150% and up) a wide trailing widget (status chip, amount)
+    // moves under the title instead of squeezing it: the row reflows rather than clipping.
+    final stacked = trailing != null && MediaQuery.textScalerOf(context).scale(16) >= 24 && trailing is! Icon;
     Widget row = ConstrainedBox(
       constraints: BoxConstraints(minHeight: subtitle == null ? TvcMobile.rowHeight : TvcMobile.rowHeightTwoLine),
       child: Padding(
@@ -63,9 +66,10 @@ class TvcListRow extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(subtitle!, style: text.bodyMedium?.copyWith(color: s.onSurfaceVariant)),
               ],
+              if (stacked) ...[SizedBox(height: k.sm), trailing!],
             ]),
           ),
-          if (trailing != null) ...[SizedBox(width: k.md), trailing!],
+          if (trailing != null && !stacked) ...[SizedBox(width: k.md), trailing!],
         ]),
       ),
     );

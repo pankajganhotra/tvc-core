@@ -127,4 +127,16 @@ abstract final class TvcComponentThemes {
         subtitleTextStyle: t.bodyMedium?.copyWith(color: p.onSurfaceVariant),
         iconColor: p.onSurfaceVariant,
       );
+
+  static FloatingActionButtonThemeData fab(TvcPalette p, TextTheme t) => FloatingActionButtonThemeData(
+        backgroundColor: p.primary,
+        foregroundColor: p.onPrimary,
+        elevation: 2,
+        highlightElevation: 4,
+        shape: const StadiumBorder(),
+        extendedTextStyle: t.labelLarge,
+        extendedPadding: const EdgeInsets.symmetric(horizontal: 20),
+        sizeConstraints: const BoxConstraints.tightFor(width: 56, height: 56),
+        extendedSizeConstraints: const BoxConstraints(minHeight: 56, minWidth: 80),
+      );
 }
