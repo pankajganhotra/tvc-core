@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T09:55:57+00:00",
+  "fetchedAt": "2026-12-19T09:31:04+00:00",
   "errors": [],
   "reviews": {
     "count": 0,
@@ -9,6 +9,6 @@
   "vitals": {
     "crashRate": null,
     "anrRate": null,
-    "window": "2026-11-19..2026-12-17"
+    "window": "2026-11-20..2026-12-18"
   }
 }
