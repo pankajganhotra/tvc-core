@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "id": "aryabhata",
+  "series": "itihaas",
+  "title": {
+    "en": "Aryabhata and the spinning Earth",
+    "hi": "आर्यभट और घूमती पृथ्वी"
+  },
+  "hook": {
+    "en": "At 23, he wrote that the Earth spins and the stars only seem to move.",
+    "hi": "23 साल की उम्र में उन्होंने लिखा कि पृथ्वी घूमती है और तारे सिर्फ़ चलते हुए दिखते हैं।"
+  },
+  "era": {
+    "en": "Gupta period",
+    "hi": "गुप्त काल"
+  },
+  "when": {
+    "sortYear": 499,
+    "label": {
+      "en": "499 CE",
+      "hi": "499 ईस्वी"
+    }
+  },
+  "place": {
+    "en": "Kusumapura (Pataliputra), Bihar",
+    "hi": "कुसुमपुर (पाटलिपुत्र), बिहार"
+  },
+  "tags": [
+    "science",
+    "mathematics",
+    "astronomy",
+    "gupta",
+    "ancient"
+  ],
+  "cards": [
+    {
+      "heading": {
+        "en": "A book at 23",
+        "hi": "23 साल में एक ग्रंथ"
+      },
+      "body": {
+        "en": "Aryabhata wrote his book, the Aryabhatiya, in 499 CE. A verse in it says he was 23 at the time, so he was probably born in 476 CE.",
+        "hi": "आर्यभट ने अपना ग्रंथ 'आर्यभटीय' 499 ईस्वी में लिखा। उसके एक श्लोक में लिखा है कि तब उनकी उम्र 23 साल थी, यानी उनका जन्म शायद 476 ईस्वी में हुआ।"
+      },
+      "sourceIds": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Kusumapura",
+        "hi": "कुसुमपुर"
+      },
+      "body": {
+        "en": "He worked at Kusumapura, usually identified with Pataliputra (today's Patna). Where he was born is not certain.",
+        "hi": "उन्होंने कुसुमपुर में काम किया, जिसे आमतौर पर पाटलिपुत्र (आज का पटना) माना जाता है। उनका जन्म कहाँ हुआ, यह पक्का नहीं है।"
+      },
+      "sourceIds": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Maths in verse",
+        "hi": "श्लोकों में गणित"
+      },
+      "body": {
+        "en": "The Aryabhatiya is short: about 120 Sanskrit verses in four parts, covering arithmetic, algebra, trigonometry, time-reckoning and the sphere of the sky.",
+        "hi": "आर्यभटीय छोटा ग्रंथ है: चार भागों में लगभग 120 संस्कृत श्लोक, जिनमें अंकगणित, बीजगणित, त्रिकोणमिति, काल-गणना और आकाश-गोल की बातें हैं।"
+      },
+      "sourceIds": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "heading": {
+        "en": "Pi, almost",
+        "hi": "पाई, लगभग"
+      },
+      "body": {
+        "en": "He gave a rule that works out to pi ≈ 3.1416, and he called it an approximate value. That is correct to four decimal places.",
+        "hi": "उन्होंने एक नियम दिया जिससे पाई ≈ 3.1416 निकलता है, और उन्होंने इसे 'आसन्न' यानी लगभग मान कहा। यह दशमलव के चार अंकों तक सही है।"
+      },
+      "sourceIds": [
+        "s2",
+        "s1"
+      ]
+    },
+    {
+      "heading": {
+        "en": "The Earth turns",
+        "hi": "पृथ्वी घूमती है"
+      },
+      "body": {
+        "en": "Aryabhata said the Earth rotates on its axis. Like a man in a boat who sees the shore moving backwards, he wrote, we see the fixed stars moving west.",
+        "hi": "आर्यभट ने कहा कि पृथ्वी अपनी धुरी पर घूमती है। उन्होंने लिखा, जैसे नाव में बैठे आदमी को किनारा पीछे जाता दिखता है, वैसे ही हमें स्थिर तारे पश्चिम की ओर जाते दिखते हैं।"
+      },
+      "sourceIds": [
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "heading": {
+        "en": "No demon eats the Moon",
+        "hi": "चाँद को कोई राक्षस नहीं खाता"
+      },
+      "body": {
+        "en": "He explained eclipses with shadows: a lunar eclipse happens when the Moon enters the Earth's shadow, and a solar eclipse when the Moon blocks the Sun.",
+        "hi": "उन्होंने ग्रहण को छाया से समझाया: चंद्र ग्रहण तब होता है जब चाँद पृथ्वी की छाया में आता है, और सूर्य ग्रहण तब जब चाँद सूरज को ढक लेता है।"
+      },
+      "sourceIds": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "heading": {
+        "en": "India's first satellite",
+        "hi": "भारत का पहला उपग्रह"
+      },
+      "body": {
+        "en": "In 1975 India named its first satellite Aryabhata. It was launched on 19 April 1975 from the Soviet Union.",
+        "hi": "1975 में भारत ने अपने पहले उपग्रह का नाम आर्यभट रखा। इसे 19 अप्रैल 1975 को सोवियत संघ से छोड़ा गया।"
+      },
+      "sourceIds": [
+        "s3"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": {
+        "en": "In which year was the Aryabhatiya written?",
+        "hi": "आर्यभटीय किस साल लिखा गया?"
+      },
+      "options": [
+        {
+          "en": "499 CE",
+          "hi": "499 ईस्वी"
+        },
+        {
+          "en": "628 CE",
+          "hi": "628 ईस्वी"
+        },
+        {
+          "en": "1150 CE",
+          "hi": "1150 ईस्वी"
+        }
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "en": "499 CE. (628 CE is Brahmagupta's book, 1150 is Bhaskara II.)",
+        "hi": "499 ईस्वी। (628 ईस्वी ब्रह्मगुप्त का ग्रंथ है, 1150 भास्कर द्वितीय का।)"
+      }
+    },
+    {
+      "question": {
+        "en": "What value of pi did Aryabhata give?",
+        "hi": "आर्यभट ने पाई का कौन-सा मान दिया?"
+      },
+      "options": [
+        {
+          "en": "3",
+          "hi": "3"
+        },
+        {
+          "en": "3.1416",
+          "hi": "3.1416"
+        },
+        {
+          "en": "22/7 exactly",
+          "hi": "ठीक 22/7"
+        }
+      ],
+      "answerIndex": 1,
+      "explain": {
+        "en": "His rule gives 62,832 ÷ 20,000 = 3.1416, which he called approximate.",
+        "hi": "उनके नियम से 62,832 ÷ 20,000 = 3.1416 आता है, जिसे उन्होंने लगभग मान कहा।"
+      }
+    },
+    {
+      "question": {
+        "en": "How did he explain the stars moving across the sky?",
+        "hi": "उन्होंने आकाश में तारों के चलने को कैसे समझाया?"
+      },
+      "options": [
+        {
+          "en": "The sky turns around the Earth",
+          "hi": "आकाश पृथ्वी के चारों ओर घूमता है"
+        },
+        {
+          "en": "Winds push the stars",
+          "hi": "हवाएँ तारों को धकेलती हैं"
+        },
+        {
+          "en": "The Earth rotates on its axis",
+          "hi": "पृथ्वी अपनी धुरी पर घूमती है"
+        }
+      ],
+      "answerIndex": 2,
+      "explain": {
+        "en": "He compared it to the shore seeming to move for someone in a boat.",
+        "hi": "उन्होंने इसकी तुलना नाव में बैठे आदमी को किनारा चलता दिखने से की।"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Aryabhata I (biography)",
+      "publisher": "MacTutor History of Mathematics, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s2",
+      "title": "Aryabhata",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/biography/Aryabhata-I",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s3",
+      "title": "Aryabhata (satellite)",
+      "publisher": "ISRO",
+      "url": "https://www.isro.gov.in/aryabhata_1.html",
+      "accessed": "2026-12-18"
+    },
+    {
+      "id": "s4",
+      "title": "Aryabhatiya",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aryabhatiya",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "factCheck": {
+    "status": "passed",
+    "checkedOn": "2026-12-18",
+    "method": "Every claim in the English cards, quiz and Short checked against the cited source pages by an independent reviewer (live fetch; Wayback snapshot where Britannica/UNESCO block bots), plus wrong quiz options and Hindi meaning parity. Fixes applied, then re-validated with `pnpm check`.",
+    "notes": [
+      "ISRO URL was dead; replaced.",
+      "'Fourteen and a half centuries' was wrong (1975-499=1476); now 'nearly fifteen centuries'.",
+      "Boat analogy cited to the Aryabhatiya article (Golapada 9).",
+      "Kusumapura only probably Pataliputra: Short says 'near Pataliputra'. MacTutor counts 118 verses: 'about 120' kept."
+    ]
+  },
+  "short": {
+    "title": {
+      "en": "He said the Earth spins, in 499 CE",
+      "hi": "499 ईस्वी में कहा: पृथ्वी घूमती है"
+    },
+    "beats": [
+      {
+        "say": {
+          "en": "In 499 CE, a 23-year-old in Kusumapura, near Pataliputra, finished a book of about 120 verses.",
+          "hi": "499 ईस्वी में, पाटलिपुत्र के पास कुसुमपुर में, एक 23 साल के युवक ने लगभग 120 श्लोकों का ग्रंथ पूरा किया।"
+        },
+        "caption": {
+          "en": "499 CE · Aryabhatiya",
+          "hi": "499 ईस्वी · आर्यभटीय"
+        }
+      },
+      {
+        "say": {
+          "en": "His name was Aryabhata.",
+          "hi": "उनका नाम था आर्यभट।"
+        },
+        "caption": {
+          "en": "Aryabhata, age 23",
+          "hi": "आर्यभट, उम्र 23"
+        }
+      },
+      {
+        "say": {
+          "en": "He gave pi as 3.1416, and honestly called it approximate.",
+          "hi": "उन्होंने पाई का मान 3.1416 दिया, और ईमानदारी से इसे लगभग मान कहा।"
+        },
+        "caption": {
+          "en": "π ≈ 3.1416",
+          "hi": "π ≈ 3.1416"
+        }
+      },
+      {
+        "say": {
+          "en": "He said the Earth spins. The stars only seem to move, like the shore seen from a boat.",
+          "hi": "उन्होंने कहा पृथ्वी घूमती है। तारे सिर्फ़ चलते दिखते हैं, जैसे नाव से किनारा।"
+        },
+        "caption": {
+          "en": "The Earth rotates",
+          "hi": "पृथ्वी घूमती है"
+        }
+      },
+      {
+        "say": {
+          "en": "He explained eclipses with shadows, not demons. The Earth's shadow falls on the Moon.",
+          "hi": "उन्होंने ग्रहण को छाया से समझाया, राक्षस से नहीं। पृथ्वी की छाया चाँद पर पड़ती है।"
+        },
+        "caption": {
+          "en": "Eclipses = shadows",
+          "hi": "ग्रहण = छाया"
+        }
+      },
+      {
+        "say": {
+          "en": "Nearly fifteen centuries later, India named its first satellite after him.",
+          "hi": "लगभग पंद्रह सौ साल बाद, भारत ने अपने पहले उपग्रह का नाम उनके नाम पर रखा।"
+        },
+        "caption": {
+          "en": "1975: satellite 'Aryabhata'",
+          "hi": "1975: उपग्रह 'आर्यभट'"
+        }
+      }
+    ],
+    "question": {
+      "en": "What were you doing at 23? Be honest in the comments.",
+      "hi": "23 साल की उम्र में आप क्या कर रहे थे? कमेंट में सच बताइए।"
+    }
+  }
+}

@@ -6,7 +6,7 @@
   "author": "TVC - TheVibeCoder <support@thevibecoder.co.in> (https://www.thevibecoder.co.in)",
   "engines": { "node": ">=22" },
   "scripts": {
-    "check": "tsx scripts/validate.ts",
+    "check": "tsx scripts/validate.ts && tsx --test lib/lessons.test.ts",
     "tvc": "python3 tools/tvc.py"
   },
   "dependencies": { "zod": "^4.6.7" },
