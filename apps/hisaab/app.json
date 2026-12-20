@@ -1,0 +1,58 @@
+{
+  "slug": "hisaab",
+  "name": "Hisaab",
+  "packageName": "in.co.thevibecoder.hisaab",
+  "status": "development",
+  "tagline": "AI budget tracker: salary, EMIs, RDs and a safe-to-spend number every day",
+  "description": "Hisaab plans each pay cycle: income, EMIs, RDs, SIPs, insurance and yearly costs come out first, then it shows how much is safe to spend today. Log expenses by voice or tap.",
+  "category": "Finance",
+  "platforms": [
+    "android"
+  ],
+  "repo": "https://github.com/pankajganhotra/hisaab.git",
+  "privacy": {
+    "accounts": false,
+    "ads": false,
+    "analytics": false,
+    "crashReporting": false,
+    "purchases": true,
+    "childDirected": false,
+    "dataCollected": [
+      {
+        "type": "Financial info you enter (income, expenses, loans)",
+        "purpose": "App functionality, stored encrypted on your phone",
+        "shared": false,
+        "optional": false
+      },
+      {
+        "type": "Voice log text",
+        "purpose": "Turned into an expense entry by AI; not stored by us",
+        "shared": false,
+        "optional": true
+      }
+    ],
+    "thirdParties": [
+      "google-play-billing",
+      "firebase-ai-logic"
+    ],
+    "extra": ""
+  },
+  "appLinks": false,
+  "web": {
+    "subdomain": false,
+    "vercelProject": "",
+    "url": ""
+  },
+  "kpiTargets": {
+    "rating": 4.3,
+    "crashRate": 0.0109,
+    "anrRate": 0.0047
+  },
+  "localPath": "/home/user/Projects/hisaab",
+  "signing": {
+    "uploadKeySha1": "A2:AD:B4:9C:C9:C0:60:A8:03:EE:27:26:F4:13:02:22:93:2E:A9:20",
+    "uploadKeySha256": "F0:22:A1:42:04:85:4B:7C:ED:9C:5A:F2:FC:33:27:42:1D:97:06:02:B0:45:07:30:10:85:9D:3A:90:A0:7D:5D",
+    "keyAlias": "upload",
+    "createdAt": "2026-12-20"
+  }
+}
