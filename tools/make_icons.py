@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw
 S = 1024  # draw size; downsampled for anti-aliasing
 STYLES = {
     "platewise": {"c1": (46, 160, 110), "c2": (22, 101, 72), "glyph": "plate"},
+    "hisaab": {"c1": (46, 98, 232), "c2": (22, 52, 160), "glyph": "rupee"},
     "lifafa": {"c1": (226, 83, 61), "c2": (164, 30, 58), "glyph": "envelope"},
 }
 
@@ -51,6 +52,12 @@ def glyph(kind, accent):
         r2 = S * 0.215
         d.ellipse([c - r2, c - r2, c + r2, c + r2], fill="white")
         leaf(g, c, c, S * 0.30, 45, accent)
+    elif kind == "rupee":
+        from PIL import ImageFont
+        r = S * 0.31
+        d.ellipse([c - r, c - r, c + r, c + r], outline="white", width=round(S * 0.045))
+        f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", round(S * 0.40))
+        d.text((c, c), "\u20b9", font=f, fill="white", anchor="mm")
     else:
         w, h = S * 0.56, S * 0.40
         x0, y0 = c - w / 2, c - h / 2 + S * 0.02
