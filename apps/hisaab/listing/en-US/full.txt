@@ -1,0 +1,18 @@
+Hisaab turns your salary into one number you can trust: how much is safe to spend today.
+
+PLAN THE MONTH, NOT JUST THE DAY
+Enter your monthly income, your fixed payments (EMIs, rent, RDs) and the amount you want to save. Hisaab takes those out first and shows what is left as your allowance for the pay cycle.
+
+A SAFE-TO-SPEND NUMBER EVERY DAY
+Your allowance is spread over the days left until your next payday, so you see what you can spend today without borrowing from tomorrow.
+
+BUILT AROUND THE INDIAN PAY CYCLE
+Set your payday (1 to 31) and the cycle follows it, not the calendar month. Amounts are in rupees with Indian digit grouping.
+
+SHORT THIS MONTH? IT TELLS YOU
+If fixed payments and savings are more than your income, Hisaab says you are short instead of showing a misleading number.
+
+PRIVATE BY DEFAULT
+No account, no ads, no analytics. What you type stays on your phone.
+
+This is the first release: the monthly plan and safe-to-spend screen. Expense logging, EMI and RD tracking and more are coming in updates.
