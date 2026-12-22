@@ -46,7 +46,9 @@
   "web": {
     "subdomain": false,
     "vercelProject": "",
-    "url": ""
+    "url": "",
+    "appProject": "kafila-run-web",
+    "appUrl": "https://app.kafila-run.thevibecoder.co.in"
   },
   "kpiTargets": {
     "rating": 4.3,
