@@ -1,0 +1,12 @@
+Pill puts a small live display around your phone's camera cutout.
+
+SEE IT WITHOUT OPENING ANYTHING
+When a payment notification arrives, the pill opens and shows the amount. When a cricket score arrives, it shows the score. A few seconds later it closes again.
+
+SIX THEMES
+Obsidian, Chai, Monsoon and Mint Glass are free. Gulal (Festival pack) and Neon Arcade (Arcade pack) are one-time purchases, or get everything with Pill Pro. No subscription.
+
+PRIVATE
+Pill needs permission to read notifications, because that is where payments and scores appear. Reading happens only on your phone. Nothing is stored or sent anywhere. No account, no ads.
+
+You also need to allow Pill to display over other apps, so it can draw around the camera. You can turn both permissions off at any time in Android settings.

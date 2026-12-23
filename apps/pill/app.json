@@ -1,0 +1,43 @@
+{
+  "slug": "pill",
+  "name": "Pill",
+  "packageName": "in.co.thevibecoder.pill",
+  "status": "development",
+  "tagline": "A live pill around your camera for payments and cricket scores",
+  "description": "Pill turns the camera cutout into a small live display. When a payment lands or a cricket score arrives as a notification, the pill opens for a few seconds and shows it. Six themes; everything is read on your phone.",
+  "category": "Personalization",
+  "platforms": [
+    "android"
+  ],
+  "repo": "https://github.com/pankajganhotra/pill-app.git",
+  "privacy": {
+    "accounts": false,
+    "ads": false,
+    "analytics": false,
+    "crashReporting": false,
+    "purchases": true,
+    "childDirected": false,
+    "dataCollected": [],
+    "thirdParties": [
+      "google-play-billing"
+    ],
+    "extra": "Pill reads the title and text of incoming notifications, with your permission, to find payment amounts and cricket scores. This happens only on your phone. Notification content is not stored or sent anywhere. You can turn access off at any time in Android settings under Notification access."
+  },
+  "signing": {
+    "uploadKeySha1": "20:D3:5A:AD:22:9C:35:4C:16:F1:F2:BA:4E:EE:EE:90:CA:A4:0D:BE",
+    "uploadKeySha256": "DB:14:8C:AE:67:AA:17:B2:86:74:DB:78:9A:4A:28:A5:77:B2:27:DA:FC:DC:1C:9E:55:3A:26:9A:65:61:85:DA",
+    "keyAlias": "upload",
+    "createdAt": "2026-12-23"
+  },
+  "appLinks": false,
+  "web": {
+    "subdomain": false,
+    "vercelProject": "",
+    "url": ""
+  },
+  "kpiTargets": {
+    "rating": 4.3,
+    "crashRate": 0.0109,
+    "anrRate": 0.0047
+  }
+}
