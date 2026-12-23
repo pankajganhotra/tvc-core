@@ -2,7 +2,7 @@
   "slug": "hisaab",
   "name": "Hisaab",
   "packageName": "in.co.thevibecoder.hisaab",
-  "status": "development",
+  "status": "internal",
   "tagline": "AI budget tracker: salary, EMIs, RDs and a safe-to-spend number every day",
   "description": "Hisaab plans each pay cycle: income, EMIs, RDs, SIPs, insurance and yearly costs come out first, then it shows how much is safe to spend today. Log expenses by voice or tap.",
   "category": "Finance",

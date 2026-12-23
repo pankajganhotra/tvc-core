@@ -1,0 +1,65 @@
+{
+  "slug": "crumble-cup",
+  "name": "Crumble Cup",
+  "packageName": "in.co.thevibecoder.crumblecup",
+  "status": "internal",
+  "tagline": "Slide the cup with your thumb and catch every falling sweet.",
+  "description": "Cookies are falling and you have one cup of coffee. Slide it with your thumb and catch every one.\n\nEight catches in a row raise your multiplier, up to five times the points. Gold cookies are worth five normal ones, and missing one costs nothing. Miss three of the others and the run is over. The longer you last, the faster they fall.\n\nHOW IT PLAYS\n• One thumb, one hand, no buttons to learn\n• A quick run fits in a coffee break\n• Every catch splashes, and the sound climbs as your streak grows\n• Pause any time, and switch off sound or vibration in settings\n• Works offline\n\nMAKE THE COUNTER YOURS\nEarn coins by playing and spend them on cups, sweets and rooms. Pour your coffee into a clay kulhad or a jade crackle cup, swap the cookies for macarons, and move the counter to a sea window or a snow day.\n\nSome items are sold for real money instead: the cutting glass, chintz and copper cups, doughnuts, a full set of mithai, a pond garden and a city skyline. Each has one clear price and you see it on your own counter before you buy. They only change how the game looks. Nothing you can buy makes the game easier.\n\nYOUR PROFILE\nPick a name and a picture, and keep track of your best score, longest streak and collection. It all stays on your phone, with no account to make.\n\nADS AND PURCHASES\nCrumble Cup is free and shows an ad between some runs, never while you are playing. You can choose to watch an ad for coins or one more life. A one-time purchase removes the ads between runs. Purchases can be restored on a new phone with the same Google account.",
+  "category": "Game",
+  "platforms": [
+    "android"
+  ],
+  "repo": "https://github.com/pankajganhotra/crumble-cup.git",
+  "privacy": {
+    "accounts": false,
+    "ads": true,
+    "analytics": false,
+    "crashReporting": false,
+    "purchases": true,
+    "childDirected": false,
+    "dataCollected": [
+      {
+        "type": "Advertising ID",
+        "purpose": "Ads (Google AdMob)",
+        "shared": true,
+        "optional": false
+      },
+      {
+        "type": "Approximate location (from IP)",
+        "purpose": "Ads (Google AdMob)",
+        "shared": true,
+        "optional": false
+      },
+      {
+        "type": "App interactions and diagnostics",
+        "purpose": "Ad delivery and measurement (Google AdMob SDK)",
+        "shared": true,
+        "optional": false
+      }
+    ],
+    "thirdParties": [
+      "admob",
+      "google-play-billing"
+    ],
+    "extra": ""
+  },
+  "signing": {
+    "uploadKeySha1": "57:0C:63:40:CB:36:94:30:84:0B:A5:06:07:45:58:65:B5:83:CE:62",
+    "uploadKeySha256": "98:53:07:55:DE:D0:64:8B:CC:1A:9F:6B:02:70:50:6D:CF:D2:54:09:49:07:C7:35:5D:CF:97:99:9B:F7:38:D7",
+    "keyAlias": "upload",
+    "createdAt": "2026-12-23"
+  },
+  "appLinks": false,
+  "web": {
+    "subdomain": false,
+    "vercelProject": "",
+    "url": "",
+    "appProject": "",
+    "appUrl": ""
+  },
+  "kpiTargets": {
+    "rating": 4.3,
+    "crashRate": 0.0109,
+    "anrRate": 0.0047
+  }
+}
