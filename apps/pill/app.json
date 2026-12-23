@@ -2,7 +2,7 @@
   "slug": "pill",
   "name": "Pill",
   "packageName": "in.co.thevibecoder.pill",
-  "status": "development",
+  "status": "internal",
   "tagline": "A live pill around your camera for payments and cricket scores",
   "description": "Pill turns the camera cutout into a small live display. When a payment lands or a cricket score arrives as a notification, the pill opens for a few seconds and shows it. Six themes; everything is read on your phone.",
   "category": "Personalization",
