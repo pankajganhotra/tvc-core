@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkLesson, loadLessons } from "./lessons";
 
-const t = (en: string, hi = "पाठ") => ({ en, hi });
+const t = (en: string) => ({ en });
 const valid = () => ({
   schemaVersion: 1,
   id: "demo",
-  series: "itihaas",
+  series: "history-in-60-seconds",
   title: t("Demo"),
   hook: t("Hook"),
   era: t("Era"),
@@ -25,7 +25,7 @@ const valid = () => ({
 
 test("a valid lesson has no problems", () => assert.deepEqual(checkLesson(valid(), "demo"), []));
 
-test("rejects fewer than 2 sources, unknown source refs and Latin-only Hindi", () => {
+test("rejects fewer than 2 sources, unknown source refs and Hindi text", () => {
   const l = valid();
   l.sources = [l.sources[0]];
   l.cards[0].sourceIds = ["s9"];
@@ -34,8 +34,8 @@ test("rejects fewer than 2 sources, unknown source refs and Latin-only Hindi", (
   m.cards[0].sourceIds = ["s9"];
   assert.ok(checkLesson(m).includes("cards.0: unknown source s9"));
   const h = valid();
-  h.title.hi = "Ashoka";
-  assert.ok(checkLesson(h).some((e) => e.includes("Devanagari")));
+  (h.title as Record<string, string>).hi = "अशोक";
+  assert.ok(checkLesson(h).length > 0, "English only: a hi field is rejected");
 });
 
 test("rejects unfinished fact-check, wrong answer index, too many cards and a Short over 60 s", () => {
@@ -52,7 +52,7 @@ test("rejects unfinished fact-check, wrong answer index, too many cards and a Sh
   assert.ok(checkLesson(s).some((e) => e.startsWith("short.en")));
 });
 
-test("every committed Itihaas lesson passes", () => {
+test("every committed History in 60 Seconds lesson passes", () => {
   const lessons = loadLessons();
   assert.ok(lessons.length >= 10, `expected 10 lessons, found ${lessons.length}`);
   for (const { file, raw } of lessons) assert.deepEqual(checkLesson(raw, file.replace(/\.json$/, "")), [], file);

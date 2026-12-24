@@ -1,22 +1,17 @@
-// Lesson-engine contract v1 (Itihaas and later lesson apps). Mirrors content/itihaas/lesson.schema.json,
+// Lesson-engine contract v1 (History in 60 Seconds and later lesson apps; English only, owner 2026-12-24). Mirrors content/itihaas/lesson.schema.json,
 // plus the cross-field rules a JSON Schema can't express. `pnpm check` runs it over every lesson file.
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 
-// Hindi strings may hold digits and symbols (years, "3.1416") but never Latin letters.
-const LATIN = /[A-Za-z]/;
-const text = z.strictObject({
-  en: z.string().min(1),
-  hi: z.string().min(1).refine((s) => !LATIN.test(s), "hi must be Devanagari, no Latin letters"),
-});
+const text = z.strictObject({ en: z.string().min(1) });
 const sourceRef = z.string().regex(/^s[0-9]+$/);
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 export const lessonSchema = z.strictObject({
   schemaVersion: z.literal(1),
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-  series: z.literal("itihaas"),
+  series: z.literal("history-in-60-seconds"),
   title: text,
   hook: text,
   era: text,
@@ -82,7 +77,7 @@ export function checkLesson(raw: unknown, fileId?: string): string[] {
     if (q.answerIndex >= q.options.length) errs.push(`quiz.${i}: answerIndex out of range`);
   });
   if (l.factCheck.status !== "passed") errs.push(`factCheck.status is ${l.factCheck.status}`);
-  for (const lang of ["en", "hi"] as const) {
+  for (const lang of ["en"] as const) {
     const n = l.short.beats.reduce((a, b) => a + words(b.say[lang]), 0) + words(l.short.question[lang]);
     if (n > MAX_SHORT_WORDS) errs.push(`short.${lang}: ${n} spoken words, max ${MAX_SHORT_WORDS}`);
     l.short.beats.forEach((b, i) => {

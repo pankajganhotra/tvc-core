@@ -1,29 +1,24 @@
 {
   "schemaVersion": 1,
   "id": "rajendra-chola-navy",
-  "series": "itihaas",
+  "series": "history-in-60-seconds",
   "title": {
-    "en": "Rajendra Chola crosses the sea",
-    "hi": "राजेंद्र चोल ने समुद्र पार किया"
+    "en": "Rajendra Chola crosses the sea"
   },
   "hook": {
-    "en": "An Indian king sent a fleet across the Bay of Bengal and raided ports in Southeast Asia.",
-    "hi": "एक भारतीय राजा ने बंगाल की खाड़ी के पार बेड़ा भेजा और दक्षिण-पूर्व एशिया के बंदरगाहों पर धावा बोला।"
+    "en": "An Indian king sent a fleet across the Bay of Bengal and raided ports in Southeast Asia."
   },
   "era": {
-    "en": "Chola Empire",
-    "hi": "चोल साम्राज्य"
+    "en": "Chola Empire"
   },
   "when": {
     "sortYear": 1025,
     "label": {
-      "en": "c. 1025 CE",
-      "hi": "लगभग 1025 ईस्वी"
+      "en": "c. 1025 CE"
     }
   },
   "place": {
-    "en": "Tamil Nadu to Sumatra and the Malay Peninsula",
-    "hi": "तमिलनाडु से सुमात्रा और मलय प्रायद्वीप तक"
+    "en": "Tamil Nadu to Sumatra and the Malay Peninsula"
   },
   "tags": [
     "chola",
@@ -35,12 +30,10 @@
   "cards": [
     {
       "heading": {
-        "en": "Son of Rajaraja",
-        "hi": "राजराज के पुत्र"
+        "en": "Son of Rajaraja"
       },
       "body": {
-        "en": "Rajendra I was the son of Rajaraja I, the Chola king who built the great Brihadisvara temple at Thanjavur. Rajendra ruled from 1014 to 1044 CE and pushed the empire even further.",
-        "hi": "राजेंद्र प्रथम, राजराज प्रथम के पुत्र थे, वही चोल राजा जिन्होंने तंजावुर का विशाल बृहदीश्वर मंदिर बनवाया। राजेंद्र ने 1014 से 1044 ईस्वी तक राज किया और साम्राज्य को और आगे बढ़ाया।"
+        "en": "Rajendra I was the son of Rajaraja I, the Chola king who built the great Brihadisvara temple at Thanjavur. Rajendra ruled from 1014 to 1044 CE and pushed the empire even further."
       },
       "sourceIds": [
         "s1",
@@ -49,12 +42,10 @@
     },
     {
       "heading": {
-        "en": "The king who took the Ganga",
-        "hi": "गंगा को जीतने वाला राजा"
+        "en": "The king who took the Ganga"
       },
       "body": {
-        "en": "His army marched north as far as the Ganga. To mark it he took the title Gangaikonda Chola, 'the Chola who took the Ganga', and built a new capital called Gangaikonda Cholapuram.",
-        "hi": "उनकी सेना उत्तर में गंगा तक पहुँची। इसकी याद में उन्होंने 'गंगैकोंड चोल' यानी 'गंगा को जीतने वाला चोल' की उपाधि ली और गंगैकोंड चोलपुरम नाम की नई राजधानी बनाई।"
+        "en": "His army marched north as far as the Ganga. To mark it he took the title Gangaikonda Chola, 'the Chola who took the Ganga', and built a new capital called Gangaikonda Cholapuram."
       },
       "sourceIds": [
         "s1"
@@ -62,12 +53,10 @@
     },
     {
       "heading": {
-        "en": "A sea of trade",
-        "hi": "व्यापार का समुद्र"
+        "en": "A sea of trade"
       },
       "body": {
-        "en": "The sea route from India to China passed through the Strait of Malacca. The Srivijaya kingdom, based in Sumatra, controlled that passage and the ports around it.",
-        "hi": "भारत से चीन जाने वाला समुद्री रास्ता मलक्का जलडमरूमध्य से गुज़रता था। सुमात्रा में स्थित श्रीविजय राज्य का इस रास्ते और आसपास के बंदरगाहों पर नियंत्रण था।"
+        "en": "The sea route from India to China passed through the Strait of Malacca. The Srivijaya kingdom, based in Sumatra, controlled that passage and the ports around it."
       },
       "sourceIds": [
         "s2"
@@ -75,12 +64,10 @@
     },
     {
       "heading": {
-        "en": "The fleet sails",
-        "hi": "बेड़ा रवाना हुआ"
+        "en": "The fleet sails"
       },
       "body": {
-        "en": "Around 1025 CE, Rajendra sent a naval expedition across the Bay of Bengal. It attacked Srivijaya and a string of ports in Sumatra and the Malay Peninsula, including Kadaram (usually identified with Kedah).",
-        "hi": "लगभग 1025 ईस्वी में राजेंद्र ने बंगाल की खाड़ी के पार नौसैनिक अभियान भेजा। इसने श्रीविजय और सुमात्रा तथा मलय प्रायद्वीप के कई बंदरगाहों पर हमला किया, जिनमें कडारम (जिसे आमतौर पर केदाह माना जाता है) भी था।"
+        "en": "Around 1025 CE, Rajendra sent a naval expedition across the Bay of Bengal. It attacked Srivijaya and a string of ports in Sumatra and the Malay Peninsula, including Kadaram (usually identified with Kedah)."
       },
       "sourceIds": [
         "s1",
@@ -89,12 +76,10 @@
     },
     {
       "heading": {
-        "en": "Written on temple walls",
-        "hi": "मंदिर की दीवारों पर दर्ज"
+        "en": "Written on temple walls"
       },
       "body": {
-        "en": "Chola inscriptions list the places raided and say the Srivijaya king, Sangrama Vijayottunggavarman, was captured. Most of what we know comes from these Tamil records.",
-        "hi": "चोल अभिलेखों में हमले वाली जगहों की सूची है और लिखा है कि श्रीविजय के राजा संग्राम विजयोत्तुंगवर्मन को बंदी बनाया गया। हमारी ज़्यादातर जानकारी इन्हीं तमिल अभिलेखों से आती है।"
+        "en": "Chola inscriptions list the places raided and say the Srivijaya king, Sangrama Vijayottunggavarman, was captured. Most of what we know comes from these Tamil records."
       },
       "sourceIds": [
         "s2"
@@ -102,12 +87,10 @@
     },
     {
       "heading": {
-        "en": "Why go so far?",
-        "hi": "इतनी दूर क्यों?"
+        "en": "Why go so far?"
       },
       "body": {
-        "en": "Historians debate why. A common view is that it was a raid to protect Chola trade with China, not an attempt to rule Southeast Asia. The Cholas did not keep permanent control of Srivijaya.",
-        "hi": "इतिहासकार इसकी वजह पर बहस करते हैं। एक आम राय है कि यह चीन के साथ चोल व्यापार की रक्षा के लिए किया गया हमला था, दक्षिण-पूर्व एशिया पर राज करने की कोशिश नहीं। चोलों ने श्रीविजय पर स्थायी नियंत्रण नहीं रखा।"
+        "en": "Historians debate why. A common view is that it was a raid to protect Chola trade with China, not an attempt to rule Southeast Asia. The Cholas did not keep permanent control of Srivijaya."
       },
       "sourceIds": [
         "s2",
@@ -116,12 +99,10 @@
     },
     {
       "heading": {
-        "en": "Still standing",
-        "hi": "आज भी खड़ा है"
+        "en": "Still standing"
       },
       "body": {
-        "en": "The temple at Gangaikonda Cholapuram still stands. It is part of the UNESCO World Heritage Site 'Great Living Chola Temples', with Thanjavur and Darasuram.",
-        "hi": "गंगैकोंड चोलपुरम का मंदिर आज भी खड़ा है। यह तंजावुर और दारासुरम के साथ यूनेस्को विश्व धरोहर 'ग्रेट लिविंग चोल टेम्पल्स' का हिस्सा है।"
+        "en": "The temple at Gangaikonda Cholapuram still stands. It is part of the UNESCO World Heritage Site 'Great Living Chola Temples', with Thanjavur and Darasuram."
       },
       "sourceIds": [
         "s3"
@@ -131,77 +112,62 @@
   "quiz": [
     {
       "question": {
-        "en": "What does 'Gangaikonda Chola' mean?",
-        "hi": "'गंगैकोंड चोल' का अर्थ क्या है?"
+        "en": "What does 'Gangaikonda Chola' mean?"
       },
       "options": [
         {
-          "en": "The Chola who took the Ganga",
-          "hi": "गंगा को जीतने वाला चोल"
+          "en": "The Chola who took the Ganga"
         },
         {
-          "en": "The Chola born by the Ganga",
-          "hi": "गंगा किनारे जन्मा चोल"
+          "en": "The Chola born by the Ganga"
         },
         {
-          "en": "The Chola of the sea",
-          "hi": "समुद्र का चोल"
+          "en": "The Chola of the sea"
         }
       ],
       "answerIndex": 0,
       "explain": {
-        "en": "Rajendra took the title after his army reached the Ganga.",
-        "hi": "सेना के गंगा तक पहुँचने के बाद राजेंद्र ने यह उपाधि ली।"
+        "en": "Rajendra took the title after his army reached the Ganga."
       }
     },
     {
       "question": {
-        "en": "Which kingdom did the Chola fleet attack around 1025?",
-        "hi": "लगभग 1025 में चोल बेड़े ने किस राज्य पर हमला किया?"
+        "en": "Which kingdom did the Chola fleet attack around 1025?"
       },
       "options": [
         {
-          "en": "Khmer Empire",
-          "hi": "ख्मेर साम्राज्य"
+          "en": "Khmer Empire"
         },
         {
-          "en": "Srivijaya",
-          "hi": "श्रीविजय"
+          "en": "Srivijaya"
         },
         {
-          "en": "Pagan (Burma)",
-          "hi": "पगान (बर्मा)"
+          "en": "Pagan (Burma)"
         }
       ],
       "answerIndex": 1,
       "explain": {
-        "en": "Srivijaya, based in Sumatra, controlled the Strait of Malacca.",
-        "hi": "सुमात्रा में स्थित श्रीविजय मलक्का जलडमरूमध्य पर नियंत्रण रखता था।"
+        "en": "Srivijaya, based in Sumatra, controlled the Strait of Malacca."
       }
     },
     {
       "question": {
-        "en": "Which sea passage made Srivijaya so important?",
-        "hi": "किस समुद्री रास्ते की वजह से श्रीविजय इतना अहम था?"
+        "en": "Which sea passage made Srivijaya so important?"
       },
       "options": [
         {
-          "en": "Palk Strait",
-          "hi": "पाक जलडमरूमध्य"
+          "en": "Palk Strait"
         },
         {
-          "en": "Strait of Hormuz",
-          "hi": "होर्मुज़ जलडमरूमध्य"
+          "en": "Strait of Hormuz"
         },
         {
-          "en": "Strait of Malacca",
-          "hi": "मलक्का जलडमरूमध्य"
+          "en": "Strait of Malacca"
         }
       ],
       "answerIndex": 2,
       "explain": {
-        "en": "Ships between India and China passed through the Strait of Malacca.",
-        "hi": "भारत और चीन के बीच जहाज़ मलक्का जलडमरूमध्य से गुज़रते थे।"
+        "en": "Ships between India and China passed through the Strait of Malacca."
       }
     }
   ],
@@ -247,84 +213,68 @@
   },
   "short": {
     "title": {
-      "en": "The Indian fleet that crossed the sea",
-      "hi": "समुद्र पार करने वाला भारतीय बेड़ा"
+      "en": "The Indian fleet that crossed the sea"
     },
     "beats": [
       {
         "say": {
-          "en": "A thousand years ago, an Indian king sent a navy across the Bay of Bengal.",
-          "hi": "एक हज़ार साल पहले, एक भारतीय राजा ने बंगाल की खाड़ी के पार नौसेना भेजी।"
+          "en": "A thousand years ago, an Indian king sent a navy across the Bay of Bengal."
         },
         "caption": {
-          "en": "c. 1025 CE",
-          "hi": "लगभग 1025 ईस्वी"
+          "en": "c. 1025 CE"
         }
       },
       {
         "say": {
-          "en": "He was Rajendra Chola, son of the king who built the Thanjavur temple.",
-          "hi": "ये थे राजेंद्र चोल, तंजावुर मंदिर बनवाने वाले राजा के बेटे।"
+          "en": "He was Rajendra Chola, son of the king who built the Thanjavur temple."
         },
         "caption": {
-          "en": "Rajendra Chola I",
-          "hi": "राजेंद्र चोल प्रथम"
+          "en": "Rajendra Chola I"
         }
       },
       {
         "say": {
-          "en": "His army had already marched north to the Ganga, so he called himself Gangaikonda, the one who took the Ganga.",
-          "hi": "उनकी सेना पहले ही उत्तर में गंगा तक पहुँच चुकी थी, इसलिए उन्होंने ख़ुद को गंगैकोंड कहा, यानी गंगा को जीतने वाला।"
+          "en": "His army had already marched north to the Ganga, so he called himself Gangaikonda, the one who took the Ganga."
         },
         "caption": {
-          "en": "'Gangaikonda': took the Ganga",
-          "hi": "'गंगैकोंड': गंगा जीतने वाला"
+          "en": "'Gangaikonda': took the Ganga"
         }
       },
       {
         "say": {
-          "en": "Then he looked east. Srivijaya, in Sumatra, controlled the sea road to China.",
-          "hi": "फिर उनकी नज़र पूर्व पर गई। सुमात्रा का श्रीविजय चीन जाने वाले समुद्री रास्ते पर काबिज़ था।"
+          "en": "Then he looked east. Srivijaya, in Sumatra, controlled the sea road to China."
         },
         "caption": {
-          "en": "Srivijaya held the route to China",
-          "hi": "चीन के रास्ते पर श्रीविजय"
+          "en": "Srivijaya held the route to China"
         }
       },
       {
         "say": {
-          "en": "The Chola fleet raided its ports, from Sumatra to Kadaram, probably Kedah in Malaysia.",
-          "hi": "चोल बेड़े ने सुमात्रा से लेकर कडारम, शायद मलेशिया के केदाह, तक बंदरगाहों पर धावा बोला।"
+          "en": "The Chola fleet raided its ports, from Sumatra to Kadaram, probably Kedah in Malaysia."
         },
         "caption": {
-          "en": "Ports raided, Sumatra to Kedah",
-          "hi": "सुमात्रा से केदाह तक हमले"
+          "en": "Ports raided, Sumatra to Kedah"
         }
       },
       {
         "say": {
-          "en": "Chola inscriptions say the Srivijaya king himself was captured.",
-          "hi": "चोल अभिलेख कहते हैं कि श्रीविजय के राजा को ख़ुद बंदी बनाया गया।"
+          "en": "Chola inscriptions say the Srivijaya king himself was captured."
         },
         "caption": {
-          "en": "Inscriptions: king captured",
-          "hi": "अभिलेख: राजा बंदी"
+          "en": "Inscriptions: king captured"
         }
       },
       {
         "say": {
-          "en": "It wasn't a conquest to rule. Many historians see a raid to protect trade.",
-          "hi": "ये राज करने के लिए जीत नहीं थी। कई इतिहासकार इसे व्यापार बचाने का हमला मानते हैं।"
+          "en": "It wasn't a conquest to rule. Many historians see a raid to protect trade."
         },
         "caption": {
-          "en": "A raid to protect trade",
-          "hi": "व्यापार बचाने का हमला"
+          "en": "A raid to protect trade"
         }
       }
     ],
     "question": {
-      "en": "Did your school textbook ever mention this? Yes or no in the comments.",
-      "hi": "क्या आपकी स्कूल की किताब में ये था? कमेंट में हाँ या ना लिखिए।"
+      "en": "Did your school textbook ever mention this? Yes or no in the comments."
     }
   }
 }

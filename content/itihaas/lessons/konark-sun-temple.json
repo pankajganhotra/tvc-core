@@ -1,29 +1,24 @@
 {
   "schemaVersion": 1,
   "id": "konark-sun-temple",
-  "series": "itihaas",
+  "series": "history-in-60-seconds",
   "title": {
-    "en": "Konark: the Sun's stone chariot",
-    "hi": "कोणार्क: सूर्य का पत्थर का रथ"
+    "en": "Konark: the Sun's stone chariot"
   },
   "hook": {
-    "en": "A whole temple shaped like a chariot, with 24 stone wheels and seven horses to pull the Sun.",
-    "hi": "रथ के आकार का पूरा मंदिर, 24 पत्थर के पहियों और सूर्य को खींचते सात घोड़ों के साथ।"
+    "en": "A whole temple shaped like a chariot, with 24 stone wheels and seven horses to pull the Sun."
   },
   "era": {
-    "en": "Eastern Ganga dynasty",
-    "hi": "पूर्वी गंग वंश"
+    "en": "Eastern Ganga dynasty"
   },
   "when": {
     "sortYear": 1250,
     "label": {
-      "en": "13th century CE (c. 1250)",
-      "hi": "13वीं सदी ईस्वी (लगभग 1250)"
+      "en": "13th century CE (c. 1250)"
     }
   },
   "place": {
-    "en": "Konark, Puri district, Odisha",
-    "hi": "कोणार्क, पुरी ज़िला, ओडिशा"
+    "en": "Konark, Puri district, Odisha"
   },
   "tags": [
     "architecture",
@@ -35,12 +30,10 @@
   "cards": [
     {
       "heading": {
-        "en": "A temple for the Sun",
-        "hi": "सूर्य का मंदिर"
+        "en": "A temple for the Sun"
       },
       "body": {
-        "en": "The Sun Temple at Konark, on the coast of Odisha, was built in the 13th century and dedicated to Surya, the Sun god.",
-        "hi": "ओडिशा के तट पर कोणार्क का सूर्य मंदिर 13वीं सदी में बना और सूर्य देव को समर्पित है।"
+        "en": "The Sun Temple at Konark, on the coast of Odisha, was built in the 13th century and dedicated to Surya, the Sun god."
       },
       "sourceIds": [
         "s1",
@@ -49,12 +42,10 @@
     },
     {
       "heading": {
-        "en": "The king behind it",
-        "hi": "इसे बनवाने वाले राजा"
+        "en": "The king behind it"
       },
       "body": {
-        "en": "It is credited to King Narasimhadeva I of the Eastern Ganga dynasty, who ruled in the mid-13th century.",
-        "hi": "इसे पूर्वी गंग वंश के राजा नरसिंहदेव प्रथम का माना जाता है, जिन्होंने 13वीं सदी के मध्य में राज किया।"
+        "en": "It is credited to King Narasimhadeva I of the Eastern Ganga dynasty, who ruled in the mid-13th century."
       },
       "sourceIds": [
         "s1",
@@ -63,12 +54,10 @@
     },
     {
       "heading": {
-        "en": "A chariot in stone",
-        "hi": "पत्थर का रथ"
+        "en": "A chariot in stone"
       },
       "body": {
-        "en": "The whole temple is designed as the Sun god's chariot: 24 carved stone wheels along its base, pulled by a team of seven horses.",
-        "hi": "पूरा मंदिर सूर्य देव के रथ की तरह बनाया गया है: नींव पर 24 तराशे हुए पत्थर के पहिए, और उसे खींचते सात घोड़े।"
+        "en": "The whole temple is designed as the Sun god's chariot: 24 carved stone wheels along its base, pulled by a team of seven horses."
       },
       "sourceIds": [
         "s1",
@@ -77,12 +66,10 @@
     },
     {
       "heading": {
-        "en": "Wheels that tell time?",
-        "hi": "समय बताने वाले पहिए?"
+        "en": "Wheels that tell time?"
       },
       "body": {
-        "en": "Each wheel is about 3 metres across, finely carved with spokes. Guides often say the wheels work as sundials, but there is no evidence the builders designed them that way.",
-        "hi": "हर पहिया लगभग 3 मीटर चौड़ा है और तीलियों के साथ बारीकी से तराशा गया है। गाइड अक्सर कहते हैं कि ये पहिए धूपघड़ी का काम करते हैं, लेकिन इसका कोई सबूत नहीं कि बनाने वालों ने इन्हें ऐसा सोचकर बनाया।"
+        "en": "Each wheel is about 3 metres across, finely carved with spokes. Guides often say the wheels work as sundials, but there is no evidence the builders designed them that way."
       },
       "sourceIds": [
         "s1",
@@ -91,12 +78,10 @@
     },
     {
       "heading": {
-        "en": "The Black Pagoda",
-        "hi": "ब्लैक पगोडा"
+        "en": "The Black Pagoda"
       },
       "body": {
-        "en": "European sailors used its dark tower as a landmark from the sea and called it the 'Black Pagoda'.",
-        "hi": "यूरोपीय नाविक इसकी काली मीनार को समुद्र से निशान के रूप में इस्तेमाल करते थे और इसे 'ब्लैक पगोडा' कहते थे।"
+        "en": "European sailors used its dark tower as a landmark from the sea and called it the 'Black Pagoda'."
       },
       "sourceIds": [
         "s2",
@@ -105,12 +90,10 @@
     },
     {
       "heading": {
-        "en": "The missing tower",
-        "hi": "ग़ायब शिखर"
+        "en": "The missing tower"
       },
       "body": {
-        "en": "The main tower over the sanctum, once very tall, has collapsed. What visitors see today is mainly the great hall in front of it. In 1903 the hall was filled with sand and sealed to keep it from falling.",
-        "hi": "गर्भगृह के ऊपर का मुख्य शिखर, जो कभी बहुत ऊँचा था, गिर चुका है। आज लोग मुख्य रूप से उसके सामने का बड़ा मंडप देखते हैं। 1903 में इस मंडप को गिरने से बचाने के लिए रेत से भरकर बंद कर दिया गया।"
+        "en": "The main tower over the sanctum, once very tall, has collapsed. What visitors see today is mainly the great hall in front of it. In 1903 the hall was filled with sand and sealed to keep it from falling."
       },
       "sourceIds": [
         "s2"
@@ -118,12 +101,10 @@
     },
     {
       "heading": {
-        "en": "On your ₹10 note",
-        "hi": "आपके ₹10 के नोट पर"
+        "en": "On your ₹10 note"
       },
       "body": {
-        "en": "The Sun Temple became a UNESCO World Heritage Site in 1984. A Konark wheel appears on the back of India's ₹10 note issued since 2018.",
-        "hi": "सूर्य मंदिर 1984 में यूनेस्को विश्व धरोहर स्थल बना। कोणार्क का पहिया 2018 से जारी ₹10 के नोट के पीछे छपा है।"
+        "en": "The Sun Temple became a UNESCO World Heritage Site in 1984. A Konark wheel appears on the back of India's ₹10 note issued since 2018."
       },
       "sourceIds": [
         "s1",
@@ -134,77 +115,62 @@
   "quiz": [
     {
       "question": {
-        "en": "How many stone wheels does Konark's chariot have?",
-        "hi": "कोणार्क के रथ में कितने पत्थर के पहिए हैं?"
+        "en": "How many stone wheels does Konark's chariot have?"
       },
       "options": [
         {
-          "en": "12",
-          "hi": "12"
+          "en": "12"
         },
         {
-          "en": "24",
-          "hi": "24"
+          "en": "24"
         },
         {
-          "en": "7",
-          "hi": "7"
+          "en": "7"
         }
       ],
       "answerIndex": 1,
       "explain": {
-        "en": "24 wheels, pulled by seven horses.",
-        "hi": "24 पहिए, जिन्हें सात घोड़े खींचते हैं।"
+        "en": "24 wheels, pulled by seven horses."
       }
     },
     {
       "question": {
-        "en": "Which king is credited with building it?",
-        "hi": "इसे बनवाने का श्रेय किस राजा को है?"
+        "en": "Which king is credited with building it?"
       },
       "options": [
         {
-          "en": "Narasimhadeva I",
-          "hi": "नरसिंहदेव प्रथम"
+          "en": "Narasimhadeva I"
         },
         {
-          "en": "Kharavela",
-          "hi": "खारवेल"
+          "en": "Kharavela"
         },
         {
-          "en": "Rajaraja Chola",
-          "hi": "राजराज चोल"
+          "en": "Rajaraja Chola"
         }
       ],
       "answerIndex": 0,
       "explain": {
-        "en": "Narasimhadeva I of the Eastern Ganga dynasty, 13th century.",
-        "hi": "पूर्वी गंग वंश के नरसिंहदेव प्रथम, 13वीं सदी।"
+        "en": "Narasimhadeva I of the Eastern Ganga dynasty, 13th century."
       }
     },
     {
       "question": {
-        "en": "What did European sailors call the temple?",
-        "hi": "यूरोपीय नाविक इस मंदिर को क्या कहते थे?"
+        "en": "What did European sailors call the temple?"
       },
       "options": [
         {
-          "en": "White Pagoda",
-          "hi": "व्हाइट पगोडा"
+          "en": "White Pagoda"
         },
         {
-          "en": "Sun Fort",
-          "hi": "सन फ़ोर्ट"
+          "en": "Sun Fort"
         },
         {
-          "en": "Black Pagoda",
-          "hi": "ब्लैक पगोडा"
+          "en": "Black Pagoda"
         }
       ],
       "answerIndex": 2,
       "explain": {
-        "en": "The 'Black Pagoda', a landmark from the sea.",
-        "hi": "'ब्लैक पगोडा', समुद्र से दिखने वाला निशान।"
+        "en": "The 'Black Pagoda', a landmark from the sea."
       }
     }
   ],
@@ -244,84 +210,68 @@
   },
   "short": {
     "title": {
-      "en": "A temple built as the Sun's chariot",
-      "hi": "सूर्य के रथ जैसा मंदिर"
+      "en": "A temple built as the Sun's chariot"
     },
     "beats": [
       {
         "say": {
-          "en": "On the coast of Odisha stands a temple shaped like a chariot.",
-          "hi": "ओडिशा के तट पर रथ के आकार का एक मंदिर खड़ा है।"
+          "en": "On the coast of Odisha stands a temple shaped like a chariot."
         },
         "caption": {
-          "en": "Konark, Odisha",
-          "hi": "कोणार्क, ओडिशा"
+          "en": "Konark, Odisha"
         }
       },
       {
         "say": {
-          "en": "Built in the thirteenth century for Surya, the Sun god, by King Narasimhadeva the first.",
-          "hi": "तेरहवीं सदी में राजा नरसिंहदेव प्रथम ने इसे सूर्य देव के लिए बनवाया।"
+          "en": "Built in the thirteenth century for Surya, the Sun god, by King Narasimhadeva the first."
         },
         "caption": {
-          "en": "13th century · Narasimhadeva I",
-          "hi": "13वीं सदी · नरसिंहदेव प्रथम"
+          "en": "13th century · Narasimhadeva I"
         }
       },
       {
         "say": {
-          "en": "It has twenty four carved stone wheels, and seven horses pulling it.",
-          "hi": "इसमें चौबीस तराशे हुए पत्थर के पहिए हैं, और सात घोड़े इसे खींचते हैं।"
+          "en": "It has twenty four carved stone wheels, and seven horses pulling it."
         },
         "caption": {
-          "en": "24 wheels · 7 horses",
-          "hi": "24 पहिए · 7 घोड़े"
+          "en": "24 wheels · 7 horses"
         }
       },
       {
         "say": {
-          "en": "People say the wheels are sundials, but there's no proof the builders meant them that way.",
-          "hi": "लोग कहते हैं कि पहिए धूपघड़ी हैं, पर इसका कोई सबूत नहीं कि बनाने वालों का ये इरादा था।"
+          "en": "People say the wheels are sundials, but there's no proof the builders meant them that way."
         },
         "caption": {
-          "en": "Sundials? No proof",
-          "hi": "धूपघड़ी? कोई सबूत नहीं"
+          "en": "Sundials? No proof"
         }
       },
       {
         "say": {
-          "en": "Sailors used its dark tower as a landmark and called it the Black Pagoda.",
-          "hi": "नाविक इसकी काली मीनार को निशान मानते थे और इसे ब्लैक पगोडा कहते थे।"
+          "en": "Sailors used its dark tower as a landmark and called it the Black Pagoda."
         },
         "caption": {
-          "en": "'The Black Pagoda'",
-          "hi": "'ब्लैक पगोडा'"
+          "en": "'The Black Pagoda'"
         }
       },
       {
         "say": {
-          "en": "Its main tower later collapsed. In 1903 the great hall was filled with sand to save it.",
-          "hi": "बाद में इसका मुख्य शिखर गिर गया। 1903 में बड़े मंडप को बचाने के लिए उसमें रेत भर दी गई।"
+          "en": "Its main tower later collapsed. In 1903 the great hall was filled with sand to save it."
         },
         "caption": {
-          "en": "1903: hall filled with sand",
-          "hi": "1903: मंडप में भरी रेत"
+          "en": "1903: hall filled with sand"
         }
       },
       {
         "say": {
-          "en": "And one of its wheels is on the back of your ten rupee note.",
-          "hi": "और इसका एक पहिया आपके दस रुपये के नोट के पीछे है।"
+          "en": "And one of its wheels is on the back of your ten rupee note."
         },
         "caption": {
-          "en": "Konark wheel: ₹10 note",
-          "hi": "कोणार्क का पहिया: ₹10 का नोट"
+          "en": "Konark wheel: ₹10 note"
         }
       }
     ],
     "question": {
-      "en": "Have you seen this wheel in person, or only on the note? Comment below.",
-      "hi": "आपने ये पहिया अपनी आँखों से देखा है, या सिर्फ़ नोट पर? कमेंट कीजिए।"
+      "en": "Have you seen this wheel in person, or only on the note? Comment below."
     }
   }
 }

@@ -1,29 +1,24 @@
 {
   "schemaVersion": 1,
   "id": "xuanzang-nalanda",
-  "series": "itihaas",
+  "series": "history-in-60-seconds",
   "title": {
-    "en": "Xuanzang's walk to Nalanda",
-    "hi": "ह्वेनसांग की नालंदा यात्रा"
+    "en": "Xuanzang's walk to Nalanda"
   },
   "hook": {
-    "en": "Refused permission to leave China, a monk slipped out and walked to India to study.",
-    "hi": "चीन छोड़ने की अनुमति नहीं मिली, तो एक भिक्षु चुपके से निकला और पढ़ने के लिए भारत तक चला आया।"
+    "en": "Refused permission to leave China, a monk slipped out and walked to India to study."
   },
   "era": {
-    "en": "Age of Harsha",
-    "hi": "हर्षवर्धन का काल"
+    "en": "Age of Harsha"
   },
   "when": {
     "sortYear": 629,
     "label": {
-      "en": "629-645 CE",
-      "hi": "629-645 ईस्वी"
+      "en": "629-645 CE"
     }
   },
   "place": {
-    "en": "Chang'an (China) to Nalanda (Bihar)",
-    "hi": "चांगआन (चीन) से नालंदा (बिहार)"
+    "en": "Chang'an (China) to Nalanda (Bihar)"
   },
   "tags": [
     "nalanda",
@@ -35,12 +30,10 @@
   "cards": [
     {
       "heading": {
-        "en": "A monk with questions",
-        "hi": "सवालों वाला एक भिक्षु"
+        "en": "A monk with questions"
       },
       "body": {
-        "en": "Xuanzang was a Chinese Buddhist monk who found the Buddhist texts in China incomplete and contradictory. He decided to go to India, where the teachings began, to find better ones.",
-        "hi": "ह्वेनसांग (शुआनज़ांग) एक चीनी बौद्ध भिक्षु थे। उन्हें चीन में मौजूद बौद्ध ग्रंथ अधूरे और आपस में उलझे लगे। इसलिए उन्होंने भारत जाने का फ़ैसला किया, जहाँ से ये शिक्षाएँ शुरू हुई थीं।"
+        "en": "Xuanzang was a Chinese Buddhist monk who found the Buddhist texts in China incomplete and contradictory. He decided to go to India, where the teachings began, to find better ones."
       },
       "sourceIds": [
         "s1"
@@ -48,12 +41,10 @@
     },
     {
       "heading": {
-        "en": "Leaving against orders",
-        "hi": "हुक्म के ख़िलाफ़ रवाना"
+        "en": "Leaving against orders"
       },
       "body": {
-        "en": "Travel abroad needed the Tang emperor's permission, and Xuanzang could not get it. In 629 CE (some sources say 627) he slipped out of China anyway and crossed the deserts and mountains of Central Asia.",
-        "hi": "विदेश जाने के लिए तांग सम्राट की अनुमति ज़रूरी थी, जो ह्वेनसांग को नहीं मिली। फिर भी 629 ईस्वी (कुछ स्रोतों में 627) में वे चुपके से चीन से निकले और मध्य एशिया के रेगिस्तान और पहाड़ पार किए।"
+        "en": "Travel abroad needed the Tang emperor's permission, and Xuanzang could not get it. In 629 CE (some sources say 627) he slipped out of China anyway and crossed the deserts and mountains of Central Asia."
       },
       "sourceIds": [
         "s1",
@@ -62,12 +53,10 @@
     },
     {
       "heading": {
-        "en": "Nalanda",
-        "hi": "नालंदा"
+        "en": "Nalanda"
       },
       "body": {
-        "en": "In India he studied at Nalanda Mahavihara in today's Bihar, a great monastery and centre of learning that flourished from the 5th century CE. His teacher there was the elderly scholar Shilabhadra.",
-        "hi": "भारत में उन्होंने आज के बिहार में स्थित नालंदा महाविहार में पढ़ाई की, जो 5वीं सदी ईस्वी से फला-फूला एक बड़ा मठ और शिक्षा केंद्र था। वहाँ उनके गुरु वृद्ध विद्वान शीलभद्र थे।"
+        "en": "In India he studied at Nalanda Mahavihara in today's Bihar, a great monastery and centre of learning that flourished from the 5th century CE. His teacher there was the elderly scholar Shilabhadra."
       },
       "sourceIds": [
         "s1",
@@ -77,12 +66,10 @@
     },
     {
       "heading": {
-        "en": "Years on the road in India",
-        "hi": "भारत में बरसों का सफ़र"
+        "en": "Years on the road in India"
       },
       "body": {
-        "en": "He spent years travelling across India, visiting Buddhist sites, debating scholars and collecting manuscripts.",
-        "hi": "उन्होंने बरसों तक पूरे भारत में यात्रा की, बौद्ध स्थलों पर गए, विद्वानों से शास्त्रार्थ किया और पांडुलिपियाँ इकट्ठी कीं।"
+        "en": "He spent years travelling across India, visiting Buddhist sites, debating scholars and collecting manuscripts."
       },
       "sourceIds": [
         "s1"
@@ -90,12 +77,10 @@
     },
     {
       "heading": {
-        "en": "The court of Harsha",
-        "hi": "हर्षवर्धन का दरबार"
+        "en": "The court of Harsha"
       },
       "body": {
-        "en": "King Harsha of Kannauj, the most powerful ruler in north India at the time, invited him to his court and honoured him at a great assembly.",
-        "hi": "कन्नौज के राजा हर्षवर्धन, जो उस समय उत्तर भारत के सबसे शक्तिशाली शासक थे, ने उन्हें अपने दरबार में बुलाया और एक बड़ी सभा में उनका सम्मान किया।"
+        "en": "King Harsha of Kannauj, the most powerful ruler in north India at the time, invited him to his court and honoured him at a great assembly."
       },
       "sourceIds": [
         "s1",
@@ -104,12 +89,10 @@
     },
     {
       "heading": {
-        "en": "Home with hundreds of texts",
-        "hi": "सैकड़ों ग्रंथों के साथ घर वापसी"
+        "en": "Home with hundreds of texts"
       },
       "body": {
-        "en": "He returned to Chang'an in 645 CE with more than 600 Buddhist texts. The emperor who had refused him permission now welcomed him, and Xuanzang spent the rest of his life translating.",
-        "hi": "645 ईस्वी में वे 600 से ज़्यादा बौद्ध ग्रंथों के साथ चांगआन लौटे। जिस सम्राट ने अनुमति नहीं दी थी, उसी ने उनका स्वागत किया, और ह्वेनसांग ने बाक़ी जीवन अनुवाद में लगाया।"
+        "en": "He returned to Chang'an in 645 CE with more than 600 Buddhist texts. The emperor who had refused him permission now welcomed him, and Xuanzang spent the rest of his life translating."
       },
       "sourceIds": [
         "s1"
@@ -117,12 +100,10 @@
     },
     {
       "heading": {
-        "en": "A guidebook for archaeologists",
-        "hi": "पुरातत्वविदों की गाइडबुक"
+        "en": "A guidebook for archaeologists"
       },
       "body": {
-        "en": "His account, the Great Tang Records on the Western Regions, describes the places he saw. Centuries later, archaeologists used it to help locate ancient Buddhist sites in India.",
-        "hi": "उनका वृत्तांत 'पश्चिमी क्षेत्रों का महान तांग अभिलेख' उन जगहों का वर्णन करता है जो उन्होंने देखीं। सदियों बाद पुरातत्वविदों ने भारत में प्राचीन बौद्ध स्थल खोजने में इसकी मदद ली।"
+        "en": "His account, the Great Tang Records on the Western Regions, describes the places he saw. Centuries later, archaeologists used it to help locate ancient Buddhist sites in India."
       },
       "sourceIds": [
         "s1",
@@ -131,12 +112,10 @@
     },
     {
       "heading": {
-        "en": "Nalanda today",
-        "hi": "आज का नालंदा"
+        "en": "Nalanda today"
       },
       "body": {
-        "en": "The ruins of Nalanda Mahavihara became a UNESCO World Heritage Site in 2016.",
-        "hi": "नालंदा महाविहार के खंडहर 2016 में यूनेस्को विश्व धरोहर स्थल बने।"
+        "en": "The ruins of Nalanda Mahavihara became a UNESCO World Heritage Site in 2016."
       },
       "sourceIds": [
         "s2"
@@ -146,77 +125,62 @@
   "quiz": [
     {
       "question": {
-        "en": "Who was Xuanzang's teacher at Nalanda?",
-        "hi": "नालंदा में ह्वेनसांग के गुरु कौन थे?"
+        "en": "Who was Xuanzang's teacher at Nalanda?"
       },
       "options": [
         {
-          "en": "Nagarjuna",
-          "hi": "नागार्जुन"
+          "en": "Nagarjuna"
         },
         {
-          "en": "Shilabhadra",
-          "hi": "शीलभद्र"
+          "en": "Shilabhadra"
         },
         {
-          "en": "Aryabhata",
-          "hi": "आर्यभट"
+          "en": "Aryabhata"
         }
       ],
       "answerIndex": 1,
       "explain": {
-        "en": "Shilabhadra, the senior scholar of Nalanda, taught him.",
-        "hi": "नालंदा के वरिष्ठ विद्वान शीलभद्र ने उन्हें पढ़ाया।"
+        "en": "Shilabhadra, the senior scholar of Nalanda, taught him."
       }
     },
     {
       "question": {
-        "en": "Which Indian king honoured Xuanzang at his court?",
-        "hi": "किस भारतीय राजा ने ह्वेनसांग को अपने दरबार में सम्मानित किया?"
+        "en": "Which Indian king honoured Xuanzang at his court?"
       },
       "options": [
         {
-          "en": "Harsha of Kannauj",
-          "hi": "कन्नौज के हर्षवर्धन"
+          "en": "Harsha of Kannauj"
         },
         {
-          "en": "Chandragupta II",
-          "hi": "चंद्रगुप्त द्वितीय"
+          "en": "Chandragupta II"
         },
         {
-          "en": "Rajendra Chola",
-          "hi": "राजेंद्र चोल"
+          "en": "Rajendra Chola"
         }
       ],
       "answerIndex": 0,
       "explain": {
-        "en": "Harsha ruled north India from Kannauj in the 7th century.",
-        "hi": "हर्षवर्धन ने 7वीं सदी में कन्नौज से उत्तर भारत पर राज किया।"
+        "en": "Harsha ruled north India from Kannauj in the 7th century."
       }
     },
     {
       "question": {
-        "en": "When did Nalanda become a UNESCO World Heritage Site?",
-        "hi": "नालंदा यूनेस्को विश्व धरोहर स्थल कब बना?"
+        "en": "When did Nalanda become a UNESCO World Heritage Site?"
       },
       "options": [
         {
-          "en": "1983",
-          "hi": "1983"
+          "en": "1983"
         },
         {
-          "en": "2004",
-          "hi": "2004"
+          "en": "2004"
         },
         {
-          "en": "2016",
-          "hi": "2016"
+          "en": "2016"
         }
       ],
       "answerIndex": 2,
       "explain": {
-        "en": "The Archaeological Site of Nalanda Mahavihara was inscribed in 2016.",
-        "hi": "नालंदा महाविहार का पुरातात्विक स्थल 2016 में सूची में शामिल हुआ।"
+        "en": "The Archaeological Site of Nalanda Mahavihara was inscribed in 2016."
       }
     }
   ],
@@ -255,84 +219,68 @@
   },
   "short": {
     "title": {
-      "en": "Refused a permit, he went to India anyway",
-      "hi": "अनुमति नहीं मिली, फिर भी भारत आए"
+      "en": "Refused a permit, he went to India anyway"
     },
     "beats": [
       {
         "say": {
-          "en": "In 629 CE, a monk was refused permission to leave China. He left anyway.",
-          "hi": "629 ईस्वी में एक भिक्षु को चीन से बाहर जाने की अनुमति नहीं मिली। वे फिर भी निकल पड़े।"
+          "en": "In 629 CE, a monk was refused permission to leave China. He left anyway."
         },
         "caption": {
-          "en": "629 CE: no permit",
-          "hi": "629 ईस्वी: अनुमति नहीं"
+          "en": "629 CE: no permit"
         }
       },
       {
         "say": {
-          "en": "His name was Xuanzang, and he wanted the original Buddhist texts from India.",
-          "hi": "उनका नाम था ह्वेनसांग, और उन्हें भारत से असली बौद्ध ग्रंथ चाहिए थे।"
+          "en": "His name was Xuanzang, and he wanted the original Buddhist texts from India."
         },
         "caption": {
-          "en": "Xuanzang, Buddhist monk",
-          "hi": "ह्वेनसांग, बौद्ध भिक्षु"
+          "en": "Xuanzang, Buddhist monk"
         }
       },
       {
         "say": {
-          "en": "He crossed the deserts and mountains of Central Asia to reach India.",
-          "hi": "भारत पहुँचने के लिए उन्होंने मध्य एशिया के रेगिस्तान और पहाड़ पार किए।"
+          "en": "He crossed the deserts and mountains of Central Asia to reach India."
         },
         "caption": {
-          "en": "Across deserts and mountains",
-          "hi": "रेगिस्तान और पहाड़ पार"
+          "en": "Across deserts and mountains"
         }
       },
       {
         "say": {
-          "en": "He studied at Nalanda in Bihar, one of the great centres of learning in the world.",
-          "hi": "उन्होंने बिहार के नालंदा में पढ़ाई की, जो दुनिया के बड़े शिक्षा केंद्रों में था।"
+          "en": "He studied at Nalanda in Bihar, one of the great centres of learning in the world."
         },
         "caption": {
-          "en": "Student at Nalanda",
-          "hi": "नालंदा के छात्र"
+          "en": "Student at Nalanda"
         }
       },
       {
         "say": {
-          "en": "King Harsha honoured him at his court in Kannauj.",
-          "hi": "राजा हर्षवर्धन ने कन्नौज में उनका सम्मान किया।"
+          "en": "King Harsha honoured him at his court in Kannauj."
         },
         "caption": {
-          "en": "Honoured by King Harsha",
-          "hi": "हर्षवर्धन ने किया सम्मान"
+          "en": "Honoured by King Harsha"
         }
       },
       {
         "say": {
-          "en": "In 645 he went home with more than six hundred texts, and the emperor who refused him welcomed him back.",
-          "hi": "645 में वे छह सौ से ज़्यादा ग्रंथ लेकर लौटे, और अनुमति न देने वाले सम्राट ने ही उनका स्वागत किया।"
+          "en": "In 645 he went home with more than six hundred texts, and the emperor who refused him welcomed him back."
         },
         "caption": {
-          "en": "645 CE: home with 600+ texts",
-          "hi": "645 ईस्वी: 600+ ग्रंथ लेकर वापसी"
+          "en": "645 CE: home with 600+ texts"
         }
       },
       {
         "say": {
-          "en": "Centuries later, his travel notes helped archaeologists find lost Buddhist sites in India.",
-          "hi": "सदियों बाद उनकी यात्रा के नोट्स से पुरातत्वविदों को भारत में खोए बौद्ध स्थल ढूँढने में मदद मिली।"
+          "en": "Centuries later, his travel notes helped archaeologists find lost Buddhist sites in India."
         },
         "caption": {
-          "en": "His notes guided archaeologists",
-          "hi": "नोट्स बने पुरातत्व की गाइड"
+          "en": "His notes guided archaeologists"
         }
       }
     ],
     "question": {
-      "en": "How far would you travel to learn something? Comment your answer.",
-      "hi": "कुछ सीखने के लिए आप कितनी दूर जाते? कमेंट कीजिए।"
+      "en": "How far would you travel to learn something? Comment your answer."
     }
   }
 }

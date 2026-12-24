@@ -1,29 +1,24 @@
 {
   "schemaVersion": 1,
   "id": "rani-lakshmibai",
-  "series": "itihaas",
+  "series": "history-in-60-seconds",
   "title": {
-    "en": "Rani Lakshmibai of Jhansi",
-    "hi": "झाँसी की रानी लक्ष्मीबाई"
+    "en": "Rani Lakshmibai of Jhansi"
   },
   "hook": {
-    "en": "A kingdom was taken from her on paper. She took it back with a sword.",
-    "hi": "उनका राज्य काग़ज़ पर छीन लिया गया। उन्होंने तलवार से वापस लिया।"
+    "en": "A kingdom was taken from her on paper. She took it back with a sword."
   },
   "era": {
-    "en": "Revolt of 1857",
-    "hi": "1857 का विद्रोह"
+    "en": "Revolt of 1857"
   },
   "when": {
     "sortYear": 1858,
     "label": {
-      "en": "1853-1858",
-      "hi": "1853-1858"
+      "en": "1853-1858"
     }
   },
   "place": {
-    "en": "Jhansi, Kalpi and Gwalior",
-    "hi": "झाँसी, कालपी और ग्वालियर"
+    "en": "Jhansi, Kalpi and Gwalior"
   },
   "tags": [
     "1857",
@@ -34,12 +29,10 @@
   "cards": [
     {
       "heading": {
-        "en": "Manikarnika",
-        "hi": "मणिकर्णिका"
+        "en": "Manikarnika"
       },
       "body": {
-        "en": "She was born Manikarnika in Varanasi, probably around 1828 (sources differ on the year). As a child she learned riding and sword-fighting, which was unusual for a girl at the time.",
-        "hi": "उनका जन्म वाराणसी में मणिकर्णिका के नाम से हुआ, शायद 1828 के आसपास (साल पर स्रोत अलग-अलग हैं)। बचपन में उन्होंने घुड़सवारी और तलवारबाज़ी सीखी, जो उस समय किसी लड़की के लिए असामान्य था।"
+        "en": "She was born Manikarnika in Varanasi, probably around 1828 (sources differ on the year). As a child she learned riding and sword-fighting, which was unusual for a girl at the time."
       },
       "sourceIds": [
         "s1",
@@ -48,12 +41,10 @@
     },
     {
       "heading": {
-        "en": "Queen of Jhansi",
-        "hi": "झाँसी की रानी"
+        "en": "Queen of Jhansi"
       },
       "body": {
-        "en": "In 1842 (some sources say later) she married Gangadhar Rao, the Maharaja of Jhansi, and took the name Lakshmibai. Their son died as a baby. Shortly before the Maharaja died in 1853, the couple adopted a boy, Damodar Rao.",
-        "hi": "1842 में (कुछ स्रोत बाद की तारीख़ बताते हैं) उनका विवाह झाँसी के महाराजा गंगाधर राव से हुआ और उनका नाम लक्ष्मीबाई रखा गया। उनका बेटा बचपन में ही चल बसा। 1853 में महाराजा की मृत्यु से कुछ पहले दंपति ने दामोदर राव नाम के बालक को गोद लिया।"
+        "en": "In 1842 (some sources say later) she married Gangadhar Rao, the Maharaja of Jhansi, and took the name Lakshmibai. Their son died as a baby. Shortly before the Maharaja died in 1853, the couple adopted a boy, Damodar Rao."
       },
       "sourceIds": [
         "s2"
@@ -61,12 +52,10 @@
     },
     {
       "heading": {
-        "en": "The Doctrine of Lapse",
-        "hi": "हड़प नीति"
+        "en": "The Doctrine of Lapse"
       },
       "body": {
-        "en": "Governor-General Dalhousie refused to accept the adopted son as heir. Under the Doctrine of Lapse, the East India Company annexed Jhansi in 1854 and offered the Rani a pension.",
-        "hi": "गवर्नर-जनरल डलहौज़ी ने गोद लिए बेटे को वारिस मानने से इनकार कर दिया। हड़प नीति (डॉक्ट्रिन ऑफ़ लैप्स) के तहत ईस्ट इंडिया कंपनी ने 1854 में झाँसी को अपने राज्य में मिला लिया और रानी को पेंशन देने की पेशकश की।"
+        "en": "Governor-General Dalhousie refused to accept the adopted son as heir. Under the Doctrine of Lapse, the East India Company annexed Jhansi in 1854 and offered the Rani a pension."
       },
       "sourceIds": [
         "s1",
@@ -75,12 +64,10 @@
     },
     {
       "heading": {
-        "en": "1857: she takes charge",
-        "hi": "1857: रानी ने कमान संभाली"
+        "en": "1857: she takes charge"
       },
       "body": {
-        "en": "When the revolt of 1857 reached Jhansi, the Rani took control of the state. She strengthened the fort, raised troops and ran the administration herself.",
-        "hi": "जब 1857 का विद्रोह झाँसी पहुँचा, तो रानी ने राज्य की कमान संभाली। उन्होंने किले को मज़बूत किया, सेना जुटाई और ख़ुद शासन चलाया।"
+        "en": "When the revolt of 1857 reached Jhansi, the Rani took control of the state. She strengthened the fort, raised troops and ran the administration herself."
       },
       "sourceIds": [
         "s1",
@@ -89,12 +76,10 @@
     },
     {
       "heading": {
-        "en": "The siege of Jhansi",
-        "hi": "झाँसी की घेराबंदी"
+        "en": "The siege of Jhansi"
       },
       "body": {
-        "en": "In March 1858 British forces under Sir Hugh Rose besieged Jhansi. The fort held for under two weeks. When the city fell in April, the Rani escaped at night with a small group and rode to Kalpi.",
-        "hi": "मार्च 1858 में सर ह्यू रोज़ के नेतृत्व में अंग्रेज़ी सेना ने झाँसी को घेर लिया। किला दो हफ़्ते से कम टिका। अप्रैल में शहर गिरने पर रानी रात में कुछ साथियों के साथ निकलीं और कालपी पहुँचीं।"
+        "en": "In March 1858 British forces under Sir Hugh Rose besieged Jhansi. The fort held for under two weeks. When the city fell in April, the Rani escaped at night with a small group and rode to Kalpi."
       },
       "sourceIds": [
         "s2"
@@ -102,12 +87,10 @@
     },
     {
       "heading": {
-        "en": "Gwalior",
-        "hi": "ग्वालियर"
+        "en": "Gwalior"
       },
       "body": {
-        "en": "With Tatya Tope and other leaders, she helped take the fort of Gwalior in June 1858. British troops attacked soon after.",
-        "hi": "तात्या टोपे और दूसरे नेताओं के साथ उन्होंने जून 1858 में ग्वालियर का किला जीतने में मदद की। जल्द ही अंग्रेज़ी सेना ने हमला कर दिया।"
+        "en": "With Tatya Tope and other leaders, she helped take the fort of Gwalior in June 1858. British troops attacked soon after."
       },
       "sourceIds": [
         "s1",
@@ -116,12 +99,10 @@
     },
     {
       "heading": {
-        "en": "Her last battle",
-        "hi": "उनकी आख़िरी लड़ाई"
+        "en": "Her last battle"
       },
       "body": {
-        "en": "She died fighting near Gwalior in June 1858, dressed as a man. Her exact age is disputed; she was probably under 30.",
-        "hi": "जून 1858 में ग्वालियर के पास पुरुष वेश में लड़ते हुए उनकी मृत्यु हुई। उनकी सही उम्र पर मतभेद है; शायद 30 से कम।"
+        "en": "She died fighting near Gwalior in June 1858, dressed as a man. Her exact age is disputed; she was probably under 30."
       },
       "sourceIds": [
         "s1",
@@ -130,12 +111,10 @@
     },
     {
       "heading": {
-        "en": "Khoob ladi mardani",
-        "hi": "ख़ूब लड़ी मर्दानी"
+        "en": "Khoob ladi mardani"
       },
       "body": {
-        "en": "Subhadra Kumari Chauhan's Hindi poem 'Jhansi ki Rani' made her a household name for generations of schoolchildren. Its line 'khoob ladi mardani, woh to Jhansi wali rani thi' is still recited today.",
-        "hi": "सुभद्रा कुमारी चौहान की कविता 'झाँसी की रानी' ने उन्हें पीढ़ियों तक हर स्कूली बच्चे का जाना-पहचाना नाम बना दिया। इसकी पंक्ति 'ख़ूब लड़ी मर्दानी, वह तो झाँसी वाली रानी थी' आज भी सुनाई जाती है।"
+        "en": "Subhadra Kumari Chauhan's Hindi poem 'Jhansi ki Rani' made her a household name for generations of schoolchildren. Its line 'khoob ladi mardani, woh to Jhansi wali rani thi' is still recited today."
       },
       "sourceIds": [
         "s2",
@@ -146,77 +125,62 @@
   "quiz": [
     {
       "question": {
-        "en": "What was Rani Lakshmibai's childhood name?",
-        "hi": "रानी लक्ष्मीबाई का बचपन का नाम क्या था?"
+        "en": "What was Rani Lakshmibai's childhood name?"
       },
       "options": [
         {
-          "en": "Manikarnika",
-          "hi": "मणिकर्णिका"
+          "en": "Manikarnika"
         },
         {
-          "en": "Ahilya",
-          "hi": "अहिल्या"
+          "en": "Ahilya"
         },
         {
-          "en": "Jhalkari",
-          "hi": "झलकारी"
+          "en": "Jhalkari"
         }
       ],
       "answerIndex": 0,
       "explain": {
-        "en": "She was born Manikarnika in Varanasi.",
-        "hi": "उनका जन्म वाराणसी में मणिकर्णिका के नाम से हुआ था।"
+        "en": "She was born Manikarnika in Varanasi."
       }
     },
     {
       "question": {
-        "en": "Which policy was used to annex Jhansi in 1854?",
-        "hi": "1854 में झाँसी को किस नीति के तहत हड़पा गया?"
+        "en": "Which policy was used to annex Jhansi in 1854?"
       },
       "options": [
         {
-          "en": "Subsidiary Alliance",
-          "hi": "सहायक संधि"
+          "en": "Subsidiary Alliance"
         },
         {
-          "en": "Doctrine of Lapse",
-          "hi": "हड़प नीति (डॉक्ट्रिन ऑफ़ लैप्स)"
+          "en": "Doctrine of Lapse"
         },
         {
-          "en": "Permanent Settlement",
-          "hi": "स्थायी बंदोबस्त"
+          "en": "Permanent Settlement"
         }
       ],
       "answerIndex": 1,
       "explain": {
-        "en": "Dalhousie's Doctrine of Lapse refused adopted heirs, so the Company took over the state.",
-        "hi": "डलहौज़ी की हड़प नीति गोद लिए वारिस को नहीं मानती थी, इसलिए कंपनी ने राज्य ले लिया।"
+        "en": "Dalhousie's Doctrine of Lapse refused adopted heirs, so the Company took over the state."
       }
     },
     {
       "question": {
-        "en": "Which fort did she help capture in June 1858?",
-        "hi": "जून 1858 में उन्होंने किस किले को जीतने में मदद की?"
+        "en": "Which fort did she help capture in June 1858?"
       },
       "options": [
         {
-          "en": "Agra",
-          "hi": "आगरा"
+          "en": "Agra"
         },
         {
-          "en": "Chittorgarh",
-          "hi": "चित्तौड़गढ़"
+          "en": "Chittorgarh"
         },
         {
-          "en": "Gwalior",
-          "hi": "ग्वालियर"
+          "en": "Gwalior"
         }
       ],
       "answerIndex": 2,
       "explain": {
-        "en": "With Tatya Tope she helped take Gwalior, where she fell in battle days later.",
-        "hi": "तात्या टोपे के साथ उन्होंने ग्वालियर जीता, जहाँ कुछ दिनों बाद वे लड़ते हुए शहीद हुईं।"
+        "en": "With Tatya Tope she helped take Gwalior, where she fell in battle days later."
       }
     }
   ],
@@ -256,84 +220,68 @@
   },
   "short": {
     "title": {
-      "en": "The queen they tried to erase",
-      "hi": "जिस रानी को मिटाना चाहा"
+      "en": "The queen they tried to erase"
     },
     "beats": [
       {
         "say": {
-          "en": "In 1853 the Maharaja of Jhansi died, shortly after adopting a son.",
-          "hi": "1853 में झाँसी के महाराजा की मृत्यु हुई, एक बेटा गोद लेने के कुछ ही समय बाद।"
+          "en": "In 1853 the Maharaja of Jhansi died, shortly after adopting a son."
         },
         "caption": {
-          "en": "Jhansi, 1853",
-          "hi": "झाँसी, 1853"
+          "en": "Jhansi, 1853"
         }
       },
       {
         "say": {
-          "en": "The East India Company refused to accept the boy, and in 1854 it took the kingdom.",
-          "hi": "ईस्ट इंडिया कंपनी ने उस बालक को वारिस नहीं माना और 1854 में राज्य हड़प लिया।"
+          "en": "The East India Company refused to accept the boy, and in 1854 it took the kingdom."
         },
         "caption": {
-          "en": "1854: Jhansi annexed",
-          "hi": "1854: झाँसी हड़पा गया"
+          "en": "1854: Jhansi annexed"
         }
       },
       {
         "say": {
-          "en": "The widow they offered a pension to was Rani Lakshmibai.",
-          "hi": "जिस विधवा को उन्होंने पेंशन दी, वो थीं रानी लक्ष्मीबाई।"
+          "en": "The widow they offered a pension to was Rani Lakshmibai."
         },
         "caption": {
-          "en": "Rani Lakshmibai",
-          "hi": "रानी लक्ष्मीबाई"
+          "en": "Rani Lakshmibai"
         }
       },
       {
         "say": {
-          "en": "When the revolt of 1857 reached Jhansi, she took charge of the state and its fort.",
-          "hi": "जब 1857 का विद्रोह झाँसी पहुँचा, तो उन्होंने राज्य और किले की कमान संभाली।"
+          "en": "When the revolt of 1857 reached Jhansi, she took charge of the state and its fort."
         },
         "caption": {
-          "en": "1857: she takes charge",
-          "hi": "1857: रानी ने कमान संभाली"
+          "en": "1857: she takes charge"
         }
       },
       {
         "say": {
-          "en": "In 1858 the British besieged Jhansi. When it fell, she escaped at night to Kalpi.",
-          "hi": "1858 में अंग्रेज़ों ने झाँसी घेर लिया। शहर गिरा तो वे रात में कालपी निकल गईं।"
+          "en": "In 1858 the British besieged Jhansi. When it fell, she escaped at night to Kalpi."
         },
         "caption": {
-          "en": "1858: siege, then escape",
-          "hi": "1858: घेराबंदी, फिर निकलना"
+          "en": "1858: siege, then escape"
         }
       },
       {
         "say": {
-          "en": "With Tatya Tope she helped capture Gwalior fort.",
-          "hi": "तात्या टोपे के साथ उन्होंने ग्वालियर का किला जीता।"
+          "en": "With Tatya Tope she helped capture Gwalior fort."
         },
         "caption": {
-          "en": "Gwalior fort taken",
-          "hi": "ग्वालियर किला जीता"
+          "en": "Gwalior fort taken"
         }
       },
       {
         "say": {
-          "en": "Days later, in June 1858, she died fighting near Gwalior, dressed as a man. She was probably not yet thirty.",
-          "hi": "कुछ दिन बाद, जून 1858 में, वे ग्वालियर के पास पुरुष वेश में लड़ते हुए शहीद हुईं। उनकी उम्र शायद तीस भी नहीं थी।"
+          "en": "Days later, in June 1858, she died fighting near Gwalior, dressed as a man. She was probably not yet thirty."
         },
         "caption": {
-          "en": "June 1858: fell in battle",
-          "hi": "जून 1858: रणभूमि में शहीद"
+          "en": "June 1858: fell in battle"
         }
       }
     ],
     "question": {
-      "en": "Who taught you 'Khoob ladi mardani' first? Tell me in the comments.",
-      "hi": "आपको 'ख़ूब लड़ी मर्दानी' सबसे पहले किसने सिखाई? कमेंट में बताइए।"
+      "en": "Who taught you 'Khoob ladi mardani' first? Tell me in the comments."
     }
   }
 }

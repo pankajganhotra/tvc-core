@@ -1,29 +1,24 @@
 {
   "schemaVersion": 1,
   "id": "ashoka-after-kalinga",
-  "series": "itihaas",
+  "series": "history-in-60-seconds",
   "title": {
-    "en": "Ashoka after Kalinga",
-    "hi": "कलिंग के बाद अशोक"
+    "en": "Ashoka after Kalinga"
   },
   "hook": {
-    "en": "An emperor won his biggest war, then carved his regret into stone.",
-    "hi": "एक सम्राट ने अपना सबसे बड़ा युद्ध जीता, फिर अपना पछतावा पत्थर पर लिखवा दिया।"
+    "en": "An emperor won his biggest war, then carved his regret into stone."
   },
   "era": {
-    "en": "Maurya Empire",
-    "hi": "मौर्य साम्राज्य"
+    "en": "Maurya Empire"
   },
   "when": {
     "sortYear": -261,
     "label": {
-      "en": "c. 261 BCE",
-      "hi": "लगभग 261 ईसा पूर्व"
+      "en": "c. 261 BCE"
     }
   },
   "place": {
-    "en": "Kalinga (today's coastal Odisha)",
-    "hi": "कलिंग (आज का तटीय ओडिशा)"
+    "en": "Kalinga (today's coastal Odisha)"
   },
   "tags": [
     "maurya",
@@ -35,12 +30,10 @@
   "cards": [
     {
       "heading": {
-        "en": "The grandson of Chandragupta",
-        "hi": "चंद्रगुप्त का पोता"
+        "en": "The grandson of Chandragupta"
       },
       "body": {
-        "en": "Ashoka was the third Mauryan emperor, grandson of Chandragupta Maurya. He ruled from Pataliputra (near today's Patna) over most of the subcontinent, from about 268 to 232 BCE (dates vary by source).",
-        "hi": "अशोक तीसरे मौर्य सम्राट थे, चंद्रगुप्त मौर्य के पोते। उन्होंने पाटलिपुत्र (आज के पटना के पास) से लगभग 268 से 232 ईसा पूर्व तक (स्रोतों में तारीख़ें अलग हैं) उपमहाद्वीप के ज़्यादातर हिस्से पर राज किया।"
+        "en": "Ashoka was the third Mauryan emperor, grandson of Chandragupta Maurya. He ruled from Pataliputra (near today's Patna) over most of the subcontinent, from about 268 to 232 BCE (dates vary by source)."
       },
       "sourceIds": [
         "s1"
@@ -48,12 +41,10 @@
     },
     {
       "heading": {
-        "en": "The war for Kalinga",
-        "hi": "कलिंग का युद्ध"
+        "en": "The war for Kalinga"
       },
       "body": {
-        "en": "About eight years after he was crowned, Ashoka invaded Kalinga on the eastern coast. He won. Kalinga became part of the empire, but the cost in lives was enormous.",
-        "hi": "राज्याभिषेक के लगभग आठ साल बाद अशोक ने पूर्वी तट पर बसे कलिंग पर हमला किया। वे जीत गए। कलिंग साम्राज्य का हिस्सा बना, लेकिन इसकी कीमत बहुत सी जानों से चुकानी पड़ी।"
+        "en": "About eight years after he was crowned, Ashoka invaded Kalinga on the eastern coast. He won. Kalinga became part of the empire, but the cost in lives was enormous."
       },
       "sourceIds": [
         "s1",
@@ -62,12 +53,10 @@
     },
     {
       "heading": {
-        "en": "The numbers he wrote himself",
-        "hi": "जो आँकड़े उन्होंने ख़ुद लिखवाए"
+        "en": "The numbers he wrote himself"
       },
       "body": {
-        "en": "In his 13th Major Rock Edict, Ashoka says 150,000 people were deported, 100,000 were killed, and many times that number died. Rulers rarely publish their own casualty figures.",
-        "hi": "अपने 13वें बड़े शिलालेख में अशोक कहते हैं कि 1,50,000 लोगों को बंदी बनाकर ले जाया गया, 1,00,000 मारे गए, और उससे कई गुना ज़्यादा लोगों की मौत हुई। शासक अपने ही युद्ध के मृतकों की गिनती शायद ही कभी लिखवाते हैं।"
+        "en": "In his 13th Major Rock Edict, Ashoka says 150,000 people were deported, 100,000 were killed, and many times that number died. Rulers rarely publish their own casualty figures."
       },
       "sourceIds": [
         "s4"
@@ -75,12 +64,10 @@
     },
     {
       "heading": {
-        "en": "Remorse, in stone",
-        "hi": "पत्थर पर लिखा पछतावा"
+        "en": "Remorse, in stone"
       },
       "body": {
-        "en": "The same edict records his deep remorse for the suffering. From then on, he said, the only conquest worth having was conquest by dhamma: right conduct, not the sword.",
-        "hi": "उसी शिलालेख में उन्होंने इस पीड़ा पर गहरा पछतावा दर्ज किया। उन्होंने कहा कि अब से असली जीत धम्म की जीत है: सही आचरण से, तलवार से नहीं।"
+        "en": "The same edict records his deep remorse for the suffering. From then on, he said, the only conquest worth having was conquest by dhamma: right conduct, not the sword."
       },
       "sourceIds": [
         "s2",
@@ -89,12 +76,10 @@
     },
     {
       "heading": {
-        "en": "What dhamma asked",
-        "hi": "धम्म में क्या कहा गया"
+        "en": "What dhamma asked"
       },
       "body": {
-        "en": "His edicts ask people to respect parents and elders, be generous to Brahmins, ascetics and the needy, treat servants humanely, avoid needless killing of animals, and respect other people's beliefs.",
-        "hi": "उनके शिलालेख कहते हैं: माता-पिता और बड़ों का आदर करो, ब्राह्मणों, श्रमणों और ज़रूरतमंदों के प्रति उदार रहो, सेवकों से मानवीय व्यवहार करो, जानवरों को बेवजह मत मारो, और दूसरों की आस्था का सम्मान करो।"
+        "en": "His edicts ask people to respect parents and elders, be generous to Brahmins, ascetics and the needy, treat servants humanely, avoid needless killing of animals, and respect other people's beliefs."
       },
       "sourceIds": [
         "s2"
@@ -102,12 +87,10 @@
     },
     {
       "heading": {
-        "en": "Edicts across the empire",
-        "hi": "पूरे साम्राज्य में शिलालेख"
+        "en": "Edicts across the empire"
       },
       "body": {
-        "en": "His messages were carved on rocks and pillars across the empire, mostly in Prakrit in the Brahmi script. In the northwest some used Kharosthi, and at Kandahar there are versions in Greek and Aramaic.",
-        "hi": "उनके संदेश पूरे साम्राज्य में चट्टानों और स्तंभों पर खुदवाए गए, ज़्यादातर प्राकृत भाषा और ब्राह्मी लिपि में। उत्तर-पश्चिम में कुछ खरोष्ठी में थे, और कंधार में यूनानी और अरामी भाषा में भी मिलते हैं।"
+        "en": "His messages were carved on rocks and pillars across the empire, mostly in Prakrit in the Brahmi script. In the northwest some used Kharosthi, and at Kandahar there are versions in Greek and Aramaic."
       },
       "sourceIds": [
         "s2"
@@ -115,12 +98,10 @@
     },
     {
       "heading": {
-        "en": "Forgotten, then read again",
-        "hi": "भुला दिए गए, फिर पढ़े गए"
+        "en": "Forgotten, then read again"
       },
       "body": {
-        "en": "Over the centuries people forgot how to read Brahmi. In 1837 James Prinsep deciphered it, and Ashoka's own words could be read once more.",
-        "hi": "सदियों में लोग ब्राह्मी पढ़ना भूल गए। 1837 में जेम्स प्रिंसेप ने इसे पढ़ने का तरीक़ा खोजा, और अशोक के अपने शब्द फिर से पढ़े जा सके।"
+        "en": "Over the centuries people forgot how to read Brahmi. In 1837 James Prinsep deciphered it, and Ashoka's own words could be read once more."
       },
       "sourceIds": [
         "s2"
@@ -128,12 +109,10 @@
     },
     {
       "heading": {
-        "en": "Still on every rupee note",
-        "hi": "आज भी हर नोट पर"
+        "en": "Still on every rupee note"
       },
       "body": {
-        "en": "The Lion Capital from his pillar at Sarnath became India's national emblem in 1950. The wheel on India's flag, the Ashoka Chakra, comes from the same tradition.",
-        "hi": "सारनाथ के उनके स्तंभ का सिंह शीर्ष 1950 में भारत का राष्ट्रीय प्रतीक बना। भारत के झंडे का चक्र, अशोक चक्र, भी इसी परंपरा से आया है।"
+        "en": "The Lion Capital from his pillar at Sarnath became India's national emblem in 1950. The wheel on India's flag, the Ashoka Chakra, comes from the same tradition."
       },
       "sourceIds": [
         "s3",
@@ -144,77 +123,62 @@
   "quiz": [
     {
       "question": {
-        "en": "Which edict describes the Kalinga war?",
-        "hi": "कलिंग युद्ध का वर्णन किस शिलालेख में है?"
+        "en": "Which edict describes the Kalinga war?"
       },
       "options": [
         {
-          "en": "Major Rock Edict 13",
-          "hi": "13वाँ बड़ा शिलालेख"
+          "en": "Major Rock Edict 13"
         },
         {
-          "en": "Pillar Edict 1",
-          "hi": "पहला स्तंभ लेख"
+          "en": "Pillar Edict 1"
         },
         {
-          "en": "The Allahabad inscription of Samudragupta",
-          "hi": "समुद्रगुप्त का प्रयाग अभिलेख"
+          "en": "The Allahabad inscription of Samudragupta"
         }
       ],
       "answerIndex": 0,
       "explain": {
-        "en": "Major Rock Edict 13 gives the casualty figures and Ashoka's remorse.",
-        "hi": "13वें बड़े शिलालेख में मृतकों की गिनती और अशोक का पछतावा दर्ज है।"
+        "en": "Major Rock Edict 13 gives the casualty figures and Ashoka's remorse."
       }
     },
     {
       "question": {
-        "en": "Who deciphered the Brahmi script in 1837?",
-        "hi": "1837 में ब्राह्मी लिपि किसने पढ़ी?"
+        "en": "Who deciphered the Brahmi script in 1837?"
       },
       "options": [
         {
-          "en": "William Jones",
-          "hi": "विलियम जोन्स"
+          "en": "William Jones"
         },
         {
-          "en": "James Prinsep",
-          "hi": "जेम्स प्रिंसेप"
+          "en": "James Prinsep"
         },
         {
-          "en": "Alexander Cunningham",
-          "hi": "अलेक्ज़ेंडर कनिंघम"
+          "en": "Alexander Cunningham"
         }
       ],
       "answerIndex": 1,
       "explain": {
-        "en": "James Prinsep, a scholar at the Asiatic Society in Calcutta, cracked Brahmi in 1837.",
-        "hi": "कलकत्ता की एशियाटिक सोसाइटी के विद्वान जेम्स प्रिंसेप ने 1837 में ब्राह्मी पढ़ी।"
+        "en": "James Prinsep, a scholar at the Asiatic Society in Calcutta, cracked Brahmi in 1837."
       }
     },
     {
       "question": {
-        "en": "What did India adopt as its national emblem in 1950?",
-        "hi": "1950 में भारत ने राष्ट्रीय प्रतीक किसे बनाया?"
+        "en": "What did India adopt as its national emblem in 1950?"
       },
       "options": [
         {
-          "en": "The Lion Capital of Sarnath",
-          "hi": "सारनाथ का सिंह शीर्ष"
+          "en": "The Lion Capital of Sarnath"
         },
         {
-          "en": "The Sanchi gateway",
-          "hi": "साँची का तोरण द्वार"
+          "en": "The Sanchi gateway"
         },
         {
-          "en": "The Rampurva bull",
-          "hi": "रामपुरवा का बैल"
+          "en": "The Rampurva bull"
         }
       ],
       "answerIndex": 0,
       "explain": {
-        "en": "The Lion Capital from Ashoka's pillar at Sarnath was adopted on 26 January 1950.",
-        "hi": "सारनाथ के अशोक स्तंभ का सिंह शीर्ष 26 जनवरी 1950 को अपनाया गया।"
+        "en": "The Lion Capital from Ashoka's pillar at Sarnath was adopted on 26 January 1950."
       }
     }
   ],
@@ -269,84 +233,68 @@
   },
   "short": {
     "title": {
-      "en": "The emperor who regretted winning",
-      "hi": "जीतकर पछताने वाला सम्राट"
+      "en": "The emperor who regretted winning"
     },
     "beats": [
       {
         "say": {
-          "en": "Around 261 BCE, Emperor Ashoka won the biggest war of his life.",
-          "hi": "लगभग 261 ईसा पूर्व, सम्राट अशोक ने अपने जीवन का सबसे बड़ा युद्ध जीता।"
+          "en": "Around 261 BCE, Emperor Ashoka won the biggest war of his life."
         },
         "caption": {
-          "en": "c. 261 BCE: Ashoka invades Kalinga",
-          "hi": "लगभग 261 ई.पू.: कलिंग पर हमला"
+          "en": "c. 261 BCE: Ashoka invades Kalinga"
         }
       },
       {
         "say": {
-          "en": "Then he did something almost no ruler does. He published the death toll.",
-          "hi": "फिर उन्होंने वो किया जो लगभग कोई शासक नहीं करता। उन्होंने मरने वालों की गिनती लिखवाई।"
+          "en": "Then he did something almost no ruler does. He published the death toll."
         },
         "caption": {
-          "en": "He published the death toll",
-          "hi": "उन्होंने मृतकों की गिनती लिखवाई"
+          "en": "He published the death toll"
         }
       },
       {
         "say": {
-          "en": "A hundred thousand killed. A hundred and fifty thousand taken away. Many more died after.",
-          "hi": "एक लाख मारे गए। डेढ़ लाख बंदी बनाए गए। उसके बाद और भी बहुत लोग मरे।"
+          "en": "A hundred thousand killed. A hundred and fifty thousand taken away. Many more died after."
         },
         "caption": {
-          "en": "100,000 killed · 150,000 deported",
-          "hi": "1 लाख मारे गए · 1.5 लाख बंदी"
+          "en": "100,000 killed · 150,000 deported"
         }
       },
       {
         "say": {
-          "en": "In his thirteenth rock edict he says he feels deep remorse.",
-          "hi": "अपने तेरहवें शिलालेख में वे गहरा पछतावा जताते हैं।"
+          "en": "In his thirteenth rock edict he says he feels deep remorse."
         },
         "caption": {
-          "en": "Rock Edict 13: his remorse",
-          "hi": "13वाँ शिलालेख: पछतावा"
+          "en": "Rock Edict 13: his remorse"
         }
       },
       {
         "say": {
-          "en": "From now on, he says, the only conquest that counts is conquest by dhamma.",
-          "hi": "वे कहते हैं, अब से असली जीत सिर्फ़ धम्म की जीत है।"
+          "en": "From now on, he says, the only conquest that counts is conquest by dhamma."
         },
         "caption": {
-          "en": "Conquest by dhamma, not the sword",
-          "hi": "तलवार नहीं, धम्म की जीत"
+          "en": "Conquest by dhamma, not the sword"
         }
       },
       {
         "say": {
-          "en": "He carved his messages across the empire, but for centuries nobody could read them, until James Prinsep cracked Brahmi in 1837.",
-          "hi": "उन्होंने अपने संदेश पूरे साम्राज्य में खुदवाए, पर सदियों तक कोई उन्हें पढ़ नहीं पाया, फिर 1837 में जेम्स प्रिंसेप ने ब्राह्मी पढ़ ली।"
+          "en": "He carved his messages across the empire, but for centuries nobody could read them, until James Prinsep cracked Brahmi in 1837."
         },
         "caption": {
-          "en": "1837: his edicts read again",
-          "hi": "1837: शिलालेख फिर पढ़े गए"
+          "en": "1837: his edicts read again"
         }
       },
       {
         "say": {
-          "en": "And his lions from Sarnath? They are India's national emblem today.",
-          "hi": "और सारनाथ के उनके शेर? आज वे भारत का राष्ट्रीय प्रतीक हैं।"
+          "en": "And his lions from Sarnath? They are India's national emblem today."
         },
         "caption": {
-          "en": "Sarnath lions: India's emblem",
-          "hi": "सारनाथ के शेर: राष्ट्रीय प्रतीक"
+          "en": "Sarnath lions: India's emblem"
         }
       }
     ],
     "question": {
-      "en": "Would you have trusted a king who admitted his mistakes? Tell me in the comments.",
-      "hi": "क्या आप ऐसे राजा पर भरोसा करते जो अपनी ग़लती माने? कमेंट में बताइए।"
+      "en": "Would you have trusted a king who admitted his mistakes? Tell me in the comments."
     }
   }
 }

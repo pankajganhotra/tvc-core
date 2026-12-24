@@ -10,10 +10,9 @@
     "text": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["en", "hi"],
+      "required": ["en"],
       "properties": {
-        "en": { "type": "string", "minLength": 1 },
-        "hi": { "type": "string", "minLength": 1, "pattern": "^[^A-Za-z]+$", "description": "Hindi in Devanagari script; digits and symbols allowed, Latin letters not" }
+        "en": { "type": "string", "minLength": 1 }
       }
     },
     "sourceRef": { "type": "string", "pattern": "^s[0-9]+$" }
@@ -21,7 +20,7 @@
   "properties": {
     "schemaVersion": { "const": 1 },
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Stable slug, also the file name" },
-    "series": { "const": "itihaas" },
+    "series": { "const": "history-in-60-seconds" },
     "title": { "$ref": "#/$defs/text" },
     "hook": { "$ref": "#/$defs/text", "description": "One-line teaser shown on the lesson tile" },
     "era": { "$ref": "#/$defs/text" },
@@ -98,7 +97,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["title", "beats", "question"],
-      "description": "'Itihaas in 60 seconds' script. Each beat = one narration line + a short on-screen caption.",
+      "description": "'History in 60 Seconds' script. Each beat = one narration line + a short on-screen caption.",
       "properties": {
         "title": { "$ref": "#/$defs/text" },
         "beats": {

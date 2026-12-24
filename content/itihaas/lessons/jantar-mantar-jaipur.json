@@ -1,29 +1,24 @@
 {
   "schemaVersion": 1,
   "id": "jantar-mantar-jaipur",
-  "series": "itihaas",
+  "series": "history-in-60-seconds",
   "title": {
-    "en": "Jantar Mantar: a king's giant instruments",
-    "hi": "जंतर मंतर: एक राजा के विशाल यंत्र"
+    "en": "Jantar Mantar: a king's giant instruments"
   },
   "hook": {
-    "en": "A king built a sundial as tall as a nine-storey building to read the sky more precisely.",
-    "hi": "एक राजा ने आकाश को और सटीक पढ़ने के लिए नौ मंज़िला इमारत जितनी ऊँची धूपघड़ी बनवाई।"
+    "en": "A king built a sundial as tall as a nine-storey building to read the sky more precisely."
   },
   "era": {
-    "en": "18th-century Rajputana",
-    "hi": "18वीं सदी का राजपूताना"
+    "en": "18th-century Rajputana"
   },
   "when": {
     "sortYear": 1734,
     "label": {
-      "en": "1720s-1730s",
-      "hi": "1720-1730 का दशक"
+      "en": "1720s-1730s"
     }
   },
   "place": {
-    "en": "Jaipur, Rajasthan (also Delhi, Ujjain, Varanasi)",
-    "hi": "जयपुर, राजस्थान (साथ ही दिल्ली, उज्जैन, वाराणसी)"
+    "en": "Jaipur, Rajasthan (also Delhi, Ujjain, Varanasi)"
   },
   "tags": [
     "science",
@@ -35,12 +30,10 @@
   "cards": [
     {
       "heading": {
-        "en": "The astronomer-king",
-        "hi": "खगोलशास्त्री राजा"
+        "en": "The astronomer-king"
       },
       "body": {
-        "en": "Maharaja Sawai Jai Singh II of Amber, who founded the city of Jaipur in 1727, was deeply interested in astronomy and mathematics.",
-        "hi": "आमेर के महाराजा सवाई जय सिंह द्वितीय, जिन्होंने 1727 में जयपुर नगर बसाया, खगोल विज्ञान और गणित में गहरी रुचि रखते थे।"
+        "en": "Maharaja Sawai Jai Singh II of Amber, who founded the city of Jaipur in 1727, was deeply interested in astronomy and mathematics."
       },
       "sourceIds": [
         "s1",
@@ -49,12 +42,10 @@
     },
     {
       "heading": {
-        "en": "Why build so big?",
-        "hi": "इतना बड़ा क्यों?"
+        "en": "Why build so big?"
       },
       "body": {
-        "en": "He found that the astronomical tables of his time did not match what could be seen in the sky. His idea was that very large, fixed masonry instruments would give more accurate readings.",
-        "hi": "उन्होंने पाया कि उनके समय की खगोलीय तालिकाएँ आकाश में दिखने वाली स्थिति से मेल नहीं खाती थीं। उनका विचार था कि बहुत बड़े, स्थिर चिनाई वाले यंत्र ज़्यादा सटीक माप देंगे।"
+        "en": "He found that the astronomical tables of his time did not match what could be seen in the sky. His idea was that very large, fixed masonry instruments would give more accurate readings."
       },
       "sourceIds": [
         "s2"
@@ -62,12 +53,10 @@
     },
     {
       "heading": {
-        "en": "Five observatories",
-        "hi": "पाँच वेधशालाएँ"
+        "en": "Five observatories"
       },
       "body": {
-        "en": "He built five observatories: in Delhi, Jaipur, Ujjain, Varanasi and Mathura. The one in Mathura no longer survives. Jaipur's is the largest.",
-        "hi": "उन्होंने पाँच वेधशालाएँ बनवाईं: दिल्ली, जयपुर, उज्जैन, वाराणसी और मथुरा में। मथुरा वाली अब नहीं बची। जयपुर की वेधशाला सबसे बड़ी है।"
+        "en": "He built five observatories: in Delhi, Jaipur, Ujjain, Varanasi and Mathura. The one in Mathura no longer survives. Jaipur's is the largest."
       },
       "sourceIds": [
         "s2",
@@ -76,12 +65,10 @@
     },
     {
       "heading": {
-        "en": "The Samrat Yantra",
-        "hi": "सम्राट यंत्र"
+        "en": "The Samrat Yantra"
       },
       "body": {
-        "en": "Jaipur's biggest instrument, the Samrat Yantra, is a giant sundial about 27 metres tall. Its shadow moves about 6 centimetres a minute. It is said to read local time to about two seconds; in practice a skilled observer reads it to around 20 seconds.",
-        "hi": "जयपुर का सबसे बड़ा यंत्र, सम्राट यंत्र, लगभग 27 मीटर ऊँची विशाल धूपघड़ी है। इसकी छाया हर मिनट लगभग 6 सेंटीमीटर खिसकती है। कहा जाता है कि यह स्थानीय समय लगभग दो सेकंड तक बताती है; व्यवहार में एक कुशल पर्यवेक्षक इसे लगभग 20 सेकंड तक पढ़ पाता है।"
+        "en": "Jaipur's biggest instrument, the Samrat Yantra, is a giant sundial about 27 metres tall. Its shadow moves about 6 centimetres a minute. It is said to read local time to about two seconds; in practice a skilled observer reads it to around 20 seconds."
       },
       "sourceIds": [
         "s2",
@@ -90,12 +77,10 @@
     },
     {
       "heading": {
-        "en": "Tools for the sky",
-        "hi": "आकाश के औज़ार"
+        "en": "Tools for the sky"
       },
       "body": {
-        "en": "Other instruments at Jaipur measure the positions of the Sun and stars, their height above the horizon, and the time of eclipses, all with the naked eye.",
-        "hi": "जयपुर के दूसरे यंत्र सूरज और तारों की स्थिति, क्षितिज से उनकी ऊँचाई और ग्रहण का समय नापते हैं, और यह सब नंगी आँखों से।"
+        "en": "Other instruments at Jaipur measure the positions of the Sun and stars, their height above the horizon, and the time of eclipses, all with the naked eye."
       },
       "sourceIds": [
         "s1",
@@ -104,12 +89,10 @@
     },
     {
       "heading": {
-        "en": "New tables of the sky",
-        "hi": "आकाश की नई तालिकाएँ"
+        "en": "New tables of the sky"
       },
       "body": {
-        "en": "Jai Singh's astronomers compiled new astronomical tables, known as the Zij-i Muhammad Shahi, dedicated to the Mughal emperor Muhammad Shah.",
-        "hi": "जय सिंह के खगोलशास्त्रियों ने नई खगोलीय तालिकाएँ तैयार कीं, जिन्हें 'ज़िज-ए-मुहम्मदशाही' कहा जाता है और जो मुग़ल बादशाह मुहम्मद शाह को समर्पित थीं।"
+        "en": "Jai Singh's astronomers compiled new astronomical tables, known as the Zij-i Muhammad Shahi, dedicated to the Mughal emperor Muhammad Shah."
       },
       "sourceIds": [
         "s2"
@@ -117,12 +100,10 @@
     },
     {
       "heading": {
-        "en": "World Heritage",
-        "hi": "विश्व धरोहर"
+        "en": "World Heritage"
       },
       "body": {
-        "en": "The Jantar Mantar in Jaipur became a UNESCO World Heritage Site in 2010. UNESCO calls it the most significant and best-preserved set of India's historic observatories.",
-        "hi": "जयपुर का जंतर मंतर 2010 में यूनेस्को विश्व धरोहर स्थल बना। यूनेस्को इसे भारत की ऐतिहासिक वेधशालाओं में सबसे महत्वपूर्ण और सबसे अच्छी तरह संरक्षित मानता है।"
+        "en": "The Jantar Mantar in Jaipur became a UNESCO World Heritage Site in 2010. UNESCO calls it the most significant and best-preserved set of India's historic observatories."
       },
       "sourceIds": [
         "s1"
@@ -132,77 +113,62 @@
   "quiz": [
     {
       "question": {
-        "en": "Who built the Jantar Mantar observatories?",
-        "hi": "जंतर मंतर वेधशालाएँ किसने बनवाईं?"
+        "en": "Who built the Jantar Mantar observatories?"
       },
       "options": [
         {
-          "en": "Akbar",
-          "hi": "अकबर"
+          "en": "Akbar"
         },
         {
-          "en": "Sawai Jai Singh II",
-          "hi": "सवाई जय सिंह द्वितीय"
+          "en": "Sawai Jai Singh II"
         },
         {
-          "en": "Rana Sanga",
-          "hi": "राणा सांगा"
+          "en": "Rana Sanga"
         }
       ],
       "answerIndex": 1,
       "explain": {
-        "en": "Sawai Jai Singh II, who also founded Jaipur in 1727.",
-        "hi": "सवाई जय सिंह द्वितीय, जिन्होंने 1727 में जयपुर भी बसाया।"
+        "en": "Sawai Jai Singh II, who also founded Jaipur in 1727."
       }
     },
     {
       "question": {
-        "en": "What is the Samrat Yantra?",
-        "hi": "सम्राट यंत्र क्या है?"
+        "en": "What is the Samrat Yantra?"
       },
       "options": [
         {
-          "en": "A giant sundial",
-          "hi": "एक विशाल धूपघड़ी"
+          "en": "A giant sundial"
         },
         {
-          "en": "A telescope",
-          "hi": "एक दूरबीन"
+          "en": "A telescope"
         },
         {
-          "en": "A water clock",
-          "hi": "एक जल घड़ी"
+          "en": "A water clock"
         }
       ],
       "answerIndex": 0,
       "explain": {
-        "en": "About 27 m tall; a skilled observer can read local time from it to within seconds.",
-        "hi": "लगभग 27 मीटर ऊँची; कुशल पर्यवेक्षक इससे स्थानीय समय कुछ सेकंड तक पढ़ सकता है।"
+        "en": "About 27 m tall; a skilled observer can read local time from it to within seconds."
       }
     },
     {
       "question": {
-        "en": "Which of Jai Singh's five observatories no longer survives?",
-        "hi": "जय सिंह की पाँच वेधशालाओं में से कौन-सी अब नहीं बची?"
+        "en": "Which of Jai Singh's five observatories no longer survives?"
       },
       "options": [
         {
-          "en": "Ujjain",
-          "hi": "उज्जैन"
+          "en": "Ujjain"
         },
         {
-          "en": "Varanasi",
-          "hi": "वाराणसी"
+          "en": "Varanasi"
         },
         {
-          "en": "Mathura",
-          "hi": "मथुरा"
+          "en": "Mathura"
         }
       ],
       "answerIndex": 2,
       "explain": {
-        "en": "Delhi, Jaipur, Ujjain and Varanasi survive; Mathura's is gone.",
-        "hi": "दिल्ली, जयपुर, उज्जैन और वाराणसी बची हैं; मथुरा वाली नहीं रही।"
+        "en": "Delhi, Jaipur, Ujjain and Varanasi survive; Mathura's is gone."
       }
     }
   ],
@@ -241,84 +207,68 @@
   },
   "short": {
     "title": {
-      "en": "A sundial that reads time to seconds",
-      "hi": "सेकंडों तक समय बताने वाली धूपघड़ी"
+      "en": "A sundial that reads time to seconds"
     },
     "beats": [
       {
         "say": {
-          "en": "In the 1700s, a king in Rajasthan decided the instruments of his time weren't good enough.",
-          "hi": "1700 के दशक में राजस्थान के एक राजा को लगा कि उनके समय के यंत्र काफ़ी सटीक नहीं हैं।"
+          "en": "In the 1700s, a king in Rajasthan decided the instruments of his time weren't good enough."
         },
         "caption": {
-          "en": "Jaipur, 1700s",
-          "hi": "जयपुर, 1700 का दशक"
+          "en": "Jaipur, 1700s"
         }
       },
       {
         "say": {
-          "en": "He was Sawai Jai Singh the second, the founder of Jaipur.",
-          "hi": "वे थे सवाई जय सिंह द्वितीय, जयपुर के संस्थापक।"
+          "en": "He was Sawai Jai Singh the second, the founder of Jaipur."
         },
         "caption": {
-          "en": "Sawai Jai Singh II",
-          "hi": "सवाई जय सिंह द्वितीय"
+          "en": "Sawai Jai Singh II"
         }
       },
       {
         "say": {
-          "en": "His idea: build instruments huge, in stone, so the readings are more precise.",
-          "hi": "उनका विचार: यंत्र विशाल बनाओ, पत्थर के, ताकि माप और सटीक हो।"
+          "en": "His idea: build instruments huge, in stone, so the readings are more precise."
         },
         "caption": {
-          "en": "Bigger = more precise",
-          "hi": "बड़ा = ज़्यादा सटीक"
+          "en": "Bigger = more precise"
         }
       },
       {
         "say": {
-          "en": "He built observatories in Delhi, Jaipur, Ujjain, Varanasi and Mathura.",
-          "hi": "उन्होंने दिल्ली, जयपुर, उज्जैन, वाराणसी और मथुरा में वेधशालाएँ बनवाईं।"
+          "en": "He built observatories in Delhi, Jaipur, Ujjain, Varanasi and Mathura."
         },
         "caption": {
-          "en": "Five observatories",
-          "hi": "पाँच वेधशालाएँ"
+          "en": "Five observatories"
         }
       },
       {
         "say": {
-          "en": "Jaipur's Samrat Yantra is a sundial about twenty seven metres tall.",
-          "hi": "जयपुर का सम्राट यंत्र लगभग सत्ताईस मीटर ऊँची धूपघड़ी है।"
+          "en": "Jaipur's Samrat Yantra is a sundial about twenty seven metres tall."
         },
         "caption": {
-          "en": "Samrat Yantra: about 27 m",
-          "hi": "सम्राट यंत्र: लगभग 27 मीटर"
+          "en": "Samrat Yantra: about 27 m"
         }
       },
       {
         "say": {
-          "en": "Its shadow moves about six centimetres a minute, so you can read the time to within seconds.",
-          "hi": "इसकी छाया हर मिनट लगभग छह सेंटीमीटर खिसकती है, इसलिए समय सेकंडों तक पढ़ा जा सकता है।"
+          "en": "Its shadow moves about six centimetres a minute, so you can read the time to within seconds."
         },
         "caption": {
-          "en": "Time, read to the seconds",
-          "hi": "सेकंडों तक सटीक समय"
+          "en": "Time, read to the seconds"
         }
       },
       {
         "say": {
-          "en": "Since 2010 it has been a UNESCO World Heritage Site.",
-          "hi": "2010 से ये यूनेस्को विश्व धरोहर स्थल है।"
+          "en": "Since 2010 it has been a UNESCO World Heritage Site."
         },
         "caption": {
-          "en": "UNESCO World Heritage, 2010",
-          "hi": "यूनेस्को विश्व धरोहर, 2010"
+          "en": "UNESCO World Heritage, 2010"
         }
       }
     ],
     "question": {
-      "en": "Have you stood inside Jantar Mantar? Which city? Comment below.",
-      "hi": "क्या आप जंतर मंतर गए हैं? किस शहर का? कमेंट कीजिए।"
+      "en": "Have you stood inside Jantar Mantar? Which city? Comment below."
     }
   }
 }
