@@ -1,7 +1,8 @@
-"""Render one 'Itihaas in 60 seconds' Short (1080x1920, H.264/AAC) from a lesson JSON, on CPU.
+"""Render one 'History in 60 Seconds' Short (English only, owner rule 2026-12-24) (1080x1920, H.264/AAC) from a lesson JSON, on CPU.
 
-usage: python3 render_short.py LESSON.json en|hi OUT.mp4 [--image photo.jpg --credit "Photo: ..."]
-needs: edge-tts (free Microsoft neural voices), Pillow with raqm (Devanagari shaping), ffmpeg/ffprobe,
+usage: python3 render_short.py LESSON.json en|hi OUT.mp4 --voice-dir DIR [--image photo.jpg --credit "Photo: ..."]
+DIR = a finished ~/.tvc/voice-queue/done/itihaas-<slug>-<lang> job: line0.wav.. in the Arjun clone (owner rule:
+no stock TTS voices). needs: Pillow with raqm (Devanagari shaping), ffmpeg/ffprobe,
 fonts Inter + Noto Sans Devanagari (OFL) in $ITIHAAS_FONTS (default ./fonts).
 Readable-type rule: one sans family per script, bold captions >= 76 px, subtitles >= 48 px, high contrast
 on a darkened background, nothing in the bottom 18% (platform UI) except the small photo credit.
@@ -11,9 +12,7 @@ import argparse, json, os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-VOICE = {"en": "en-IN-PrabhatNeural", "hi": "hi-IN-MadhurNeural"}
-RATE = {"en": "+10%", "hi": "+15%"}  # both still sound natural; keeps a 110-word script under 60 s
-BRAND = {"en": "Itihaas in 60 seconds", "hi": "इतिहास, 60 सेकंड में"}
+BRAND = {"en": "History in 60 Seconds"}
 INK, MUTED, SAFFRON, NIGHT = (250, 246, 238), (226, 220, 208), (242, 169, 59), (20, 22, 44)
 GAP = 0.25  # silence after each line
 
@@ -35,15 +34,6 @@ def wrap(draw, text, f, width):
         else:
             lines.append(cur); cur = w
     return lines + ([cur] if cur else [])
-
-
-def tts(text, lang, out):
-    for _ in range(3):
-        r = subprocess.run([sys.executable, "-m", "edge_tts", "--voice", VOICE[lang], "--rate", RATE[lang],
-                            "--text", text, "--write-media", out], capture_output=True, timeout=90)
-        if r.returncode == 0 and os.path.getsize(out) > 1000:
-            return
-    sys.exit(f"tts failed: {r.stderr[-300:]}")
 
 
 def duration(path):
@@ -107,7 +97,8 @@ def overlay(lang, beat_i, n_beats, caption, say, when, credit, is_question):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("lesson"); ap.add_argument("lang", choices=["en", "hi"]); ap.add_argument("out")
+    ap.add_argument("lesson"); ap.add_argument("lang", choices=["en"]); ap.add_argument("out")
+    ap.add_argument("--voice-dir", required=True)
     ap.add_argument("--image"); ap.add_argument("--credit", default="")
     a = ap.parse_args()
     L = json.load(open(a.lesson))
@@ -116,7 +107,9 @@ def main():
     tmp = tempfile.mkdtemp(prefix="itihaas-")
     clips, segs, t = [], [], 0.0
     for i, (_, say, _) in enumerate(lines):
-        p = os.path.join(tmp, f"{i}.mp3"); tts(say, a.lang, p)
+        p = os.path.join(a.voice_dir, f"line{i}.wav")
+        if not os.path.exists(p):
+            sys.exit(f"missing narration {p}")
         dur = duration(p) + GAP + (1.2 if i == len(lines) - 1 else 0)
         clips.append((p, dur)); segs.append((t, t + dur)); t += dur
     total = t
