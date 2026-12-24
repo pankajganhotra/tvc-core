@@ -1,4 +1,4 @@
-"""Render one 'Itihaas in 60 seconds' Short (1080x1920, H.264/AAC) from a lesson JSON, on CPU.
+"""Render one 'History in 60 Seconds' Short (English only, owner rule 2026-12-24) (1080x1920, H.264/AAC) from a lesson JSON, on CPU.
 
 usage: python3 render_short.py LESSON.json en|hi OUT.mp4 --voice-dir DIR [--image photo.jpg --credit "Photo: ..."]
 DIR = a finished ~/.tvc/voice-queue/done/itihaas-<slug>-<lang> job: line0.wav.. in the Arjun clone (owner rule:
@@ -12,7 +12,7 @@ import argparse, json, os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-BRAND = {"en": "Itihaas in 60 seconds", "hi": "इतिहास, 60 सेकंड में"}
+BRAND = {"en": "History in 60 Seconds"}
 INK, MUTED, SAFFRON, NIGHT = (250, 246, 238), (226, 220, 208), (242, 169, 59), (20, 22, 44)
 GAP = 0.25  # silence after each line
 
@@ -97,7 +97,7 @@ def overlay(lang, beat_i, n_beats, caption, say, when, credit, is_question):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("lesson"); ap.add_argument("lang", choices=["en", "hi"]); ap.add_argument("out")
+    ap.add_argument("lesson"); ap.add_argument("lang", choices=["en"]); ap.add_argument("out")
     ap.add_argument("--voice-dir", required=True)
     ap.add_argument("--image"); ap.add_argument("--credit", default="")
     a = ap.parse_args()

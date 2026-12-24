@@ -7,6 +7,7 @@ import json, subprocess, sys, urllib.parse, urllib.request, uuid
 
 slug, lang, mp4, when = sys.argv[1:5]
 replace = "--replace" in sys.argv[5:]
+assert lang == "en", "English only (owner rule 2026-12-24)"
 VOICE = {"voice": {"name": "clone:arjun"}}  # the publisher holds any video that does not name its voice
 key = f"{slug}-{lang}"
 DB = open("/home/user/.tvc/supabase-reelfarm-dburl").read().strip()
@@ -28,12 +29,10 @@ if existing and not replace:
 if replace and not existing:
     sys.exit(f"{key}: nothing to replace")
 
-brand = {"en": "Itihaas in 60 seconds", "hi": "इतिहास, 60 सेकंड में"}[lang]
+brand = "History in 60 Seconds"
 src = "; ".join(s["publisher"] for s in L["sources"][:3])
-caption = f"{L['title'][lang]} | {brand}\n\n{L['hook'][lang]}\n\n" + \
-    ("Sources: " if lang == "en" else "स्रोत: ") + src
-tags = (["#history", "#indianhistory", "#itihaas"] if lang == "en" else ["#इतिहास", "#history", "#itihaas"]) + \
-    [f"#{t}" for t in L["tags"][:3]]
+caption = f"{L['title'][lang]} | {brand}\n\n{L['hook'][lang]}\n\nSources: " + src
+tags = ["#history", "#indianhistory", "#historyin60seconds"] + [f"#{t}" for t in L["tags"][:3]]
 
 gen = existing or str(uuid.uuid4())
 path = f"{WS}/{gen}/final.mp4"
@@ -75,8 +74,8 @@ if replace:
         str(round(dur)), str(len(data)), gen)
     sql("update generations set ai_metadata = coalesce(ai_metadata, '{}'::jsonb) || :'p0'::jsonb where id = :'p1'",
         json.dumps(VOICE), gen)
-    post = sql("update scheduled_posts set scheduled_for = :'p0' where generation_id = :'p1' and status = 'queued' "
-               "returning id", when, gen)
+    post = sql("update scheduled_posts set scheduled_for = :'p0', caption = :'p2', hashtags = :'p3'::jsonb "
+               "where generation_id = :'p1' and status = 'queued' returning id", when, gen, caption, json.dumps(tags))
     assert post, f"{key}: no queued post to reschedule"
     print(json.dumps({"key": key, "replaced": gen, "post": post, "when": when, "seconds": round(dur, 1)}))
     sys.exit()
