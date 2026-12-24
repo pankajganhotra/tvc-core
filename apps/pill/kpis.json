@@ -1,0 +1,14 @@
+{
+  "fetchedAt": "2026-12-24T10:47:28+00:00",
+  "errors": [],
+  "reviews": {
+    "count": 0,
+    "average": null,
+    "latest": []
+  },
+  "vitals": {
+    "crashRate": null,
+    "anrRate": null,
+    "window": "2026-11-25..2026-12-23"
+  }
+}
