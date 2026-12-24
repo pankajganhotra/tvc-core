@@ -32,7 +32,7 @@ Collects or shares data: **yes**, all through the Google ads SDK. Encrypted in t
 | Crash logs, diagnostics | yes | yes | Advertising, analytics, fraud prevention |
 | Device or other IDs | yes | yes | Advertising, analytics, fraud prevention |
 
-Name, picture, scores and owned items stay on the phone: not collected. Purchase history: Google Play processes payments and the app only reads what the account owns on the device, so not collected. Compare with Google's current ads SDK data disclosure before filing.
+Name, picture and owned items stay on the phone: not collected. If the player signs in to Google Play Games (optional), their player ID and best score go to Google: declare User IDs and Other in-app activity as collected, optional, for app functionality. Purchase history: Google Play processes payments and the app only reads what the account owns on the device, so not collected. Compare with Google's current ads SDK data disclosure before filing.
 
 ## 4. Products (Monetise > One-time products; needs a payments profile and a bundle with billing uploaded first)
 

@@ -67,6 +67,11 @@
       "purpose": "Processing in-app purchases and subscriptions",
       "policyUrl": "https://policies.google.com/privacy"
     },
+    "google-play-games": {
+      "name": "Google Play Games Services",
+      "purpose": "Optional sign-in, leaderboards and achievements",
+      "policyUrl": "https://policies.google.com/privacy"
+    },
     "revenuecat": {
       "name": "RevenueCat",
       "purpose": "Managing purchases and subscriptions",

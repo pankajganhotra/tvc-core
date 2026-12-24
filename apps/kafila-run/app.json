@@ -15,7 +15,7 @@
     "ads": true,
     "analytics": false,
     "crashReporting": false,
-    "purchases": false,
+    "purchases": true,
     "childDirected": false,
     "dataCollected": [
       {
@@ -35,10 +35,24 @@
         "purpose": "Ad delivery and measurement (Google AdMob SDK)",
         "shared": true,
         "optional": false
+      },
+      {
+        "type": "Play Games player name and ID",
+        "purpose": "Sign-in with Google Play Games, only if you choose it. Your player name can fill in your name in the game",
+        "shared": true,
+        "optional": true
+      },
+      {
+        "type": "Game scores and achievements",
+        "purpose": "Leaderboards and achievements in Google Play Games, only if you sign in",
+        "shared": true,
+        "optional": true
       }
     ],
     "thirdParties": [
-      "admob"
+      "admob",
+      "google-play-billing",
+      "google-play-games"
     ],
     "extra": ""
   },
