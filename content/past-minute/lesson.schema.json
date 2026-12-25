@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/pankajganhotra/tvc-core/content/itihaas/lesson.schema.json",
+  "$id": "https://github.com/pankajganhotra/tvc-core/content/past-minute/lesson.schema.json",
   "title": "TVC lesson (lesson-engine contract v1)",
   "description": "One lesson = one person or event, 6-8 cards, a 3-question quiz, 2+ sources, a fact-check record and a 60-second Short script. Every user-facing string is bilingual {en, hi}. lib/lessons.ts mirrors this file and `pnpm check` validates every lesson against it.",
   "type": "object",
@@ -10,7 +10,7 @@
     "text": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["en", "hi"],
+      "required": ["en"],
       "properties": {
         "en": { "type": "string", "minLength": 1 },
         "hi": { "type": "string", "minLength": 1, "pattern": "^[^A-Za-z]+$", "description": "Hindi in Devanagari script; digits and symbols allowed, Latin letters not" }
@@ -21,7 +21,7 @@
   "properties": {
     "schemaVersion": { "const": 1 },
     "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Stable slug, also the file name" },
-    "series": { "const": "itihaas" },
+    "series": { "const": "past-minute" },
     "title": { "$ref": "#/$defs/text" },
     "hook": { "$ref": "#/$defs/text", "description": "One-line teaser shown on the lesson tile" },
     "era": { "$ref": "#/$defs/text" },
@@ -98,7 +98,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["title", "beats", "question"],
-      "description": "'Itihaas in 60 seconds' script. Each beat = one narration line + a short on-screen caption.",
+      "description": "'Past Minute' script. Each beat = one narration line + a short on-screen caption.",
       "properties": {
         "title": { "$ref": "#/$defs/text" },
         "beats": {

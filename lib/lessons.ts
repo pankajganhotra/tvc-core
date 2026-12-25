@@ -1,4 +1,4 @@
-// Lesson-engine contract v1 (Itihaas and later lesson apps). Mirrors content/itihaas/lesson.schema.json,
+// Lesson-engine contract v1 (Past Minute and later lesson apps). Mirrors content/past-minute/lesson.schema.json,
 // plus the cross-field rules a JSON Schema can't express. `pnpm check` runs it over every lesson file.
 import fs from "node:fs";
 import path from "node:path";
@@ -8,7 +8,8 @@ import { z } from "zod";
 const LATIN = /[A-Za-z]/;
 const text = z.strictObject({
   en: z.string().min(1),
-  hi: z.string().min(1).refine((s) => !LATIN.test(s), "hi must be Devanagari, no Latin letters"),
+  // English is the default (TVC-247); Hindi is an optional translation.
+  hi: z.string().min(1).refine((s) => !LATIN.test(s), "hi must be Devanagari, no Latin letters").optional(),
 });
 const sourceRef = z.string().regex(/^s[0-9]+$/);
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -16,7 +17,7 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 export const lessonSchema = z.strictObject({
   schemaVersion: z.literal(1),
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-  series: z.literal("itihaas"),
+  series: z.literal("past-minute"),
   title: text,
   hook: text,
   era: text,
@@ -60,7 +61,7 @@ export const lessonSchema = z.strictObject({
 
 export type Lesson = z.infer<typeof lessonSchema>;
 
-const words = (s: string) => s.trim().split(/\s+/).length;
+const words = (s?: string) => (s ? s.trim().split(/\s+/).length : 0);
 // ~2.6 spoken words a second; the Short must fit in 60 s with the closing question.
 export const MAX_SHORT_WORDS = 150;
 export const MAX_CAPTION_WORDS = 8;
@@ -92,11 +93,11 @@ export function checkLesson(raw: unknown, fileId?: string): string[] {
   return errs;
 }
 
-export function lessonDir(series = "itihaas") {
+export function lessonDir(series = "past-minute") {
   return path.join(process.env.REGISTRY_DIR ?? ".", "content", series, "lessons");
 }
 
-export function loadLessons(series = "itihaas"): { file: string; raw: unknown }[] {
+export function loadLessons(series = "past-minute"): { file: string; raw: unknown }[] {
   const dir = lessonDir(series);
   if (!fs.existsSync(dir)) return [];
   return fs
