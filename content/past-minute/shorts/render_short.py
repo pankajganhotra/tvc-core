@@ -1,8 +1,8 @@
-"""Render one 'Itihaas in 60 seconds' Short (1080x1920, H.264/AAC) from a lesson JSON, on CPU.
+"""Render one 'Past Minute' Short (1080x1920, H.264/AAC) from a lesson JSON, on CPU.
 
-usage: python3 render_short.py LESSON.json en|hi OUT.mp4 [--image photo.jpg --credit "Photo: ..."]
+usage: python3 render_short.py LESSON.json OUT.mp4 [--lang en|hi] [--image photo.jpg --credit "Photo: ..."]  (English by default)
 needs: edge-tts (free Microsoft neural voices), Pillow with raqm (Devanagari shaping), ffmpeg/ffprobe,
-fonts Inter + Noto Sans Devanagari (OFL) in $ITIHAAS_FONTS (default ./fonts).
+fonts Inter + Noto Sans Devanagari (OFL) in $PAST_MINUTE_FONTS (default ./fonts).
 Readable-type rule: one sans family per script, bold captions >= 76 px, subtitles >= 48 px, high contrast
 on a darkened background, nothing in the bottom 18% (platform UI) except the small photo credit.
 """
@@ -13,13 +13,13 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H, FPS = 1080, 1920, 30
 VOICE = {"en": "en-IN-PrabhatNeural", "hi": "hi-IN-MadhurNeural"}
 RATE = {"en": "+10%", "hi": "+15%"}  # both still sound natural; keeps a 110-word script under 60 s
-BRAND = {"en": "Itihaas in 60 seconds", "hi": "इतिहास, 60 सेकंड में"}
+BRAND = {"en": "Past Minute", "hi": "इतिहास, 60 सेकंड में"}
 INK, MUTED, SAFFRON, NIGHT = (250, 246, 238), (226, 220, 208), (242, 169, 59), (20, 22, 44)
 GAP = 0.25  # silence after each line
 
 
 def font(lang, size, weight):
-    d = os.environ.get("ITIHAAS_FONTS", "fonts")
+    d = os.environ.get("PAST_MINUTE_FONTS", "fonts")
     f = ImageFont.truetype(os.path.join(d, "NotoDeva.ttf" if lang == "hi" else "Inter.ttf"), size,
                            layout_engine=ImageFont.Layout.RAQM)
     f.set_variation_by_axes([weight] if lang == "hi" else [min(max(size / 2, 14), 32), weight])
@@ -107,13 +107,13 @@ def overlay(lang, beat_i, n_beats, caption, say, when, credit, is_question):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("lesson"); ap.add_argument("lang", choices=["en", "hi"]); ap.add_argument("out")
+    ap.add_argument("lesson"); ap.add_argument("out"); ap.add_argument("--lang", choices=["en", "hi"], default="en")
     ap.add_argument("--image"); ap.add_argument("--credit", default="")
     a = ap.parse_args()
     L = json.load(open(a.lesson))
     lines = [(b["caption"][a.lang], b["say"][a.lang], False) for b in L["short"]["beats"]]
     lines.append((L["short"]["question"][a.lang], L["short"]["question"][a.lang], True))
-    tmp = tempfile.mkdtemp(prefix="itihaas-")
+    tmp = tempfile.mkdtemp(prefix="past-minute-")
     clips, segs, t = [], [], 0.0
     for i, (_, say, _) in enumerate(lines):
         p = os.path.join(tmp, f"{i}.mp3"); tts(say, a.lang, p)

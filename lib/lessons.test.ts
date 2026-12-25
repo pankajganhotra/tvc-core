@@ -6,7 +6,7 @@ const t = (en: string, hi = "पाठ") => ({ en, hi });
 const valid = () => ({
   schemaVersion: 1,
   id: "demo",
-  series: "itihaas",
+  series: "past-minute",
   title: t("Demo"),
   hook: t("Hook"),
   era: t("Era"),
@@ -52,7 +52,7 @@ test("rejects unfinished fact-check, wrong answer index, too many cards and a Sh
   assert.ok(checkLesson(s).some((e) => e.startsWith("short.en")));
 });
 
-test("every committed Itihaas lesson passes", () => {
+test("every committed Past Minute lesson passes", () => {
   const lessons = loadLessons();
   assert.ok(lessons.length >= 10, `expected 10 lessons, found ${lessons.length}`);
   for (const { file, raw } of lessons) assert.deepEqual(checkLesson(raw, file.replace(/\.json$/, "")), [], file);
