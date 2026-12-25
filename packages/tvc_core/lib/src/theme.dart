@@ -6,6 +6,7 @@ import 'theme/palette.dart';
 import 'theme/tokens.dart';
 import 'theme/typography.dart';
 
+export 'theme/direction.dart';
 export 'theme/palette.dart';
 export 'theme/tokens.dart';
 export 'theme/typography.dart';
@@ -13,10 +14,10 @@ export 'theme/typography.dart';
 /// The TVC design-system theme for [palette] (brightness comes from the palette). Pass [tokens]
 /// to change spacing, radii or motion; [displayFamily] swaps the display face (see
 /// [TvcTypography.textTheme]).
-ThemeData tvcTheme(TvcPalette palette, {TvcTokens? tokens, String? displayFamily, String? displayPackage}) {
+ThemeData tvcTheme(TvcPalette palette, {TvcTokens? tokens, String? displayFamily, String? displayPackage, String? bodyFamily, String? bodyPackage}) {
   final k = tokens ?? TvcTokens.fromPalette(palette);
   final scheme = palette.colorScheme;
-  final text = TvcTypography.textTheme(displayFamily: displayFamily, displayPackage: displayPackage)
+  final text = TvcTypography.textTheme(displayFamily: displayFamily, displayPackage: displayPackage, bodyFamily: bodyFamily, bodyPackage: bodyPackage)
       .apply(bodyColor: palette.onSurface, displayColor: palette.onSurface);
   return ThemeData(
     useMaterial3: true,

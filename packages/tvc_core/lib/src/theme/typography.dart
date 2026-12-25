@@ -12,7 +12,7 @@ abstract final class TvcTypography {
 
   /// [displayFamily] replaces the display face for the display/headline/titleLarge slots
   /// (Lifafa passes its own serif, bundled in the app).
-  static TextTheme textTheme({String? displayFamily, String? displayPackage}) {
+  static TextTheme textTheme({String? displayFamily, String? displayPackage, String? bodyFamily, String? bodyPackage}) {
     TextStyle display(double size, double line, FontWeight w, {double? spacing}) => TextStyle(
           fontFamily: displayFamily ?? displayFamilyDefault,
           package: displayFamily == null ? _package : displayPackage,
@@ -24,8 +24,8 @@ abstract final class TvcTypography {
           fontFeatures: _tabular,
         );
     TextStyle body(double size, double line, FontWeight w) => TextStyle(
-          fontFamily: bodyFamily,
-          package: _package,
+          fontFamily: bodyFamily ?? TvcTypography.bodyFamily,
+          package: bodyFamily == null ? _package : bodyPackage,
           fontFamilyFallback: _fallback,
           fontSize: size,
           height: line / size,
