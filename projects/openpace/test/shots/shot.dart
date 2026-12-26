@@ -28,6 +28,7 @@ Future<void> shootAll(
         textScale: 1.3,
         size: Size(w, height),
         scaffold: false,
+        settle: false,
       );
       if (before != null) await before(t);
       final boundary = t.renderObject<RenderRepaintBoundary>(find.byKey(_key));
