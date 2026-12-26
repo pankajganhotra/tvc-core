@@ -153,12 +153,12 @@ void main() {
   });
 
   test('import saves a finished activity once, skips a repeat', () async {
-    final t = GpxTrack('Loop', Sport.walk, [for (var i = 0; i < 20; i++) pt(i)]);
+    final t = GpxTrack('Loop', Sport.run, [for (var i = 0; i < 20; i++) pt(i)]);
     final id = await repo.importTrack(t);
     expect(id, isNotNull);
     final a = (await repo.byId(id!))!;
     expect(a.title, 'Loop');
-    expect(a.sport, Sport.walk);
+    expect(a.sport, Sport.run);
     expect(a.distanceMeters, greaterThan(500));
     expect(a.endedAt, isNotNull);
     expect(await repo.points(id), hasLength(20));

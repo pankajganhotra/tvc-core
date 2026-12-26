@@ -101,6 +101,9 @@ void main() {
     await t.tap(find.text('Export all activities'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
+    for (var i = 0; i < 5; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
     expect(io.name, 'openpace-all.gpx');
     expect(io.body, contains('<name>Park</name>'));
   });
