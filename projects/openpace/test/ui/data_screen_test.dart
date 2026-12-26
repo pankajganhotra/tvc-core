@@ -30,6 +30,12 @@ class FakeIo implements DataIo {
 void main() {
   tearDown(() => units = Units.km);
 
+  Future<void> real(WidgetTester t) async {
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+  }
+
   testWidgets('units switch, import and export', (t) async {
     SharedPreferences.setMockInitialValues({});
     final db = AppDatabase.forTesting(NativeDatabase.memory());
@@ -63,16 +69,16 @@ void main() {
     expect(units, Units.mi);
 
     await t.tap(find.text('Import GPX files'));
-    await t.pumpAndSettle();
+    await real(t);
     expect(find.text('Added 1 activity.'), findsOneWidget);
     await t.pump(const Duration(seconds: 5));
     await t.tap(find.text('Import GPX files'));
-    await t.pumpAndSettle();
+    await real(t);
     expect(find.textContaining('Already on this phone'), findsOneWidget);
 
     await t.pump(const Duration(seconds: 5));
     await t.tap(find.text('Export all activities'));
-    await t.pumpAndSettle();
+    await real(t);
     expect(io.name, 'openpace-all.gpx');
     expect(io.body, contains('<name>Park</name>'));
   });
