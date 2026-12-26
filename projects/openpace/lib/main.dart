@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tvc_core/tvc_core.dart';
 
 import 'ui/history_screen.dart';
+import 'ui/palette.dart';
 import 'ui/record_screen.dart';
 
 void main() {
@@ -15,10 +17,9 @@ class OpenPaceApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'OpenPace',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
-        useMaterial3: true,
-      ),
+      theme: tvcTheme(openPaceLight),
+      darkTheme: tvcTheme(openPaceDark),
+      themeMode: ThemeMode.system,
       routes: {
         '/': (_) => const HistoryScreen(),
         '/record': (_) => const RecordScreen(),

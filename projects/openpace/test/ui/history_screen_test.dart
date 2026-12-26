@@ -1,14 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:openpace/data/activity_repository.dart';
 import 'package:openpace/domain/track_point.dart';
 import 'package:openpace/ui/history_screen.dart';
+import 'package:openpace/ui/palette.dart';
 import 'package:openpace/ui/providers.dart';
+import 'package:tvc_core/tvc_core.dart';
 
 Widget host(List<ActivitySummary> items) => ProviderScope(
   overrides: [historyProvider.overrideWith((ref) => Stream.value(items))],
   child: MaterialApp(
+    theme: tvcTheme(openPaceLight),
     home: HistoryScreen(clock: () => DateTime(2026, 10, 20, 12)),
   ),
 );
@@ -17,10 +20,7 @@ void main() {
   testWidgets('empty state', (tester) async {
     await tester.pumpWidget(host([]));
     await tester.pump();
-    expect(
-      find.text('No activities yet — tap Record to start'),
-      findsOneWidget,
-    );
+    expect(find.text('No activities yet'), findsOneWidget);
   });
 
   testWidgets('row shows title, date, distance, time, pace', (tester) async {

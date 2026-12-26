@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tvc_core/tvc_core.dart';
 
 import '../data/activity_repository.dart';
 import '../domain/format.dart';
@@ -43,16 +44,21 @@ class HistoryScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('OpenPace')),
       body: history.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Could not load activities: $e')),
+        error: (e, _) => TvcErrorState(
+          body: tvcFriendlyError(e, action: 'load your activities'),
+          onRetry: () => ref.invalidate(historyProvider),
+        ),
         data: (items) => items.isEmpty
-            ? const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(24),
-                  child: Text(
-                    'No activities yet — tap Record to start',
-                    textAlign: TextAlign.center,
-                  ),
+            ? TvcEmptyState(
+                illustration: Icon(
+                  Icons.directions_run,
+                  size: 64,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
+                title: 'No activities yet',
+                body: 'Record your first run, ride, walk or hike. It is saved on this phone.',
+                ctaLabel: 'Record',
+                onCta: () => Navigator.pushNamed(context, '/record'),
               )
             : ListView.builder(
                 itemCount: items.length + 1,
