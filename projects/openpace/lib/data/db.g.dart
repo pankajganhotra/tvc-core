@@ -1284,40 +1284,38 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [activities, points];
 }
 
-typedef $$ActivitiesTableCreateCompanionBuilder =
-    ActivitiesCompanion Function({
-      required String id,
-      required String sport,
-      required BigInt startedAt,
-      Value<BigInt?> endedAt,
-      Value<int> movingSeconds,
-      Value<int> elapsedSeconds,
-      Value<double> distanceMeters,
-      Value<double> elevationGainMeters,
-      Value<double> avgSpeedMps,
-      Value<double> maxSpeedMps,
-      Value<String> title,
-      Value<String> notes,
-      Value<String> syncState,
-      Value<int> rowid,
-    });
-typedef $$ActivitiesTableUpdateCompanionBuilder =
-    ActivitiesCompanion Function({
-      Value<String> id,
-      Value<String> sport,
-      Value<BigInt> startedAt,
-      Value<BigInt?> endedAt,
-      Value<int> movingSeconds,
-      Value<int> elapsedSeconds,
-      Value<double> distanceMeters,
-      Value<double> elevationGainMeters,
-      Value<double> avgSpeedMps,
-      Value<double> maxSpeedMps,
-      Value<String> title,
-      Value<String> notes,
-      Value<String> syncState,
-      Value<int> rowid,
-    });
+typedef $$ActivitiesTableCreateCompanionBuilder = ActivitiesCompanion Function({
+  required String id,
+  required String sport,
+  required BigInt startedAt,
+  Value<BigInt?> endedAt,
+  Value<int> movingSeconds,
+  Value<int> elapsedSeconds,
+  Value<double> distanceMeters,
+  Value<double> elevationGainMeters,
+  Value<double> avgSpeedMps,
+  Value<double> maxSpeedMps,
+  Value<String> title,
+  Value<String> notes,
+  Value<String> syncState,
+  Value<int> rowid,
+});
+typedef $$ActivitiesTableUpdateCompanionBuilder = ActivitiesCompanion Function({
+  Value<String> id,
+  Value<String> sport,
+  Value<BigInt> startedAt,
+  Value<BigInt?> endedAt,
+  Value<int> movingSeconds,
+  Value<int> elapsedSeconds,
+  Value<double> distanceMeters,
+  Value<double> elevationGainMeters,
+  Value<double> avgSpeedMps,
+  Value<double> maxSpeedMps,
+  Value<String> title,
+  Value<String> notes,
+  Value<String> syncState,
+  Value<int> rowid,
+});
 
 final class $$ActivitiesTableReferences
     extends BaseReferences<_$AppDatabase, $ActivitiesTable, Activity> {
@@ -1746,30 +1744,28 @@ typedef $$ActivitiesTableProcessedTableManager =
       Activity,
       PrefetchHooks Function({bool pointsRefs})
     >;
-typedef $$PointsTableCreateCompanionBuilder =
-    PointsCompanion Function({
-      required String activityId,
-      required int seq,
-      required BigInt timeMs,
-      required double lat,
-      required double lng,
-      Value<double?> altitude,
-      required double accuracy,
-      Value<double?> speed,
-      Value<int> rowid,
-    });
-typedef $$PointsTableUpdateCompanionBuilder =
-    PointsCompanion Function({
-      Value<String> activityId,
-      Value<int> seq,
-      Value<BigInt> timeMs,
-      Value<double> lat,
-      Value<double> lng,
-      Value<double?> altitude,
-      Value<double> accuracy,
-      Value<double?> speed,
-      Value<int> rowid,
-    });
+typedef $$PointsTableCreateCompanionBuilder = PointsCompanion Function({
+  required String activityId,
+  required int seq,
+  required BigInt timeMs,
+  required double lat,
+  required double lng,
+  Value<double?> altitude,
+  required double accuracy,
+  Value<double?> speed,
+  Value<int> rowid,
+});
+typedef $$PointsTableUpdateCompanionBuilder = PointsCompanion Function({
+  Value<String> activityId,
+  Value<int> seq,
+  Value<BigInt> timeMs,
+  Value<double> lat,
+  Value<double> lng,
+  Value<double?> altitude,
+  Value<double> accuracy,
+  Value<double?> speed,
+  Value<int> rowid,
+});
 
 final class $$PointsTableReferences
     extends BaseReferences<_$AppDatabase, $PointsTable, Point> {
@@ -2082,17 +2078,15 @@ class $$PointsTableTableManager
                     >
                   >(state) {
                     if (activityId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.activityId,
-                                referencedTable: $$PointsTableReferences
-                                    ._activityIdTable(db),
-                                referencedColumn: $$PointsTableReferences
-                                    ._activityIdTable(db)
-                                    .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.activityId,
+                        referencedTable: $$PointsTableReferences
+                            ._activityIdTable(db),
+                        referencedColumn: $$PointsTableReferences
+                            ._activityIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;

@@ -146,6 +146,70 @@ class ActivityRepository {
     ];
   }
 
+  Future<ActivitySummary?> byId(String id) async {
+    final r = await (_db.select(
+      _db.activities,
+    )..where((a) => a.id.equals(id))).getSingleOrNull();
+    return r == null ? null : _map(r);
+  }
+
+  /// Changes what the person can edit. Stats are not touched.
+  Future<void> update(String id, {String? title, String? notes, Sport? sport}) {
+    return (_db.update(_db.activities)..where((a) => a.id.equals(id))).write(
+      ActivitiesCompanion(
+        title: title == null ? const Value.absent() : Value(title),
+        notes: notes == null ? const Value.absent() : Value(notes),
+        sport: sport == null ? const Value.absent() : Value(sport.name),
+      ),
+    );
+  }
+
+  /// Puts a deleted activity back (Undo). Points keep their order.
+  Future<void> restore(ActivitySummary a, List<TrackPoint> pts) {
+    return _db.transaction(() async {
+      await _db
+          .into(_db.activities)
+          .insertOnConflictUpdate(
+            ActivitiesCompanion.insert(
+              id: a.id,
+              sport: a.sport.name,
+              startedAt: BigInt.from(a.startedAt.millisecondsSinceEpoch),
+              endedAt: Value(
+                a.endedAt == null
+                    ? null
+                    : BigInt.from(a.endedAt!.millisecondsSinceEpoch),
+              ),
+              movingSeconds: Value(a.movingSeconds),
+              elapsedSeconds: Value(a.elapsedSeconds),
+              distanceMeters: Value(a.distanceMeters),
+              elevationGainMeters: Value(a.elevationGainMeters),
+              avgSpeedMps: Value(a.avgSpeedMps),
+              maxSpeedMps: Value(a.maxSpeedMps),
+              title: Value(a.title),
+              notes: Value(a.notes),
+              syncState: Value(a.syncState.name),
+            ),
+          );
+      for (var i = 0; i < pts.length; i++) {
+        final p = pts[i];
+        await _db
+            .into(_db.points)
+            .insertOnConflictUpdate(
+              PointsCompanion.insert(
+                activityId: a.id,
+                seq: i,
+                timeMs: BigInt.from(p.timeMs),
+                lat: p.lat,
+                lng: p.lng,
+                altitude: Value(p.altitude),
+                accuracy: p.accuracy,
+                speed: Value(p.speed),
+              ),
+            );
+      }
+    });
+  }
+
   Future<void> delete(String id) {
     return _db.transaction(() async {
       await (_db.delete(

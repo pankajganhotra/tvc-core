@@ -124,4 +124,30 @@ void main() {
       expect((await repo.pendingSync()).map((e) => e.id), [up]);
     },
   );
+
+  test('update changes title, notes and sport only; restore brings a deleted run back', () async {
+    final id = await repo.start(Sport.run, DateTime.utc(2026, 1, 1, 1));
+    for (var i = 0; i < 4; i++) {
+      await repo.appendPoint(id, pt(i));
+    }
+    final done = await repo.finish(id);
+    await repo.update(
+      id,
+      title: 'Park loop',
+      notes: 'Felt good',
+      sport: Sport.walk,
+    );
+    final edited = (await repo.byId(id))!;
+    expect(edited.title, 'Park loop');
+    expect(edited.notes, 'Felt good');
+    expect(edited.sport, Sport.walk);
+    expect(edited.distanceMeters, done.distanceMeters);
+
+    final pts = await repo.points(id);
+    await repo.delete(id);
+    expect(await repo.byId(id), isNull);
+    await repo.restore(edited, pts);
+    expect((await repo.byId(id))!.title, 'Park loop');
+    expect(await repo.points(id), pts);
+  });
 }

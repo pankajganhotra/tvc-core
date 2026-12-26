@@ -1,0 +1,71 @@
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:openpace/data/activity_repository.dart';
+import 'package:openpace/data/db.dart';
+import 'package:openpace/domain/track_point.dart';
+import 'package:openpace/ui/activity_screen.dart';
+import 'package:openpace/ui/providers.dart';
+
+import 'shot.dart';
+
+/// A 6.4 km loop: an out-and-back around a lake with a hill, so the route, charts and splits
+/// all have something real to draw.
+Future<String> seedLoop(ActivityRepository repo) async {
+  final id = await repo.start(Sport.run, DateTime.utc(2026, 10, 20, 1, 10));
+  var t = DateTime.utc(2026, 10, 20, 1, 10).millisecondsSinceEpoch;
+  const n = 420;
+  for (var i = 0; i < n; i++) {
+    final a = i / n * 2 * 3.14159265;
+    final lat = 12.9 + 0.011 * _sin(a);
+    final lng = 77.6 + 0.014 * (1 - _cos(a)) + 0.002 * _sin(a * 3);
+    final alt = 900 + 18 * _sin(a * 1.5) + 6 * _sin(a * 5);
+    await repo.appendPoint(
+      id,
+      TrackPoint(timeMs: t, lat: lat, lng: lng, altitude: alt, accuracy: 4),
+    );
+    t += (4200 + 900 * _sin(a * 2)).round();
+  }
+  await repo.finish(id, title: 'Lake loop');
+  await repo.update(id, notes: 'Easy pace, strong finish up the hill.');
+  return id;
+}
+
+double _sin(double x) => _s(x);
+double _cos(double x) => _s(x + 1.5707963);
+double _s(double x) {
+  // Taylor series on a reduced angle; avoids importing dart:math twice in this file.
+  const twoPi = 6.283185307179586;
+  var v = x % twoPi;
+  if (v > 3.14159265) v -= twoPi;
+  var term = v, sum = v;
+  for (var k = 1; k < 9; k++) {
+    term *= -v * v / ((2 * k) * (2 * k + 1));
+    sum += term;
+  }
+  return sum;
+}
+
+void main() {
+  testWidgets('activity page pictures', (t) async {
+    final db = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repo = ActivityRepository(db);
+    final id = (await t.runAsync(() => seedLoop(repo)))!;
+    await shootAll(
+      t,
+      'activity',
+      () => ProviderScope(
+        overrides: [repositoryProvider.overrideWithValue(repo)],
+        child: ActivityScreen(id: id),
+      ),
+      height: 2300,
+      before: (t) async {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 200)),
+        );
+        await t.pumpAndSettle();
+      },
+    );
+  });
+}
