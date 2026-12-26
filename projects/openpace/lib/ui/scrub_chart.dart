@@ -78,8 +78,6 @@ class ScrubChart extends StatelessWidget {
                     _touch(d.localPosition, c.maxWidth),
                 onHorizontalDragEnd: (_) => onSelect(null),
                 onHorizontalDragCancel: () => onSelect(null),
-                onTapDown: (d) => _touch(d.localPosition, c.maxWidth),
-                onTapUp: (_) => onSelect(null),
                 child: SizedBox(
                   height: height,
                   width: double.infinity,
