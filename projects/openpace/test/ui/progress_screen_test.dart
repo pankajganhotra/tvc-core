@@ -48,7 +48,9 @@ void main() {
     expect(find.text('24:40'), findsOneWidget);
     expect(find.text('1 mile'), findsNothing);
     expect(find.text('42 m'), findsOneWidget);
-    expect(find.text('2026 by month'), findsOneWidget);
-    expect(find.text('Year totals'), findsOneWidget);
+    for (final further in ['2026 by month', 'Year totals']) {
+      await t.scrollUntilVisible(find.text(further), 200, scrollable: find.byType(Scrollable).first);
+      expect(find.text(further), findsOneWidget);
+    }
   });
 }

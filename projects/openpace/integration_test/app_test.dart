@@ -117,13 +117,13 @@ void main() {
     expect(find.text('No route was recorded for this activity.'), findsNothing);
     await tap(find.text('See it on a street map'));
     await tap(find.text('Load map'));
-    final loaded = DateTime.now().add(const Duration(seconds: 40));
-    while (find.byType(CircularProgressIndicator).evaluate().isNotEmpty && DateTime.now().isBefore(loaded)) {
+    final loaded = DateTime.now().add(const Duration(seconds: 90));
+    while (find.byType(LinearProgressIndicator).evaluate().isNotEmpty && DateTime.now().isBefore(loaded)) {
       await t.pump(const Duration(milliseconds: 500));
     }
     expect(find.textContaining('did not load'), findsNothing);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
-    await t.pump(const Duration(seconds: 6)); // time for a photo of it
+    expect(find.byType(LinearProgressIndicator), findsNothing, reason: 'the map never finished drawing');
+    await t.pump(const Duration(seconds: 10)); // time for a photo of it
     await tap(find.byType(BackButton));
     await tap(find.byTooltip('Share'));
     await t.ensureVisible(find.text('Share picture'));
@@ -164,5 +164,6 @@ void main() {
     await see(find.text('This week'));
     expect(find.text('See every route you take'), findsNothing);
     await see(find.textContaining(' mi'));
+    await see(find.textContaining(RegExp(r'^\d+%$'))); // the goal chosen at set-up
   }, timeout: const Timeout(Duration(minutes: 8)));
 }

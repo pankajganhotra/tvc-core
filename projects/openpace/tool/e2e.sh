@@ -15,5 +15,5 @@ flutter build apk --debug --target integration_test/app_test.dart --target-platf
   flutter test integration_test/app_test.dart -d emulator-5554
 code=$?
 kill "$move"
-[ "$code" = 0 ] || adb logcat -d -t 400 > build/e2e/logcat.txt
+adb logcat -d -t 3000 > build/e2e/logcat.txt
 exit "$code"

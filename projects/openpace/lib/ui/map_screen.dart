@@ -44,7 +44,7 @@ class MapScreen extends StatefulWidget {
 
 class _MapScreenState extends State<MapScreen> {
   MapLibreMapController? _map;
-  bool _ready = false, _late = false;
+  bool _ready = false, _late = false, _drawn = false;
   int _try = 0;
   Timer? _timer;
 
@@ -117,10 +117,15 @@ class _MapScreenState extends State<MapScreen> {
                         ),
                         attributionEnabled: false, // written out below, always in sight
                         tiltGesturesEnabled: false,
+                        minMaxZoomPreference: const MinMaxZoomPreference(null, 18),
+                        foregroundLoadColor: s.surfaceContainerLow, // no black flash before the first picture
                         onMapCreated: (c) => _map = c,
                         onStyleLoadedCallback: () => _draw(s),
+                        onMapIdle: () {
+                          if (_ready && !_drawn && mounted) setState(() => _drawn = true);
+                        },
                       ),
-                      if (!_ready) const Center(child: CircularProgressIndicator()),
+                      if (!_drawn) const Positioned(left: 0, right: 0, top: 0, child: LinearProgressIndicator(semanticsLabel: 'Loading the street map')),
                     ],
                   ),
                 ),
