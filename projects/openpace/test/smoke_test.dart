@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+// ignore: depend_on_referenced_packages
 import 'package:lottie/lottie.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:openpace/domain/format.dart';
@@ -18,6 +19,7 @@ void main() {
 
   Future<void> launch(WidgetTester t) async {
     await t.pumpWidget(const SizedBox());
+    rec = FakeRecorder(); // the app closes the one it had
     await t.pumpWidget(
       ProviderScope(
         overrides: [
@@ -33,7 +35,6 @@ void main() {
   }
 
   setUp(() {
-    rec = FakeRecorder();
     repo = FakeRepo();
     api = FakeApi();
     SharedPreferences.setMockInitialValues({});

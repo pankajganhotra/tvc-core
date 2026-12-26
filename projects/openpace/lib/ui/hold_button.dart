@@ -1,6 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// The part already held, a step away from the words so they stay readable on it.
+Color holdFill(Color bg, Color fg) => Color.lerp(
+  bg,
+  fg.computeLuminance() > bg.computeLuminance() ? Colors.black : Colors.white,
+  0.45,
+)!;
+
 /// A button you press and hold until the fill reaches the end, so a pocket or a sweaty thumb
 /// cannot trigger it. Lifting early resets it. Screen readers can double-tap it instead.
 class HoldButton extends StatefulWidget {
@@ -68,11 +75,11 @@ class _HoldButtonState extends State<HoldButton>
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  ColoredBox(color: bg.withValues(alpha: 0.35)),
+                  ColoredBox(color: bg),
                   FractionallySizedBox(
                     alignment: Alignment.centerLeft,
                     widthFactor: _c.value,
-                    child: ColoredBox(color: bg),
+                    child: ColoredBox(color: holdFill(bg, fg)),
                   ),
                   Center(
                     child: Row(

@@ -63,8 +63,8 @@ void main() {
     await see(find.text('Finish'));
     double metres() {
       for (final e in find.byType(Text).evaluate()) {
-        final m = RegExp(r'^([\d.]+) km$').firstMatch((e.widget as Text).data ?? '');
-        if (m != null) return double.parse(m[1]!) * 1000;
+        final m = RegExp(r'^([\d.]+) (k?m)$').firstMatch((e.widget as Text).data ?? '');
+        if (m != null) return double.parse(m[1]!) * (m[2] == 'km' ? 1000 : 1);
       }
       return 0;
     }

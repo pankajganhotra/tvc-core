@@ -31,6 +31,9 @@ def curve(points, closed=False, soft=.5):
         dx, dy = (b[0] - a[0]) * soft / 2, (b[1] - a[1]) * soft / 2
         i.append([-dx, -dy]); o.append([dx, dy])
     return {"ty": "sh", "nm": "path", "ks": still({"i": i, "o": o, "v": [list(p) for p in points], "c": closed})}
+def arc(x, y, r, a0, a1):
+    """Part of a circle, in degrees, 0 to the right and 90 down."""
+    return curve([(x + r * math.cos(math.radians(a0 + (a1 - a0) * k / 8)), y + r * math.sin(math.radians(a0 + (a1 - a0) * k / 8))) for k in range(9)], False, 1 / 3)
 def poly(points, closed=False): return curve(points, closed, 0)
 def trim(t0, t1): return {"ty": "tm", "nm": "trim", "s": still(0), "e": keys((t0, 0), (t1, 100)), "o": still(0), "m": 1}
 def group(colour, *shapes): return {"ty": "gr", "nm": colour, "it": [*shapes, {"ty": "tr", "p": still([0, 0]), "a": still([0, 0]), "s": still([100, 100]), "r": still(0), "o": still(100)}]}
@@ -65,22 +68,22 @@ def openpace(out):
     disc = lambda: layer("disc", [group("tint", oval(200, 200, 340), fill("tint"))], scale=keys((0, [86, 86, 100]), (30, [100, 100, 100]), ease=EASE3))
     # 1. a route draws itself over the hills of a map
     way = [(98, 268), (128, 214), (176, 228), (206, 178), (178, 128), (232, 104), (282, 138), (268, 198), (302, 244)]
-    hills = [layer(f"hill {k}", [group("line", curve([(200 + math.cos(a / 8 * math.tau) * r * (1 + .13 * math.sin(a * 2.1 + k)), 196 + math.sin(a / 8 * math.tau) * r * .78 * (1 + .11 * math.cos(a * 1.7 + k))) for a in range(8)], True, .62), stroke("line", 3))], opacity=keys((4 + k * 5, 0), (26 + k * 5, 100))) for k, r in enumerate((48, 88, 128))]
+    hills = [layer(f"hill {k}", [group("line", curve([(200 + math.cos(a / 8 * math.tau) * r * (1 + .13 * math.sin(a * 2.1 + k)), 196 + math.sin(a / 8 * math.tau) * r * .78 * (1 + .11 * math.cos(a * 1.7 + k))) for a in range(8)], True, .36), stroke("line", 3))], opacity=keys((4 + k * 5, 0), (26 + k * 5, 100))) for k, r in enumerate((48, 88, 128))]
     save(out, "route", [disc(), *hills, layer("route", [group("brand", curve(way), trim(24, 126), stroke("brand", 13))]),
         layer("start", [group("ink", oval(*way[0], 28), fill("ink")), ][::-1], at=way[0], scale=pop(14)),
         layer("runner", [group("brand", oval(0, 0, 20), fill("brand")), group("paper", oval(0, 0, 38), fill("paper"))], at=(0, 0), pos=along(way, 24, 126), scale=keys((20, [0, 0, 100]), (30, [100, 100, 100]), ease=EASE3)),
         layer("arrived", [group("brand", oval(*way[-1], 44), stroke("brand", 5))], at=way[-1], scale=keys((124, [60, 60, 100]), (164, [210, 210, 100]), ease=EASE3), opacity=keys((123, 0), (126, 90), (164, 0)))])
     # 2. splits rise one by one and a voice says each of them
-    tall = [92, 118, 104, 138, 164]; bars = [layer(f"split {k}", [group("brand" if k == 4 else "line", rect(118 + k * 41, 290 - h / 2, 28, h, 9), fill("brand" if k == 4 else "line"))], at=(118 + k * 41, 290), scale=keys((14 + k * 15, [100, 0, 100]), (40 + k * 15, [100, 100, 100]), ease=EASE3)) for k, h in enumerate(tall)]
-    waves = [layer(f"wave {k}", [group("accent", curve([(238 + k * 22, 86 - k * 9), (252 + k * 25, 112), (238 + k * 22, 138 + k * 9)], False, 1), stroke("accent", 9))], opacity=keys((92 + k * 12, 0), (104 + k * 12, 100))) for k in range(2)]
+    tall = [74, 98, 84, 114, 134]; bars = [layer(f"split {k}", [group("brand" if k == 4 else "line", rect(118 + k * 41, 290 - h / 2, 28, h, 9), fill("brand" if k == 4 else "line"))], at=(118 + k * 41, 290), scale=keys((14 + k * 15, [100, 0, 100]), (40 + k * 15, [100, 100, 100]), ease=EASE3)) for k, h in enumerate(tall)]
+    waves = [layer(f"wave {k}", [group("accent", arc(196, 104, 38 + k * 24, -42, 42), stroke("accent", 9))], opacity=keys((92 + k * 12, 0), (104 + k * 12, 100))) for k in range(2)]
     save(out, "splits", [disc(), layer("ground", [group("ink", poly([(92, 292), (308, 292)]), trim(4, 30), stroke("ink", 5))]), *bars,
-        layer("speaker", [group("ink", poly([(164, 98), (184, 98), (214, 74), (214, 150), (184, 126), (164, 126)], True), fill("ink"), stroke("ink", 8))], at=(192, 112), scale=pop(78)), *waves])
+        layer("speaker", [group("ink", poly([(142, 91), (160, 91), (188, 68), (188, 140), (160, 117), (142, 117)], True), fill("ink"), stroke("ink", 8))], at=(166, 104), scale=pop(78)), *waves])
     # 3. everything stays on the phone: the lock closes over your route
     small = [(168, 196), (178, 162), (204, 172), (212, 132), (236, 148)]
     save(out, "yours", [disc(), layer("phone", [group("ink", rect(200, 196, 156, 268, 30), stroke("ink", 9)), group("paper", rect(200, 196, 156, 268, 30), fill("paper")), ], scale=keys((0, [90, 90, 100]), (28, [100, 100, 100]), ease=EASE3)),
         layer("ear", [group("ink", poly([(188, 80), (212, 80)]), stroke("ink", 7))], opacity=keys((16, 0), (28, 100))),
         layer("little route", [group("brand", curve(small), trim(26, 84), stroke("brand", 9))]),
-        layer("shackle", [group("accent", poly([(178, 262), (178, 246)]), stroke("accent", 11)), group("accent", curve([(178, 246), (184, 231), (200, 224), (216, 231), (222, 246)], False, 1), stroke("accent", 11)), group("accent", poly([(222, 262), (222, 246)]), stroke("accent", 11))], at=(200, 262), pos=keys((84, [200, 246, 0]), (106, [200, 246, 0]), (118, [200, 264, 0]), ease={"i": {"x": .2, "y": 1}, "o": {"x": .3, "y": 0}}), opacity=keys((82, 0), (92, 100))),
+        layer("shackle", [group("accent", poly([(178, 262), (178, 246)]), stroke("accent", 11)), group("accent", arc(200, 246, 22, 180, 360), stroke("accent", 11)), group("accent", poly([(222, 262), (222, 246)]), stroke("accent", 11))], at=(200, 262), pos=keys((84, [200, 246, 0]), (106, [200, 246, 0]), (118, [200, 264, 0]), ease={"i": {"x": .2, "y": 1}, "o": {"x": .3, "y": 0}}), opacity=keys((82, 0), (92, 100))),
         layer("lock", [group("paper", oval(200, 276, 13), fill("paper")), group("accent", rect(200, 278, 72, 54, 15), fill("accent"))], at=(200, 278), scale=pop(80))])
 
 if __name__ == "__main__":
