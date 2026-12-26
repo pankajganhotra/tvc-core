@@ -36,7 +36,7 @@ void main() {
           historyProvider.overrideWith((ref) => Stream.value(items)),
           recordsProvider.overrideWith(
             (ref) async => {
-              Sport.run: const SportRecords({
+              Sport.run: SportRecords({
                 400: 88,
                 1000: 236,
                 1609.344: 391,

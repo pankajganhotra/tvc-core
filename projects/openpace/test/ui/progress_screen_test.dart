@@ -38,7 +38,7 @@ void main() {
     );
     await t.pumpWidget(
       host([run], {
-        Sport.run: const SportRecords({400: 95, 5000: 1480}, 5200, 42),
+        Sport.run: SportRecords({400: 95, 5000: 1480}, 5200, 42),
       }),
     );
     await t.pumpAndSettle();
