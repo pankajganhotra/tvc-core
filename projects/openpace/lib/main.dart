@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tvc_core/tvc_core.dart';
 
+import 'ui/activity_screen.dart';
 import 'ui/history_screen.dart';
 import 'ui/palette.dart';
 import 'ui/record_screen.dart';
@@ -23,6 +24,17 @@ class OpenPaceApp extends StatelessWidget {
       routes: {
         '/': (_) => const HistoryScreen(),
         '/record': (_) => const RecordScreen(),
+      },
+      onGenerateRoute: (settings) {
+        final name = settings.name ?? '';
+        if (name.startsWith('/activity/')) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) =>
+                ActivityScreen(id: name.substring('/activity/'.length)),
+          );
+        }
+        return null;
       },
     );
   }

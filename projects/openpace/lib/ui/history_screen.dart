@@ -19,14 +19,14 @@ String formatDate(DateTime utc) {
   return '${_days[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}';
 }
 
-String _sportLabel(Sport s) => switch (s) {
+String sportLabel(Sport s) => switch (s) {
   Sport.run => 'Run',
   Sport.ride => 'Ride',
   Sport.walk => 'Walk',
   Sport.hike => 'Hike',
 };
 
-String _defaultTitle(ActivitySummary a) => _sportLabel(a.sport);
+String _defaultTitle(ActivitySummary a) => sportLabel(a.sport);
 
 String _pace(ActivitySummary a) => a.sport == Sport.ride
     ? formatSpeed(a.avgSpeedMps)
@@ -104,7 +104,7 @@ class _WeeklyCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
                   child: Text(
-                    '${_sportLabel(e.key)}: ${formatDistance(e.value.distanceMeters)}'
+                    '${sportLabel(e.key)}: ${formatDistance(e.value.distanceMeters)}'
                     ' · ${formatDuration(e.value.movingSeconds)}'
                     ' · ${e.value.count}',
                     style: style.bodyMedium,
