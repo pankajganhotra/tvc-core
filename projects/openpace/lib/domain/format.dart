@@ -2,7 +2,7 @@ String _two(int n) => n.toString().padLeft(2, '0');
 
 /// Speed in m/s -> "5:30 /km".
 String formatPace(double mps) {
-  if (mps < 0.3) return '–:–– /km';
+  if (!(mps >= 0.3)) return '–:–– /km';
   final total = (1000 / mps).round();
   return '${total ~/ 60}:${_two(total % 60)} /km';
 }

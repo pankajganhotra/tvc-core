@@ -1,4 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:openpace/recording/announce.dart';
+import 'package:openpace/ui/palette.dart';
+import 'package:tvc_core/tvc_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:openpace/data/activity_repository.dart';
@@ -31,6 +35,9 @@ class FakeRecorder extends ChangeNotifier implements Recorder {
   RecorderState get state => _state;
   @override
   TrackStats get live => _live;
+  @override
+  List<TrackPoint> get livePoints => points;
+  List<TrackPoint> points = const [];
 
   void set(RecorderState s, {TrackStats? live}) {
     _state = s;
@@ -103,10 +110,15 @@ class FakeRepo implements ActivityRepository {
 
 class FakeApi implements PermissionHandlerApi {
   PermissionOutcome loc = PermissionOutcome.granted;
+  int asks = 0;
   @override
   Future<bool> isLocationServiceEnabled() async => true;
   @override
-  Future<PermissionOutcome> requestFineLocation() async => loc;
+  Future<PermissionOutcome> requestFineLocation() async {
+    asks++;
+    return loc;
+  }
+
   @override
   Future<PermissionOutcome> requestNotification() async =>
       PermissionOutcome.granted;
@@ -121,10 +133,35 @@ const stats = TrackStats(
   maxSpeedMps: 4,
 );
 
+class FakeAnnouncer implements Announcer {
+  final said = <String>[];
+  @override
+  Future<void> speak(String text) async => said.add(text);
+  @override
+  Future<void> stop() async {}
+}
+
+class FakeAwake implements ScreenAwake {
+  final calls = <bool>[];
+  @override
+  Future<void> set(bool on) async => calls.add(on);
+}
+
+/// Press and hold Finish until the fill completes.
+Future<void> holdFinish(WidgetTester tester) async {
+  final g = await tester.startGesture(tester.getCenter(find.text('Finish')));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 1300));
+  await g.up();
+  await tester.pump();
+}
+
 void main() {
   late FakeRecorder rec;
   late FakeRepo repo;
   late FakeApi api;
+  late FakeAnnouncer ann;
+  late FakeAwake awake;
 
   Future<void> pump(WidgetTester tester) async {
     await tester.pumpWidget(
@@ -133,8 +170,14 @@ void main() {
           recorderProvider.overrideWith((ref) => rec),
           repositoryProvider.overrideWithValue(repo),
           permissionGateProvider.overrideWithValue(LocationPermissionGate(api)),
+          countdownProvider.overrideWithValue(0),
+          announcerProvider.overrideWithValue(ann),
+          screenAwakeProvider.overrideWithValue(awake),
         ],
-        child: const MaterialApp(home: RecordScreen()),
+        child: MaterialApp(
+          theme: tvcTheme(openPaceLight),
+          home: const RecordScreen(),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -144,6 +187,9 @@ void main() {
     rec = FakeRecorder();
     repo = FakeRepo();
     api = FakeApi();
+    ann = FakeAnnouncer();
+    awake = FakeAwake();
+    SharedPreferences.setMockInitialValues({});
   });
 
   testWidgets('shows sport chips and Start calls start(Sport.run)', (
@@ -202,8 +248,7 @@ void main() {
     expect(find.text('2.50 km'), findsOneWidget);
     expect(find.text('Pace'), findsOneWidget);
     expect(find.text('5:00 /km'), findsOneWidget);
-    expect(find.text('Split'), findsOneWidget);
-    expect(find.text('500 m · 2:30'), findsOneWidget);
+    expect(find.text('Current km: 500 m · 2:30'), findsOneWidget);
   });
 
   testWidgets('ride shows speed instead of pace', (tester) async {
@@ -233,11 +278,80 @@ void main() {
     expect(find.text('Pause'), findsOneWidget);
   });
 
-  testWidgets('Finish asks Save activity? and Save stops', (tester) async {
+  testWidgets('idle says why location is needed before asking', (tester) async {
+    await pump(tester);
+    expect(find.textContaining('uses your location'), findsOneWidget);
+    expect(api.asks, 0);
+  });
+
+  testWidgets('tapping Finish does nothing, holding it does', (tester) async {
     await pump(tester);
     rec.set(RecorderState.recording, live: stats);
     await tester.pump();
     await tester.tap(find.text('Finish'));
+    await tester.pumpAndSettle();
+    expect(find.text('Save activity?'), findsNothing);
+    await holdFinish(tester);
+    await tester.pumpAndSettle();
+    expect(find.text('Save activity?'), findsOneWidget);
+  });
+
+  testWidgets('lock hides the controls until held to unlock', (tester) async {
+    await pump(tester);
+    rec.set(RecorderState.recording, live: stats);
+    await tester.pump();
+    await tester.tap(find.byTooltip('Lock screen'));
+    await tester.pump();
+    expect(find.text('Finish'), findsNothing);
+    expect(find.text('Pause'), findsNothing);
+    final g = await tester.startGesture(
+      tester.getCenter(find.text('Hold to unlock')),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1300));
+    await g.up();
+    await tester.pump();
+    expect(find.text('Finish'), findsOneWidget);
+  });
+
+  testWidgets('speaks at each km and stays quiet when turned off', (
+    tester,
+  ) async {
+    await pump(tester);
+    rec.set(RecorderState.recording, live: _statsAt(0, 0));
+    await tester.pump();
+    rec.set(RecorderState.recording, live: _statsAt(1010, 330));
+    await tester.pump();
+    expect(ann.said, hasLength(1));
+    expect(ann.said.single, startsWith('1 kilometre.'));
+    rec.set(RecorderState.recording, live: _statsAt(1500, 500));
+    await tester.pump();
+    expect(ann.said, hasLength(1));
+    // Voice off: the 2 km mark stays silent.
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(RecordScreen)),
+    );
+    container.read(voiceProvider.notifier).set(false);
+    rec.set(RecorderState.recording, live: _statsAt(2010, 660));
+    await tester.pump();
+    expect(ann.said, hasLength(1));
+  });
+
+  testWidgets('keeps the screen on while recording', (tester) async {
+    await pump(tester);
+    rec.set(RecorderState.recording, live: stats);
+    await tester.pump();
+    expect(awake.calls.last, isTrue);
+    rec.set(RecorderState.idle);
+    await tester.pump();
+    expect(awake.calls.last, isFalse);
+  });
+
+  testWidgets('Finish asks Save activity? and Save stops', (tester) async {
+    await pump(tester);
+    rec.set(RecorderState.recording, live: stats);
+    await tester.pump();
+    await holdFinish(tester);
     await tester.pumpAndSettle();
     expect(find.text('Save activity?'), findsOneWidget);
     await tester.tap(find.text('Save'));
@@ -252,7 +366,7 @@ void main() {
     await pump(tester);
     rec.set(RecorderState.recording, live: stats);
     await tester.pump();
-    await tester.tap(find.text('Finish'));
+    await holdFinish(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Discard'));
     await tester.pumpAndSettle();
@@ -268,7 +382,7 @@ void main() {
     rec.set(RecorderState.recording, live: stats);
     rec.stopThrows = true;
     await tester.pump();
-    await tester.tap(find.text('Finish'));
+    await holdFinish(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
@@ -314,8 +428,12 @@ void main() {
           recorderProvider.overrideWith((ref) => rec),
           repositoryProvider.overrideWithValue(repo),
           permissionGateProvider.overrideWithValue(LocationPermissionGate(api)),
+          countdownProvider.overrideWithValue(0),
+          announcerProvider.overrideWithValue(ann),
+          screenAwakeProvider.overrideWithValue(awake),
         ],
         child: MaterialApp(
+          theme: tvcTheme(openPaceLight),
           routes: {'/record': (_) => const RecordScreen()},
           home: Builder(
             builder: (c) => TextButton(
@@ -406,3 +524,12 @@ void main() {
     expect(find.textContaining('Resume your'), findsNothing);
   });
 }
+
+TrackStats _statsAt(double m, int secs) => TrackStats(
+  distanceMeters: m,
+  movingSeconds: secs,
+  elapsedSeconds: secs,
+  elevationGainMeters: 0,
+  avgSpeedMps: secs == 0 ? 0 : m / secs,
+  maxSpeedMps: 4,
+);
