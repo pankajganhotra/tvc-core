@@ -116,7 +116,8 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           tiles: [
             TvcStatTile(
               label: isRide ? 'Avg speed' : 'Avg pace',
-              value: speedText(a.avgSpeedMps),
+              value: speedText(a.avgSpeedMps).split(' ').first,
+              unit: speedText(a.avgSpeedMps).split(' ').last,
             ),
             TvcStatTile(
               label: 'Climb',
@@ -276,12 +277,18 @@ class SplitBars extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    width: 64,
+                    width: 76,
                     child: i == fastest
-                        ? Text(
-                            'Fastest',
-                            textAlign: TextAlign.end,
-                            style: text.labelMedium?.copyWith(color: s.primary),
+                        ? FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerRight,
+                            child: Text(
+                              'Fastest',
+                              textAlign: TextAlign.end,
+                              style: text.labelMedium?.copyWith(
+                                color: s.primary,
+                              ),
+                            ),
                           )
                         : null,
                   ),

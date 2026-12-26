@@ -105,6 +105,9 @@ class RoutePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (!thumb) {
+      canvas.clipRRect(
+        RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(24)),
+      );
       canvas.drawRRect(
         RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(24)),
         Paint()..color = paper,
