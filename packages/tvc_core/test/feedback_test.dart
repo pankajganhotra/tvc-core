@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tvc_core/tvc_core.dart';
 
@@ -21,13 +21,13 @@ void main() {
   testWidgets('form: names mistakes, focuses first wrong field, keeps typed text', (t) async {
     final form = TvcForm([TvcFormField(TvcRules.required('Enter a title')), TvcFormField(TvcRules.amount())]);
     addTearDown(form.dispose);
-    await t.pumpWidget(MaterialApp(
+    await t.pumpWidget(MaterialApp(theme: tvcTheme(TvcPalette.freshLight), 
       home: Scaffold(
         body: Column(children: [
           for (final f in form.fields)
             ValueListenableBuilder<String?>(
               valueListenable: f.error,
-              builder: (_, e, __) => TvcTextField(label: 'f', controller: f.controller, focusNode: f.focus, errorText: e),
+              builder: (_, e, _) => TvcTextField(label: 'f', controller: f.controller, focusNode: f.focus, errorText: e),
             ),
         ]),
       ),
@@ -48,7 +48,7 @@ void main() {
 
   testWidgets('feedback: done, failed (plain words), run', (t) async {
     late BuildContext ctx;
-    await t.pumpWidget(MaterialApp(home: Scaffold(body: Builder(builder: (c) {
+    await t.pumpWidget(MaterialApp(theme: tvcTheme(TvcPalette.freshLight), home: Scaffold(body: Builder(builder: (c) {
       ctx = c;
       return const SizedBox();
     }))));
