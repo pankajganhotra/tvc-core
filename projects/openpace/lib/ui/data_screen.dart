@@ -121,6 +121,18 @@ class _DataScreenState extends ConsumerState<DataScreen> {
                 ref.read(unitsProvider.notifier).set(s.first),
           ),
           SizedBox(height: k.xl),
+          Text('Shoes', style: text.titleLarge),
+          SizedBox(height: k.xs),
+          Text('Count the distance on each pair and see when to replace them.', style: muted),
+          SizedBox(height: k.md),
+          TvcButton(
+            label: 'Your shoes',
+            icon: Icons.directions_run,
+            kind: TvcButtonKind.tonal,
+            expand: true,
+            onPressed: () => Navigator.pushNamed(context, '/shoes'),
+          ),
+          SizedBox(height: k.xl),
           Text('Your data', style: text.titleLarge),
           SizedBox(height: k.xs),
           Text(

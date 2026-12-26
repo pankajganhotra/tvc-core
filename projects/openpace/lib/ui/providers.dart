@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/activity_repository.dart';
 import '../data/db.dart';
 import '../domain/format.dart' as fmt;
+import '../domain/matched.dart';
 import '../domain/records.dart';
 import '../domain/series.dart';
 import '../domain/splits.dart';
@@ -143,15 +144,52 @@ final countdownProvider = Provider<int>((ref) => 3);
 final recordsProvider = FutureProvider.autoDispose<Map<Sport, SportRecords>>((
   ref,
 ) async {
-  final repo = ref.watch(repositoryProvider);
   final items = await ref.watch(historyProvider.future);
+  final efforts = await ref.watch(effortsProvider.future);
   final out = <Sport, SportRecords>{};
   for (final a in items) {
-    final pts = filterTrack(await repo.points(a.id), a.sport);
-    out[a.sport] = foldRecords(out[a.sport], a, pts);
+    out[a.sport] = foldRecords(out[a.sport], a, efforts[a.id] ?? const {});
   }
   return out;
 });
+
+/// Best times inside every activity, by its id. Worked out once per activity and sport.
+final _effortCache = Provider<Map<(String, Sport), Map<double, double>>>((_) => {});
+final effortsProvider = FutureProvider.autoDispose<Map<String, Map<double, double>>>((ref) async {
+  final repo = ref.watch(repositoryProvider);
+  final cache = ref.watch(_effortCache);
+  final items = await ref.watch(historyProvider.future);
+  return {
+    for (final a in items)
+      a.id: cache[(a.id, a.sport)] ??= effortsOf(filterTrack(await repo.points(a.id), a.sport)),
+  };
+});
+
+final medalsProvider = FutureProvider.autoDispose.family<List<Medal>, String>((ref, id) async {
+  final items = await ref.watch(historyProvider.future);
+  final efforts = await ref.watch(effortsProvider.future);
+  final sport = items.where((a) => a.id == id).firstOrNull?.sport;
+  return medalsOf(efforts[id] ?? const {}, [
+    for (final a in items)
+      if (a.id != id && a.sport == sport) efforts[a.id] ?? const {},
+  ]);
+});
+
+/// Every time this route was done in the same sport, this one included, fastest first.
+final sameRouteProvider = FutureProvider.autoDispose.family<List<ActivitySummary>, String>((ref, id) async {
+  final items = await ref.watch(historyProvider.future);
+  final me = items.where((a) => a.id == id).firstOrNull;
+  if (me == null) return const [];
+  final mine = await ref.watch(thumbProvider(id).future);
+  final out = [me];
+  for (final a in items) {
+    if (a.id == id || a.sport != me.sport || (a.distanceMeters - me.distanceMeters).abs() > me.distanceMeters * 0.1) continue;
+    if (sameRoute(mine, await ref.watch(thumbProvider(a.id).future))) out.add(a);
+  }
+  return out..sort((a, b) => a.movingSeconds.compareTo(b.movingSeconds));
+});
+
+final shoesProvider = StreamProvider<List<Shoe>>((ref) => ref.watch(repositoryProvider).watchShoes());
 
 /// Kilometres or miles, across the whole app. Format helpers read `units`.
 class UnitsNotifier extends Notifier<fmt.Units> {

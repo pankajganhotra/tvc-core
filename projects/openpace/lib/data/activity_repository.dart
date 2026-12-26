@@ -23,6 +23,7 @@ class ActivitySummary {
   final String title;
   final String notes;
   final SyncState syncState;
+  final String? shoeId;
 
   const ActivitySummary({
     required this.id,
@@ -38,6 +39,7 @@ class ActivitySummary {
     this.title = '',
     this.notes = '',
     this.syncState = SyncState.local,
+    this.shoeId,
   });
 }
 
@@ -105,6 +107,7 @@ class ActivityRepository {
         avgSpeedMps: Value(stats.avgSpeedMps),
         maxSpeedMps: Value(stats.maxSpeedMps),
         title: Value(title ?? _defaultTitle(sport, started)),
+        shoeId: Value(sport == Sport.ride ? null : (await _inUse())?.id),
       ),
     );
     return _byId(id);
@@ -189,6 +192,7 @@ class ActivityRepository {
               title: Value(a.title),
               notes: Value(a.notes),
               syncState: Value(a.syncState.name),
+              shoeId: Value(a.shoeId),
             ),
           );
       for (var i = 0; i < pts.length; i++) {
@@ -254,6 +258,42 @@ class ActivityRepository {
     });
   }
 
+  Stream<List<Shoe>> watchShoes() =>
+      (_db.select(_db.shoes)..orderBy([
+            (s) => OrderingTerm.desc(s.inUse),
+            (s) => OrderingTerm.asc(s.name),
+          ]))
+          .watch();
+
+  Future<Shoe?> _inUse() => (_db.select(_db.shoes)
+        ..where((s) => s.inUse)
+        ..limit(1))
+      .getSingleOrNull();
+
+  /// Adds a pair and puts it in use.
+  Future<void> addShoe(String name, double limitMeters) async {
+    final id = _uuid.v4();
+    await _db.into(_db.shoes).insert(ShoesCompanion.insert(id: id, name: name, limitMeters: Value(limitMeters)));
+    await wearShoe(id);
+  }
+
+  /// Only one pair is in use; null puts all of them away.
+  Future<void> wearShoe(String? id) => _db.transaction(() async {
+    await _db.update(_db.shoes).write(const ShoesCompanion(inUse: Value(false)));
+    if (id != null) {
+      await (_db.update(_db.shoes)..where((s) => s.id.equals(id))).write(const ShoesCompanion(inUse: Value(true)));
+    }
+  });
+
+  /// The activities stay; they just have no shoes any more.
+  Future<void> deleteShoe(String id) => _db.transaction(() async {
+    await (_db.update(_db.activities)..where((a) => a.shoeId.equals(id))).write(const ActivitiesCompanion(shoeId: Value(null)));
+    await (_db.delete(_db.shoes)..where((s) => s.id.equals(id))).go();
+  });
+
+  Future<void> setShoe(String activityId, String? shoeId) =>
+      (_db.update(_db.activities)..where((a) => a.id.equals(activityId))).write(ActivitiesCompanion(shoeId: Value(shoeId)));
+
   Future<void> setSyncState(String id, SyncState s) async {
     await (_db.update(_db.activities)..where((a) => a.id.equals(id))).write(
       ActivitiesCompanion(syncState: Value(s.name)),
@@ -305,6 +345,7 @@ class ActivityRepository {
     title: r.title,
     notes: r.notes,
     syncState: SyncState.values.byName(r.syncState),
+    shoeId: r.shoeId,
   );
 }
 

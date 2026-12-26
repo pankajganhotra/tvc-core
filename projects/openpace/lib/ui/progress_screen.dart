@@ -7,6 +7,7 @@ import '../domain/records.dart';
 import '../domain/track_point.dart';
 import 'history_screen.dart';
 import 'providers.dart';
+import 'training_calendar.dart';
 
 const _monthNames = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -74,6 +75,16 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                   ],
                 ),
               SizedBox(height: k.md),
+              TrainingCalendar(items: [for (final a in items) if (a.sport == sport) a], now: now),
+              SizedBox(height: k.md),
+              TvcButton(
+                label: 'See all your routes',
+                icon: Icons.route_outlined,
+                kind: TvcButtonKind.tonal,
+                expand: true,
+                onPressed: () => Navigator.pushNamed(context, '/routes'),
+              ),
+              SizedBox(height: k.xl),
               Text('Personal bests', style: Theme.of(context).textTheme.titleLarge),
               SizedBox(height: k.sm),
               records.when(

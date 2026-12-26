@@ -8,6 +8,8 @@ import 'ui/first_run.dart';
 import 'ui/home_shell.dart';
 import 'ui/palette.dart';
 import 'ui/record_screen.dart';
+import 'ui/routes_screen.dart';
+import 'ui/shoes_screen.dart';
 
 void main() {
   runApp(const ProviderScope(child: OpenPaceApp()));
@@ -27,6 +29,8 @@ class OpenPaceApp extends StatelessWidget {
         '/': (_) => const FirstRun(child: HomeShell()),
         '/record': (_) => const RecordScreen(),
         '/settings': (_) => const DataScreen(),
+        '/shoes': (_) => const ShoesScreen(),
+        '/routes': (_) => const RoutesScreen(),
       },
       onGenerateRoute: (settings) {
         final name = settings.name ?? '';

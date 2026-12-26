@@ -153,6 +153,15 @@ class $ActivitiesTable extends Activities
     requiredDuringInsert: false,
     defaultValue: const Constant('local'),
   );
+  static const VerificationMeta _shoeIdMeta = const VerificationMeta('shoeId');
+  @override
+  late final GeneratedColumn<String> shoeId = GeneratedColumn<String>(
+    'shoe_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -168,6 +177,7 @@ class $ActivitiesTable extends Activities
     title,
     notes,
     syncState,
+    shoeId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -280,6 +290,12 @@ class $ActivitiesTable extends Activities
         syncState.isAcceptableOrUnknown(data['sync_state']!, _syncStateMeta),
       );
     }
+    if (data.containsKey('shoe_id')) {
+      context.handle(
+        _shoeIdMeta,
+        shoeId.isAcceptableOrUnknown(data['shoe_id']!, _shoeIdMeta),
+      );
+    }
     return context;
   }
 
@@ -341,6 +357,10 @@ class $ActivitiesTable extends Activities
         DriftSqlType.string,
         data['${effectivePrefix}sync_state'],
       )!,
+      shoeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}shoe_id'],
+      ),
     );
   }
 
@@ -364,6 +384,7 @@ class Activity extends DataClass implements Insertable<Activity> {
   final String title;
   final String notes;
   final String syncState;
+  final String? shoeId;
   const Activity({
     required this.id,
     required this.sport,
@@ -378,6 +399,7 @@ class Activity extends DataClass implements Insertable<Activity> {
     required this.title,
     required this.notes,
     required this.syncState,
+    this.shoeId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -397,6 +419,9 @@ class Activity extends DataClass implements Insertable<Activity> {
     map['title'] = Variable<String>(title);
     map['notes'] = Variable<String>(notes);
     map['sync_state'] = Variable<String>(syncState);
+    if (!nullToAbsent || shoeId != null) {
+      map['shoe_id'] = Variable<String>(shoeId);
+    }
     return map;
   }
 
@@ -417,6 +442,9 @@ class Activity extends DataClass implements Insertable<Activity> {
       title: Value(title),
       notes: Value(notes),
       syncState: Value(syncState),
+      shoeId: shoeId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(shoeId),
     );
   }
 
@@ -441,6 +469,7 @@ class Activity extends DataClass implements Insertable<Activity> {
       title: serializer.fromJson<String>(json['title']),
       notes: serializer.fromJson<String>(json['notes']),
       syncState: serializer.fromJson<String>(json['syncState']),
+      shoeId: serializer.fromJson<String?>(json['shoeId']),
     );
   }
   @override
@@ -460,6 +489,7 @@ class Activity extends DataClass implements Insertable<Activity> {
       'title': serializer.toJson<String>(title),
       'notes': serializer.toJson<String>(notes),
       'syncState': serializer.toJson<String>(syncState),
+      'shoeId': serializer.toJson<String?>(shoeId),
     };
   }
 
@@ -477,6 +507,7 @@ class Activity extends DataClass implements Insertable<Activity> {
     String? title,
     String? notes,
     String? syncState,
+    Value<String?> shoeId = const Value.absent(),
   }) => Activity(
     id: id ?? this.id,
     sport: sport ?? this.sport,
@@ -491,6 +522,7 @@ class Activity extends DataClass implements Insertable<Activity> {
     title: title ?? this.title,
     notes: notes ?? this.notes,
     syncState: syncState ?? this.syncState,
+    shoeId: shoeId.present ? shoeId.value : this.shoeId,
   );
   Activity copyWithCompanion(ActivitiesCompanion data) {
     return Activity(
@@ -519,6 +551,7 @@ class Activity extends DataClass implements Insertable<Activity> {
       title: data.title.present ? data.title.value : this.title,
       notes: data.notes.present ? data.notes.value : this.notes,
       syncState: data.syncState.present ? data.syncState.value : this.syncState,
+      shoeId: data.shoeId.present ? data.shoeId.value : this.shoeId,
     );
   }
 
@@ -537,7 +570,8 @@ class Activity extends DataClass implements Insertable<Activity> {
           ..write('maxSpeedMps: $maxSpeedMps, ')
           ..write('title: $title, ')
           ..write('notes: $notes, ')
-          ..write('syncState: $syncState')
+          ..write('syncState: $syncState, ')
+          ..write('shoeId: $shoeId')
           ..write(')'))
         .toString();
   }
@@ -557,6 +591,7 @@ class Activity extends DataClass implements Insertable<Activity> {
     title,
     notes,
     syncState,
+    shoeId,
   );
   @override
   bool operator ==(Object other) =>
@@ -574,7 +609,8 @@ class Activity extends DataClass implements Insertable<Activity> {
           other.maxSpeedMps == this.maxSpeedMps &&
           other.title == this.title &&
           other.notes == this.notes &&
-          other.syncState == this.syncState);
+          other.syncState == this.syncState &&
+          other.shoeId == this.shoeId);
 }
 
 class ActivitiesCompanion extends UpdateCompanion<Activity> {
@@ -591,6 +627,7 @@ class ActivitiesCompanion extends UpdateCompanion<Activity> {
   final Value<String> title;
   final Value<String> notes;
   final Value<String> syncState;
+  final Value<String?> shoeId;
   final Value<int> rowid;
   const ActivitiesCompanion({
     this.id = const Value.absent(),
@@ -606,6 +643,7 @@ class ActivitiesCompanion extends UpdateCompanion<Activity> {
     this.title = const Value.absent(),
     this.notes = const Value.absent(),
     this.syncState = const Value.absent(),
+    this.shoeId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ActivitiesCompanion.insert({
@@ -622,6 +660,7 @@ class ActivitiesCompanion extends UpdateCompanion<Activity> {
     this.title = const Value.absent(),
     this.notes = const Value.absent(),
     this.syncState = const Value.absent(),
+    this.shoeId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        sport = Value(sport),
@@ -640,6 +679,7 @@ class ActivitiesCompanion extends UpdateCompanion<Activity> {
     Expression<String>? title,
     Expression<String>? notes,
     Expression<String>? syncState,
+    Expression<String>? shoeId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -657,6 +697,7 @@ class ActivitiesCompanion extends UpdateCompanion<Activity> {
       if (title != null) 'title': title,
       if (notes != null) 'notes': notes,
       if (syncState != null) 'sync_state': syncState,
+      if (shoeId != null) 'shoe_id': shoeId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -675,6 +716,7 @@ class ActivitiesCompanion extends UpdateCompanion<Activity> {
     Value<String>? title,
     Value<String>? notes,
     Value<String>? syncState,
+    Value<String?>? shoeId,
     Value<int>? rowid,
   }) {
     return ActivitiesCompanion(
@@ -691,6 +733,7 @@ class ActivitiesCompanion extends UpdateCompanion<Activity> {
       title: title ?? this.title,
       notes: notes ?? this.notes,
       syncState: syncState ?? this.syncState,
+      shoeId: shoeId ?? this.shoeId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -739,6 +782,9 @@ class ActivitiesCompanion extends UpdateCompanion<Activity> {
     if (syncState.present) {
       map['sync_state'] = Variable<String>(syncState.value);
     }
+    if (shoeId.present) {
+      map['shoe_id'] = Variable<String>(shoeId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -761,6 +807,7 @@ class ActivitiesCompanion extends UpdateCompanion<Activity> {
           ..write('title: $title, ')
           ..write('notes: $notes, ')
           ..write('syncState: $syncState, ')
+          ..write('shoeId: $shoeId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1272,50 +1319,364 @@ class PointsCompanion extends UpdateCompanion<Point> {
   }
 }
 
+class $ShoesTable extends Shoes with TableInfo<$ShoesTable, Shoe> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ShoesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _limitMetersMeta = const VerificationMeta(
+    'limitMeters',
+  );
+  @override
+  late final GeneratedColumn<double> limitMeters = GeneratedColumn<double>(
+    'limit_meters',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(700000),
+  );
+  static const VerificationMeta _inUseMeta = const VerificationMeta('inUse');
+  @override
+  late final GeneratedColumn<bool> inUse = GeneratedColumn<bool>(
+    'in_use',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("in_use" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name, limitMeters, inUse];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'shoes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Shoe> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('limit_meters')) {
+      context.handle(
+        _limitMetersMeta,
+        limitMeters.isAcceptableOrUnknown(
+          data['limit_meters']!,
+          _limitMetersMeta,
+        ),
+      );
+    }
+    if (data.containsKey('in_use')) {
+      context.handle(
+        _inUseMeta,
+        inUse.isAcceptableOrUnknown(data['in_use']!, _inUseMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Shoe map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Shoe(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      limitMeters: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}limit_meters'],
+      )!,
+      inUse: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}in_use'],
+      )!,
+    );
+  }
+
+  @override
+  $ShoesTable createAlias(String alias) {
+    return $ShoesTable(attachedDatabase, alias);
+  }
+}
+
+class Shoe extends DataClass implements Insertable<Shoe> {
+  final String id;
+  final String name;
+  final double limitMeters;
+  final bool inUse;
+  const Shoe({
+    required this.id,
+    required this.name,
+    required this.limitMeters,
+    required this.inUse,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['limit_meters'] = Variable<double>(limitMeters);
+    map['in_use'] = Variable<bool>(inUse);
+    return map;
+  }
+
+  ShoesCompanion toCompanion(bool nullToAbsent) {
+    return ShoesCompanion(
+      id: Value(id),
+      name: Value(name),
+      limitMeters: Value(limitMeters),
+      inUse: Value(inUse),
+    );
+  }
+
+  factory Shoe.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Shoe(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      limitMeters: serializer.fromJson<double>(json['limitMeters']),
+      inUse: serializer.fromJson<bool>(json['inUse']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'limitMeters': serializer.toJson<double>(limitMeters),
+      'inUse': serializer.toJson<bool>(inUse),
+    };
+  }
+
+  Shoe copyWith({String? id, String? name, double? limitMeters, bool? inUse}) =>
+      Shoe(
+        id: id ?? this.id,
+        name: name ?? this.name,
+        limitMeters: limitMeters ?? this.limitMeters,
+        inUse: inUse ?? this.inUse,
+      );
+  Shoe copyWithCompanion(ShoesCompanion data) {
+    return Shoe(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      limitMeters: data.limitMeters.present
+          ? data.limitMeters.value
+          : this.limitMeters,
+      inUse: data.inUse.present ? data.inUse.value : this.inUse,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Shoe(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('limitMeters: $limitMeters, ')
+          ..write('inUse: $inUse')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, limitMeters, inUse);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Shoe &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.limitMeters == this.limitMeters &&
+          other.inUse == this.inUse);
+}
+
+class ShoesCompanion extends UpdateCompanion<Shoe> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<double> limitMeters;
+  final Value<bool> inUse;
+  final Value<int> rowid;
+  const ShoesCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.limitMeters = const Value.absent(),
+    this.inUse = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ShoesCompanion.insert({
+    required String id,
+    required String name,
+    this.limitMeters = const Value.absent(),
+    this.inUse = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name);
+  static Insertable<Shoe> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<double>? limitMeters,
+    Expression<bool>? inUse,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (limitMeters != null) 'limit_meters': limitMeters,
+      if (inUse != null) 'in_use': inUse,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ShoesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<double>? limitMeters,
+    Value<bool>? inUse,
+    Value<int>? rowid,
+  }) {
+    return ShoesCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      limitMeters: limitMeters ?? this.limitMeters,
+      inUse: inUse ?? this.inUse,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (limitMeters.present) {
+      map['limit_meters'] = Variable<double>(limitMeters.value);
+    }
+    if (inUse.present) {
+      map['in_use'] = Variable<bool>(inUse.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ShoesCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('limitMeters: $limitMeters, ')
+          ..write('inUse: $inUse, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $ActivitiesTable activities = $ActivitiesTable(this);
   late final $PointsTable points = $PointsTable(this);
+  late final $ShoesTable shoes = $ShoesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [activities, points];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    activities,
+    points,
+    shoes,
+  ];
 }
 
-typedef $$ActivitiesTableCreateCompanionBuilder = ActivitiesCompanion Function({
-  required String id,
-  required String sport,
-  required BigInt startedAt,
-  Value<BigInt?> endedAt,
-  Value<int> movingSeconds,
-  Value<int> elapsedSeconds,
-  Value<double> distanceMeters,
-  Value<double> elevationGainMeters,
-  Value<double> avgSpeedMps,
-  Value<double> maxSpeedMps,
-  Value<String> title,
-  Value<String> notes,
-  Value<String> syncState,
-  Value<int> rowid,
-});
-typedef $$ActivitiesTableUpdateCompanionBuilder = ActivitiesCompanion Function({
-  Value<String> id,
-  Value<String> sport,
-  Value<BigInt> startedAt,
-  Value<BigInt?> endedAt,
-  Value<int> movingSeconds,
-  Value<int> elapsedSeconds,
-  Value<double> distanceMeters,
-  Value<double> elevationGainMeters,
-  Value<double> avgSpeedMps,
-  Value<double> maxSpeedMps,
-  Value<String> title,
-  Value<String> notes,
-  Value<String> syncState,
-  Value<int> rowid,
-});
+typedef $$ActivitiesTableCreateCompanionBuilder =
+    ActivitiesCompanion Function({
+      required String id,
+      required String sport,
+      required BigInt startedAt,
+      Value<BigInt?> endedAt,
+      Value<int> movingSeconds,
+      Value<int> elapsedSeconds,
+      Value<double> distanceMeters,
+      Value<double> elevationGainMeters,
+      Value<double> avgSpeedMps,
+      Value<double> maxSpeedMps,
+      Value<String> title,
+      Value<String> notes,
+      Value<String> syncState,
+      Value<String?> shoeId,
+      Value<int> rowid,
+    });
+typedef $$ActivitiesTableUpdateCompanionBuilder =
+    ActivitiesCompanion Function({
+      Value<String> id,
+      Value<String> sport,
+      Value<BigInt> startedAt,
+      Value<BigInt?> endedAt,
+      Value<int> movingSeconds,
+      Value<int> elapsedSeconds,
+      Value<double> distanceMeters,
+      Value<double> elevationGainMeters,
+      Value<double> avgSpeedMps,
+      Value<double> maxSpeedMps,
+      Value<String> title,
+      Value<String> notes,
+      Value<String> syncState,
+      Value<String?> shoeId,
+      Value<int> rowid,
+    });
 
 final class $$ActivitiesTableReferences
     extends BaseReferences<_$AppDatabase, $ActivitiesTable, Activity> {
@@ -1412,6 +1773,11 @@ class $$ActivitiesTableFilterComposer
 
   ColumnFilters<String> get syncState => $composableBuilder(
     column: $table.syncState,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get shoeId => $composableBuilder(
+    column: $table.shoeId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1514,6 +1880,11 @@ class $$ActivitiesTableOrderingComposer
     column: $table.syncState,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get shoeId => $composableBuilder(
+    column: $table.shoeId,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ActivitiesTableAnnotationComposer
@@ -1575,6 +1946,9 @@ class $$ActivitiesTableAnnotationComposer
 
   GeneratedColumn<String> get syncState =>
       $composableBuilder(column: $table.syncState, builder: (column) => column);
+
+  GeneratedColumn<String> get shoeId =>
+      $composableBuilder(column: $table.shoeId, builder: (column) => column);
 
   Expression<T> pointsRefs<T extends Object>(
     Expression<T> Function($$PointsTableAnnotationComposer a) f,
@@ -1643,6 +2017,7 @@ class $$ActivitiesTableTableManager
                 Value<String> title = const Value.absent(),
                 Value<String> notes = const Value.absent(),
                 Value<String> syncState = const Value.absent(),
+                Value<String?> shoeId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ActivitiesCompanion(
                 id: id,
@@ -1658,6 +2033,7 @@ class $$ActivitiesTableTableManager
                 title: title,
                 notes: notes,
                 syncState: syncState,
+                shoeId: shoeId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -1675,6 +2051,7 @@ class $$ActivitiesTableTableManager
                 Value<String> title = const Value.absent(),
                 Value<String> notes = const Value.absent(),
                 Value<String> syncState = const Value.absent(),
+                Value<String?> shoeId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ActivitiesCompanion.insert(
                 id: id,
@@ -1690,6 +2067,7 @@ class $$ActivitiesTableTableManager
                 title: title,
                 notes: notes,
                 syncState: syncState,
+                shoeId: shoeId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -1744,28 +2122,30 @@ typedef $$ActivitiesTableProcessedTableManager =
       Activity,
       PrefetchHooks Function({bool pointsRefs})
     >;
-typedef $$PointsTableCreateCompanionBuilder = PointsCompanion Function({
-  required String activityId,
-  required int seq,
-  required BigInt timeMs,
-  required double lat,
-  required double lng,
-  Value<double?> altitude,
-  required double accuracy,
-  Value<double?> speed,
-  Value<int> rowid,
-});
-typedef $$PointsTableUpdateCompanionBuilder = PointsCompanion Function({
-  Value<String> activityId,
-  Value<int> seq,
-  Value<BigInt> timeMs,
-  Value<double> lat,
-  Value<double> lng,
-  Value<double?> altitude,
-  Value<double> accuracy,
-  Value<double?> speed,
-  Value<int> rowid,
-});
+typedef $$PointsTableCreateCompanionBuilder =
+    PointsCompanion Function({
+      required String activityId,
+      required int seq,
+      required BigInt timeMs,
+      required double lat,
+      required double lng,
+      Value<double?> altitude,
+      required double accuracy,
+      Value<double?> speed,
+      Value<int> rowid,
+    });
+typedef $$PointsTableUpdateCompanionBuilder =
+    PointsCompanion Function({
+      Value<String> activityId,
+      Value<int> seq,
+      Value<BigInt> timeMs,
+      Value<double> lat,
+      Value<double> lng,
+      Value<double?> altitude,
+      Value<double> accuracy,
+      Value<double?> speed,
+      Value<int> rowid,
+    });
 
 final class $$PointsTableReferences
     extends BaseReferences<_$AppDatabase, $PointsTable, Point> {
@@ -2078,15 +2458,17 @@ class $$PointsTableTableManager
                     >
                   >(state) {
                     if (activityId) {
-                      state = state.withJoin(
-                        currentTable: table,
-                        currentColumn: table.activityId,
-                        referencedTable: $$PointsTableReferences
-                            ._activityIdTable(db),
-                        referencedColumn: $$PointsTableReferences
-                            ._activityIdTable(db)
-                            .id,
-                      ) as T;
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.activityId,
+                                referencedTable: $$PointsTableReferences
+                                    ._activityIdTable(db),
+                                referencedColumn: $$PointsTableReferences
+                                    ._activityIdTable(db)
+                                    .id,
+                              )
+                              as T;
                     }
 
                     return state;
@@ -2114,6 +2496,182 @@ typedef $$PointsTableProcessedTableManager =
       Point,
       PrefetchHooks Function({bool activityId})
     >;
+typedef $$ShoesTableCreateCompanionBuilder =
+    ShoesCompanion Function({
+      required String id,
+      required String name,
+      Value<double> limitMeters,
+      Value<bool> inUse,
+      Value<int> rowid,
+    });
+typedef $$ShoesTableUpdateCompanionBuilder =
+    ShoesCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<double> limitMeters,
+      Value<bool> inUse,
+      Value<int> rowid,
+    });
+
+class $$ShoesTableFilterComposer extends Composer<_$AppDatabase, $ShoesTable> {
+  $$ShoesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get limitMeters => $composableBuilder(
+    column: $table.limitMeters,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get inUse => $composableBuilder(
+    column: $table.inUse,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ShoesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ShoesTable> {
+  $$ShoesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get limitMeters => $composableBuilder(
+    column: $table.limitMeters,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get inUse => $composableBuilder(
+    column: $table.inUse,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ShoesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ShoesTable> {
+  $$ShoesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<double> get limitMeters => $composableBuilder(
+    column: $table.limitMeters,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get inUse =>
+      $composableBuilder(column: $table.inUse, builder: (column) => column);
+}
+
+class $$ShoesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ShoesTable,
+          Shoe,
+          $$ShoesTableFilterComposer,
+          $$ShoesTableOrderingComposer,
+          $$ShoesTableAnnotationComposer,
+          $$ShoesTableCreateCompanionBuilder,
+          $$ShoesTableUpdateCompanionBuilder,
+          (Shoe, BaseReferences<_$AppDatabase, $ShoesTable, Shoe>),
+          Shoe,
+          PrefetchHooks Function()
+        > {
+  $$ShoesTableTableManager(_$AppDatabase db, $ShoesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ShoesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ShoesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ShoesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<double> limitMeters = const Value.absent(),
+                Value<bool> inUse = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ShoesCompanion(
+                id: id,
+                name: name,
+                limitMeters: limitMeters,
+                inUse: inUse,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<double> limitMeters = const Value.absent(),
+                Value<bool> inUse = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ShoesCompanion.insert(
+                id: id,
+                name: name,
+                limitMeters: limitMeters,
+                inUse: inUse,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ShoesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ShoesTable,
+      Shoe,
+      $$ShoesTableFilterComposer,
+      $$ShoesTableOrderingComposer,
+      $$ShoesTableAnnotationComposer,
+      $$ShoesTableCreateCompanionBuilder,
+      $$ShoesTableUpdateCompanionBuilder,
+      (Shoe, BaseReferences<_$AppDatabase, $ShoesTable, Shoe>),
+      Shoe,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2122,4 +2680,6 @@ class $AppDatabaseManager {
       $$ActivitiesTableTableManager(_db, _db.activities);
   $$PointsTableTableManager get points =>
       $$PointsTableTableManager(_db, _db.points);
+  $$ShoesTableTableManager get shoes =>
+      $$ShoesTableTableManager(_db, _db.shoes);
 }

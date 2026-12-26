@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:path_provider/path_provider.dart';
@@ -9,6 +10,9 @@ import 'package:share_plus/share_plus.dart';
 abstract class DataIo {
   /// Opens the share sheet with a GPX file named [fileName].
   Future<void> shareGpx(String fileName, String gpx);
+
+  /// Opens the share sheet with a PNG picture.
+  Future<void> sharePicture(String fileName, Uint8List png);
 
   /// Asks for GPX files and returns their text. Empty if the person cancels.
   Future<List<String>> pickGpx();
@@ -23,6 +27,14 @@ class PlatformDataIo implements DataIo {
     await SharePlus.instance.share(
       ShareParams(files: [XFile(f.path, mimeType: 'application/gpx+xml')]),
     );
+  }
+
+  @override
+  Future<void> sharePicture(String fileName, Uint8List png) async {
+    final dir = await getTemporaryDirectory();
+    final f = File('${dir.path}/$fileName');
+    await f.writeAsBytes(png);
+    await SharePlus.instance.share(ShareParams(files: [XFile(f.path, mimeType: 'image/png')]));
   }
 
   @override

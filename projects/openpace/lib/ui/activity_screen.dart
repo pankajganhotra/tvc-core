@@ -4,6 +4,7 @@ import 'package:tvc_core/tvc_core.dart';
 
 import '../data/activity_repository.dart';
 import '../domain/format.dart';
+import '../domain/records.dart';
 import '../domain/splits.dart' as sp;
 import '../domain/track_point.dart';
 import 'data_screen.dart' show shareActivityGpx;
@@ -11,6 +12,7 @@ import 'history_screen.dart' show formatDate, sportLabel;
 import 'providers.dart';
 import 'route_view.dart';
 import 'scrub_chart.dart';
+import 'share_screen.dart';
 
 class ActivityScreen extends ConsumerStatefulWidget {
   const ActivityScreen({super.key, required this.id});
@@ -37,12 +39,13 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
         actions: [
           if (detail.value != null) ...[
             IconButton(
-              tooltip: 'Share GPX',
+              tooltip: 'Share',
               icon: const Icon(Icons.ios_share),
-              onPressed: () => shareActivityGpx(
+              onPressed: () => Navigator.push(
                 context,
-                ref,
-                detail.value!.summary,
+                MaterialPageRoute<void>(
+                  builder: (_) => ShareScreen(detail: detail.value!),
+                ),
               ),
             ),
             IconButton(
@@ -50,10 +53,23 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
               icon: const Icon(Icons.edit_outlined),
               onPressed: () => _edit(detail.value!.summary),
             ),
-            IconButton(
-              tooltip: 'Delete',
-              icon: const Icon(Icons.delete_outline),
-              onPressed: () => _delete(detail.value!),
+            PopupMenuButton<VoidCallback>(
+              tooltip: 'More',
+              onSelected: (f) => f(),
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: () => shareActivityGpx(
+                    context,
+                    ref,
+                    detail.value!.summary,
+                  ),
+                  child: const Text('Send as GPX file'),
+                ),
+                PopupMenuItem(
+                  value: () => _delete(detail.value!),
+                  child: const Text('Delete'),
+                ),
+              ],
             ),
           ],
         ],
@@ -95,6 +111,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         ),
         SizedBox(height: k.md),
+        _Medals(a.id),
         if (s.length >= 2)
           RouteView(
             series: s,
@@ -181,6 +198,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           SizedBox(height: k.md),
           SplitBars(splits: d.splits, isRide: isRide),
         ],
+        _SameRoute(a),
       ],
     );
   }
@@ -216,6 +234,76 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           ),
         ),
       );
+  }
+}
+
+/// What this activity was good at, newest thing first on the page: a small reward for the effort.
+class _Medals extends ConsumerWidget {
+  const _Medals(this.id);
+  final String id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final medals = [...?ref.watch(medalsProvider(id)).value]
+      ..sort((a, b) => a.rank != b.rank ? a.rank - b.rank : b.distance.compareTo(a.distance));
+    if (medals.isEmpty) return const SizedBox.shrink();
+    final s = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final m in medals.take(3))
+            Chip(
+              avatar: Icon(m.rank == 1 ? Icons.emoji_events : Icons.military_tech, size: 20, color: m.rank == 1 ? s.onPrimary : s.secondary),
+              backgroundColor: m.rank == 1 ? s.primary : null,
+              label: Text(
+                '${const ['Fastest', '2nd fastest', '3rd fastest'][m.rank - 1]} ${recordLabel(m.distance)}, ${formatDuration(m.seconds.round())}',
+                style: TextStyle(color: m.rank == 1 ? s.onPrimary : null),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The same way done before, so getting faster shows.
+class _SameRoute extends ConsumerWidget {
+  const _SameRoute(this.a);
+  final ActivitySummary a;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final all = ref.watch(sameRouteProvider(a.id)).value ?? const [];
+    if (all.length < 2) return const SizedBox.shrink();
+    final k = context.tvc;
+    final s = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    final place = all.indexWhere((x) => x.id == a.id) + 1;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(height: k.xl),
+        Semantics(header: true, child: Text('This route', style: text.titleLarge)),
+        SizedBox(height: k.xs),
+        Text(
+          place == 1 ? 'Your fastest of ${all.length} times.' : 'Number $place of ${all.length}, ${formatDuration(a.movingSeconds - all.first.movingSeconds)} behind your best.',
+          style: text.bodyMedium?.copyWith(color: s.onSurfaceVariant),
+        ),
+        SizedBox(height: k.sm),
+        for (final (i, x) in all.take(5).indexed)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Text('${i + 1}', style: text.titleMedium),
+            title: Text(formatDuration(x.movingSeconds), style: text.titleMedium?.copyWith(color: x.id == a.id ? s.primary : null)),
+            subtitle: Text(x.id == a.id ? 'This one' : '${formatDate(x.startedAt)} ${x.startedAt.toLocal().year}'),
+            trailing: x.id == a.id ? null : const Icon(Icons.chevron_right),
+            onTap: x.id == a.id ? null : () => Navigator.pushNamed(context, '/activity/${x.id}'),
+          ),
+      ],
+    );
   }
 }
 
@@ -329,6 +417,7 @@ class _EditSheetState extends ConsumerState<EditSheet> {
   late final _title = TextEditingController(text: widget.summary.title);
   late final _notes = TextEditingController(text: widget.summary.notes);
   late Sport _sport = widget.summary.sport;
+  late String? _shoe = widget.summary.shoeId;
   bool _busy = false;
 
   @override
@@ -343,14 +432,16 @@ class _EditSheetState extends ConsumerState<EditSheet> {
     final nav = Navigator.of(context);
     final ok = await TvcFeedback.run(
       context,
-      () => ref
-          .read(repositoryProvider)
-          .update(
-            widget.summary.id,
-            title: _title.text.trim(),
-            notes: _notes.text.trim(),
-            sport: _sport,
-          ),
+      () async {
+        final repo = ref.read(repositoryProvider);
+        await repo.update(
+          widget.summary.id,
+          title: _title.text.trim(),
+          notes: _notes.text.trim(),
+          sport: _sport,
+        );
+        await repo.setShoe(widget.summary.id, _shoe);
+      },
       success: 'Saved',
       action: 'save your changes',
     );
@@ -365,6 +456,7 @@ class _EditSheetState extends ConsumerState<EditSheet> {
   @override
   Widget build(BuildContext context) {
     final k = context.tvc;
+    final shoes = ref.watch(shoesProvider).value ?? const [];
     return Padding(
       padding: EdgeInsets.fromLTRB(
         k.gutter,
@@ -402,6 +494,23 @@ class _EditSheetState extends ConsumerState<EditSheet> {
                   ),
               ],
             ),
+            if (shoes.isNotEmpty) ...[
+              SizedBox(height: k.lg),
+              Text('Shoes', style: Theme.of(context).textTheme.titleMedium),
+              SizedBox(height: k.sm),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final x in shoes)
+                    ChoiceChip(
+                      label: Text(x.name),
+                      selected: _shoe == x.id,
+                      onSelected: (on) => setState(() => _shoe = on ? x.id : null),
+                    ),
+                ],
+              ),
+            ],
             SizedBox(height: k.xl),
             TvcButton(
               label: 'Save',

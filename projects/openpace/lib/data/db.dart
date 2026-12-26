@@ -18,6 +18,7 @@ class Activities extends Table {
   TextColumn get title => text().withDefault(const Constant(''))();
   TextColumn get notes => text().withDefault(const Constant(''))();
   TextColumn get syncState => text().withDefault(const Constant('local'))();
+  TextColumn get shoeId => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -37,16 +38,34 @@ class Points extends Table {
   Set<Column> get primaryKey => {activityId, seq};
 }
 
-@DriftDatabase(tables: [Activities, Points])
+/// A pair of shoes. Its distance is the sum of its activities. New runs, walks and hikes get the
+/// pair that is [inUse].
+class Shoes extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  RealColumn get limitMeters => real().withDefault(const Constant(700000))();
+  BoolColumn get inUse => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DriftDatabase(tables: [Activities, Points, Shoes])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(driftDatabase(name: 'openpace'));
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(shoes);
+        await m.addColumn(activities, activities.shoeId);
+      }
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

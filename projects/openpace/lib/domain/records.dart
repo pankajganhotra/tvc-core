@@ -72,16 +72,44 @@ class SportRecords {
   const SportRecords(this.best, this.longestMeters, this.highestClimbMeters);
 }
 
+/// Best time in seconds for each of [recordDistances] this track is long enough for.
+Map<double, double> effortsOf(List<TrackPoint> filtered) => {
+  for (final d in recordDistances) d: ?bestEffort(filtered, d),
+};
+
+class Medal {
+  final double distance;
+  final double seconds;
+
+  /// 1, 2 or 3 among every activity of the same sport.
+  final int rank;
+  const Medal(this.distance, this.seconds, this.rank);
+}
+
+/// Where this activity stands among [others] of its sport. A distance nobody else has covered
+/// gives no medal: being first of one says nothing.
+List<Medal> medalsOf(
+  Map<double, double> mine,
+  Iterable<Map<double, double>> others,
+) {
+  final out = <Medal>[];
+  for (final MapEntry(key: d, value: t) in mine.entries) {
+    final times = [for (final o in others) ?o[d]];
+    final rank = 1 + times.where((x) => x < t).length;
+    if (times.isNotEmpty && rank <= 3) out.add(Medal(d, t, rank));
+  }
+  return out;
+}
+
 /// Folds one finished activity into the running records for its sport.
 SportRecords foldRecords(
   SportRecords? prev,
   ActivitySummary a,
-  List<TrackPoint> filtered,
+  Map<double, double> efforts,
 ) {
   final best = {...?prev?.best};
-  for (final d in recordDistances) {
-    final t = bestEffort(filtered, d);
-    if (t != null && (best[d] == null || t < best[d]!)) best[d] = t;
+  for (final MapEntry(key: d, value: t) in efforts.entries) {
+    if (best[d] == null || t < best[d]!) best[d] = t;
   }
   return SportRecords(
     best,

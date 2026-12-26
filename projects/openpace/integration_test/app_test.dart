@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -10,6 +12,9 @@ import 'package:openpace/ui/providers.dart';
 /// GPS, permissions, database, voice and settings are the real ones. tool/e2e.sh moves the phone.
 class Files implements DataIo {
   String? shared;
+  Uint8List? picture;
+  @override
+  Future<void> sharePicture(String fileName, Uint8List png) async => picture = png;
   @override
   Future<void> shareGpx(String fileName, String gpx) async => shared = gpx;
   @override
@@ -57,9 +62,25 @@ void main() {
     await tap(find.text('Open my log'));
     await see(find.text('No activities yet'));
 
-    // Record while the phone really moves.
+    // Shoes, so the run has a pair to count on.
+    await tap(find.byTooltip('Settings'));
+    await tap(find.text('Your shoes'));
+    await tap(find.text('Add shoes'));
+    await see(find.byType(TextField));
+    await t.enterText(find.byType(TextField).first, 'Blue pair');
+    await tap(find.text('Save shoes'));
+    await see(find.text('Blue pair'));
+    await tap(find.byType(BackButton));
+    await tap(find.byType(BackButton));
+
+    // Record while the phone really moves, with intervals.
     await tap(find.byTooltip('Record'));
+    await tap(find.text('Intervals'));
+    await tap(find.text('Use these intervals'));
+    await see(find.text('6 × 1:00 fast, 1:00 easy'));
+    await t.ensureVisible(find.text('Start'));
     await tap(find.text('Start'));
+    await see(find.text('Warm up'));
     await see(find.text('Finish'));
     double metres() {
       for (final e in find.byType(Text).evaluate()) {
@@ -92,21 +113,34 @@ void main() {
     }
     await g.up();
     await tap(find.text('Save'));
-    await see(find.byTooltip('Share GPX'));
+    await see(find.byTooltip('Share'));
     expect(find.text('No route was recorded for this activity.'), findsNothing);
+    await tap(find.byTooltip('Share'));
+    await t.ensureVisible(find.text('Share picture'));
+    await tap(find.text('Share picture'));
+    await see(find.text('Picture ready'));
+    expect(files.picture!.length, greaterThan(10000));
+    await tap(find.byType(BackButton));
     await tap(find.byType(BackButton));
     await see(find.text('This week'));
     await tap(find.text('Progress'));
     await see(find.text('Personal bests'));
+    await tap(find.text('See all your routes'));
+    await see(find.text('1 route'));
+    await tap(find.byType(BackButton));
     await tap(find.text('Log'));
 
     // Take the data out, delete the run, bring it back from the file.
     await tap(find.byTooltip('Settings'));
+    await tap(find.text('Your shoes'));
+    await see(find.textContaining(RegExp(r'^[1-9]\d* m of 700')));
+    await tap(find.byType(BackButton));
     await tap(find.text('Export all activities'));
     expect(RegExp('<trkpt').allMatches(files.shared ?? '').length, greaterThan(10));
     await tap(find.byType(BackButton));
     await tap(find.textContaining(RegExp(r'^(Morning|Afternoon|Evening|Night|Lunch)', caseSensitive: false)));
-    await tap(find.byTooltip('Delete'));
+    await tap(find.byTooltip('More'));
+    await tap(find.text('Delete'));
     await see(find.text('No activities yet'));
     await tap(find.byTooltip('Settings'));
     await tap(find.text('Import GPX files'));
