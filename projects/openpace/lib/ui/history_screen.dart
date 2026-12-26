@@ -60,7 +60,16 @@ class HistoryScreen extends ConsumerWidget {
     final history = ref.watch(historyProvider);
     final k = context.tvc;
     return Scaffold(
-      appBar: AppBar(title: const Text('OpenPace')),
+      appBar: AppBar(
+        title: const Text('OpenPace'),
+        actions: [
+          IconButton(
+            tooltip: 'Progress',
+            icon: const Icon(Icons.emoji_events_outlined),
+            onPressed: () => Navigator.pushNamed(context, '/progress'),
+          ),
+        ],
+      ),
       body: history.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => TvcErrorState(

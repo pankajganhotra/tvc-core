@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/activity_repository.dart';
 import '../data/db.dart';
+import '../domain/records.dart';
 import '../domain/series.dart';
 import '../domain/splits.dart';
 import '../domain/track_filter.dart';
@@ -124,3 +125,17 @@ final screenAwakeProvider = Provider<ScreenAwake>((ref) => WakelockAwake());
 
 /// Seconds of countdown before a recording starts (tests set 0).
 final countdownProvider = Provider<int>((ref) => 3);
+
+/// Personal bests per sport, worked out from every saved track.
+final recordsProvider = FutureProvider.autoDispose<Map<Sport, SportRecords>>((
+  ref,
+) async {
+  final repo = ref.watch(repositoryProvider);
+  final items = await ref.watch(historyProvider.future);
+  final out = <Sport, SportRecords>{};
+  for (final a in items) {
+    final pts = filterTrack(await repo.points(a.id), a.sport);
+    out[a.sport] = foldRecords(out[a.sport], a, pts);
+  }
+  return out;
+});
