@@ -330,7 +330,9 @@ class _GoalSheetState extends ConsumerState<_GoalSheet> {
       return;
     }
     final nav = Navigator.of(context);
-    await ref.read(goalProvider.notifier).set(v * 1000);
+    ref
+        .read(goalProvider.notifier)
+        .set(v * 1000); // state updates now; saving continues behind
     nav.pop();
   }
 
@@ -380,7 +382,7 @@ class _GoalSheetState extends ConsumerState<_GoalSheet> {
               expand: true,
               onPressed: () async {
                 final nav = Navigator.of(context);
-                await ref.read(goalProvider.notifier).set(0);
+                ref.read(goalProvider.notifier).set(0);
                 nav.pop();
               },
             ),
