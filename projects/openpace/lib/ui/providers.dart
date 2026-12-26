@@ -8,6 +8,7 @@ import '../data/db.dart';
 import '../domain/series.dart';
 import '../domain/splits.dart';
 import '../domain/track_filter.dart';
+import '../recording/announce.dart';
 import '../recording/location_source.dart';
 import '../recording/permissions.dart';
 import '../recording/recorder.dart';
@@ -89,3 +90,37 @@ final thumbProvider = FutureProvider.autoDispose
         maxPoints: 48,
       );
     });
+
+/// A true/false choice saved on the phone.
+class BoolPref extends Notifier<bool> {
+  BoolPref(this.key, this.initial);
+  final String key;
+  final bool initial;
+
+  @override
+  bool build() {
+    SharedPreferences.getInstance().then((p) {
+      final v = p.getBool(key);
+      if (v != null && v != state) state = v;
+    });
+    return initial;
+  }
+
+  void set(bool v) {
+    state = v;
+    SharedPreferences.getInstance().then((p) => p.setBool(key, v));
+  }
+}
+
+final voiceProvider = NotifierProvider<BoolPref, bool>(
+  () => BoolPref('voice_updates', true),
+);
+final keepAwakeProvider = NotifierProvider<BoolPref, bool>(
+  () => BoolPref('keep_awake', true),
+);
+
+final announcerProvider = Provider<Announcer>((ref) => TtsAnnouncer());
+final screenAwakeProvider = Provider<ScreenAwake>((ref) => WakelockAwake());
+
+/// Seconds of countdown before a recording starts (tests set 0).
+final countdownProvider = Provider<int>((ref) => 3);

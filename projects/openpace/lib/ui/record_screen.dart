@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:tvc_core/tvc_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -6,8 +9,12 @@ import '../domain/format.dart';
 import '../domain/track_point.dart';
 import '../recording/location_source.dart';
 import '../recording/permissions.dart';
+import '../domain/series.dart';
+import '../recording/announce.dart';
 import '../recording/recorder.dart';
+import 'hold_button.dart';
 import 'providers.dart';
+import 'route_view.dart';
 
 String _sportName(Sport s) => switch (s) {
   Sport.run => 'Run',
@@ -33,6 +40,18 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
   Sport _sport = Sport.run;
   String? _message;
   bool _settingsAction = false;
+  int? _countdown; // 3, 2, 1 while counting down
+  bool _cancelled = false;
+  bool _locked = false;
+  int _lastKm = 0;
+  late final ScreenAwake _awake = ref.read(screenAwakeProvider);
+
+  @override
+  void dispose() {
+    _cancelled = true;
+    _awake.set(false);
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -87,6 +106,8 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
     switch (outcome) {
       case PermissionOutcome.granted:
         setState(() => _message = null);
+        if (!await _countdownRun()) return;
+        _lastKm = 0;
         await ref.read(recorderProvider).start(_sport);
       case PermissionOutcome.denied:
         setState(() {
@@ -106,6 +127,38 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
           _message = 'Location is turned off. Turn it on to record.';
         });
     }
+  }
+
+  /// 3, 2, 1 before the first point. False if the person tapped to cancel.
+  Future<bool> _countdownRun() async {
+    final n = ref.read(countdownProvider);
+    _cancelled = false;
+    for (var i = n; i > 0; i--) {
+      if (!mounted || _cancelled) break;
+      setState(() => _countdown = i);
+      await Future<void>.delayed(const Duration(seconds: 1));
+    }
+    final ok = mounted && !_cancelled;
+    if (mounted) setState(() => _countdown = null);
+    return ok;
+  }
+
+  void _onTick(Recorder r) {
+    final active = r.state != RecorderState.idle;
+    _awake.set(active && ref.read(keepAwakeProvider));
+    if (!active) {
+      _lastKm = 0;
+      return;
+    }
+    if (!ref.read(voiceProvider)) return;
+    final say = kmAnnouncement(
+      meters: r.live.distanceMeters,
+      lastKm: _lastKm,
+      seconds: r.live.movingSeconds,
+      ride: (r.sport ?? _sport) == Sport.ride,
+    );
+    _lastKm = (r.live.distanceMeters / 1000).floor();
+    if (say != null) ref.read(announcerProvider).speak(say);
   }
 
   Future<void> _stop() async {
@@ -149,58 +202,89 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
   @override
   Widget build(BuildContext context) {
     final recorder = ref.watch(recorderProvider);
+    ref.listen(recorderProvider, (_, r) => _onTick(r));
     final idle = recorder.state == RecorderState.idle;
     return Scaffold(
-      appBar: AppBar(title: const Text('Record')),
+      appBar: _locked ? null : AppBar(title: const Text('Record')),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: idle ? _idle(context) : _active(context, recorder),
+        child: Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: idle ? _idle(context) : _active(context, recorder),
+            ),
+            if (_countdown != null)
+              _CountdownOverlay(
+                n: _countdown!,
+                onCancel: () => setState(() => _cancelled = true),
+              ),
+          ],
         ),
       ),
     );
   }
 
   Widget _idle(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final k = context.tvc;
+    final s = Theme.of(context).colorScheme;
+    final voice = ref.watch(voiceProvider);
+    final awake = ref.watch(keepAwakeProvider);
+    return ListView(
       children: [
         Wrap(
           spacing: 8,
+          runSpacing: 8,
           alignment: WrapAlignment.center,
           children: [
-            for (final s in Sport.values)
+            for (final sp in Sport.values)
               ChoiceChip(
-                label: Text(_sportName(s)),
-                selected: _sport == s,
-                onSelected: (_) => setState(() => _sport = s),
+                label: Text(_sportName(sp)),
+                selected: _sport == sp,
+                onSelected: (_) => setState(() => _sport = sp),
               ),
           ],
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: k.xl),
+        Text(
+          'OpenPace uses your location to draw your route and measure distance, only while you record. It stays on this phone.',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodyLarge
+              ?.copyWith(color: s.onSurfaceVariant),
+        ),
+        SizedBox(height: k.lg),
         if (_message != null)
-          Card(
-            color: Theme.of(context).colorScheme.errorContainer,
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(_message!),
-                  if (_settingsAction)
-                    TextButton(
-                      onPressed: openAppSettings,
-                      child: const Text('Open settings'),
-                    ),
-                ],
-              ),
+          TvcCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(_message!),
+                if (_settingsAction)
+                  TextButton(
+                    onPressed: openAppSettings,
+                    child: const Text('Open settings'),
+                  ),
+              ],
             ),
           ),
-        const Spacer(),
-        FilledButton(
+        SizedBox(height: k.lg),
+        SwitchListTile(
+          title: const Text('Spoken km updates'),
+          subtitle: const Text('Time and pace at every kilometre'),
+          value: voice,
+          onChanged: (v) => ref.read(voiceProvider.notifier).set(v),
+        ),
+        SwitchListTile(
+          title: const Text('Keep screen on'),
+          subtitle: const Text('Uses more battery'),
+          value: awake,
+          onChanged: (v) => ref.read(keepAwakeProvider.notifier).set(v),
+        ),
+        SizedBox(height: k.xl),
+        TvcButton(
+          label: 'Start',
+          expand: true,
+          icon: Icons.play_arrow_rounded,
           onPressed: _start,
-          style: FilledButton.styleFrom(minimumSize: const Size(0, 72)),
-          child: const Text('Start', style: TextStyle(fontSize: 24)),
         ),
       ],
     );
@@ -210,9 +294,9 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
     final live = r.live;
     final isRide = (r.sport ?? _sport) == Sport.ride;
     final paused = r.state == RecorderState.paused;
-    final big = Theme.of(context).textTheme.displayMedium;
-    // Current split derived from live stats: distance past the last full km
-    // and the proportional share of moving time.
+    final k = context.tvc;
+    final s = Theme.of(context).colorScheme;
+    final series = buildSeries(r.livePoints, maxPoints: 120);
     final splitMeters = live.distanceMeters % 1000;
     final splitSeconds = live.distanceMeters <= 0
         ? 0
@@ -240,75 +324,176 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
             padding: const EdgeInsets.only(top: 8),
             child: Text(
               '${r.failedWrites} points waiting to save',
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+              style: TextStyle(color: s.error),
             ),
           ),
-        const Spacer(),
-        Text(
-          formatDuration(live.elapsedSeconds),
-          textAlign: TextAlign.center,
-          style: big?.copyWith(fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 16),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            _metric(context, 'Distance', formatDistance(live.distanceMeters)),
-            _metric(
-              context,
-              isRide ? 'Speed' : 'Pace',
-              isRide ? formatSpeed(avg) : formatPace(avg),
-            ),
-            _metric(
-              context,
-              'Split',
-              '${formatDistance(splitMeters)} · ${formatDuration(splitSeconds)}',
-            ),
-          ],
-        ),
-        const Spacer(),
-        Row(
-          children: [
-            if (r.state != RecorderState.problem) ...[
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: paused ? r.resume : r.pause,
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 64),
-                  ),
-                  child: Text(paused ? 'Resume' : 'Pause'),
-                ),
+        if (series.length >= 2)
+          Expanded(
+            flex: 4,
+            child: Padding(
+              padding: EdgeInsets.only(bottom: k.md),
+              child: RouteView(
+                series: series,
+                selected: series.length - 1,
+                aspect: 1.6,
               ),
-              const SizedBox(width: 12),
-            ],
+            ),
+          )
+        else
+          const Spacer(),
+        _big(context, formatDuration(live.elapsedSeconds), 'Time', 76),
+        SizedBox(height: k.md),
+        Row(
+          children: [
             Expanded(
-              child: FilledButton(
-                onPressed: _finish,
-                style: FilledButton.styleFrom(minimumSize: const Size(0, 64)),
-                child: const Text('Finish'),
+              child: _big(
+                context,
+                formatDistance(live.distanceMeters),
+                'Distance',
+                44,
+              ),
+            ),
+            SizedBox(width: k.md),
+            Expanded(
+              child: _big(
+                context,
+                isRide ? formatSpeed(avg) : formatPace(avg),
+                isRide ? 'Speed' : 'Pace',
+                44,
               ),
             ),
           ],
         ),
+        SizedBox(height: k.sm),
+        Text(
+          'Current km: ${formatDistance(splitMeters)} · ${formatDuration(splitSeconds)}',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleMedium
+              ?.copyWith(color: s.onSurfaceVariant),
+        ),
+        SizedBox(height: k.lg),
+        if (_locked)
+          HoldButton(
+            label: 'Hold to unlock',
+            icon: Icons.lock_open,
+            onDone: () => setState(() => _locked = false),
+          )
+        else
+          Row(
+            children: [
+              IconButton.outlined(
+                tooltip: 'Lock screen',
+                iconSize: 28,
+                constraints: const BoxConstraints.tightFor(
+                  width: 64,
+                  height: 64,
+                ),
+                onPressed: () => setState(() => _locked = true),
+                icon: const Icon(Icons.lock_outline),
+              ),
+              if (r.state != RecorderState.problem) ...[
+                SizedBox(width: k.md),
+                Expanded(
+                  child: TvcButton(
+                    label: paused ? 'Resume' : 'Pause',
+                    kind: TvcButtonKind.outline,
+                    expand: true,
+                    onPressed: paused ? r.resume : r.pause,
+                  ),
+                ),
+              ],
+              SizedBox(width: k.md),
+              Expanded(
+                child: HoldButton(label: 'Finish', onDone: _finish),
+              ),
+            ],
+          ),
       ],
     );
   }
 
-  Widget _banner(BuildContext context, String text, {Widget? action}) => Card(
-    color: Theme.of(context).colorScheme.tertiaryContainer,
-    child: Padding(
-      padding: const EdgeInsets.all(12),
+  /// A number you can read at arm's length: big, heavy, tabular so digits do not jump.
+  Widget _big(BuildContext context, String value, String label, double size) {
+    final s = Theme.of(context).colorScheme;
+    return Semantics(
+      label: '$label $value',
+      excludeSemantics: true,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [Text(text), if (action != null) action],
+        children: [
+          Text(
+            label,
+            style: Theme.of(context).textTheme.labelLarge
+                ?.copyWith(color: s.onSurfaceVariant),
+          ),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              value,
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: size,
+                height: 1.05,
+                fontWeight: FontWeight.w800,
+                color: s.onSurface,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+        ],
       ),
-    ),
-  );
+    );
+  }
 
-  Widget _metric(BuildContext context, String label, String value) => Column(
-    children: [
-      Text(label, style: Theme.of(context).textTheme.labelMedium),
-      Text(value, style: Theme.of(context).textTheme.titleLarge),
-    ],
-  );
+  Widget _banner(BuildContext context, String text, {Widget? action}) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: TvcCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [Text(text), if (action != null) action],
+          ),
+        ),
+      );
+}
+
+class _CountdownOverlay extends StatelessWidget {
+  const _CountdownOverlay({required this.n, required this.onCancel});
+  final int n;
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Theme.of(context).colorScheme;
+    return Positioned.fill(
+      child: GestureDetector(
+        onTap: onCancel,
+        child: ColoredBox(
+          color: s.surface,
+          child: Center(
+            child: Semantics(
+              liveRegion: true,
+              label: 'Starting in $n. Tap to cancel.',
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '$n',
+                    style: TextStyle(
+                      fontSize: 160,
+                      fontWeight: FontWeight.w800,
+                      color: s.primary,
+                    ),
+                  ),
+                  Text(
+                    'Tap to cancel',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

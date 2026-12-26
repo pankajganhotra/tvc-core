@@ -40,6 +40,9 @@ class Recorder extends ChangeNotifier {
   LocationProblem? get problem => _problem;
   TrackStats get live => _live;
 
+  /// The points recorded so far (for drawing the live route).
+  List<TrackPoint> get livePoints => List.unmodifiable(_points);
+
   /// Number of points whose write failed and are awaiting retry.
   int get failedWrites => _failedWrites;
   String? get activityId => _activityId;
