@@ -54,7 +54,7 @@ void main() {
     }))));
     var undone = false;
     TvcFeedback.done(ctx, 'Expense deleted', onUndo: () => undone = true);
-    await t.pump();
+    await t.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.text('Expense deleted'), findsOneWidget);
     await t.tap(find.text('Undo'));
     expect(undone, isTrue);
