@@ -115,6 +115,16 @@ void main() {
     await tap(find.text('Save'));
     await see(find.byTooltip('Share'));
     expect(find.text('No route was recorded for this activity.'), findsNothing);
+    await tap(find.text('See it on a street map'));
+    await tap(find.text('Load map'));
+    final loaded = DateTime.now().add(const Duration(seconds: 40));
+    while (find.byType(CircularProgressIndicator).evaluate().isNotEmpty && DateTime.now().isBefore(loaded)) {
+      await t.pump(const Duration(milliseconds: 500));
+    }
+    expect(find.textContaining('did not load'), findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    await t.pump(const Duration(seconds: 6)); // time for a photo of it
+    await tap(find.byType(BackButton));
     await tap(find.byTooltip('Share'));
     await t.ensureVisible(find.text('Share picture'));
     await tap(find.text('Share picture'));

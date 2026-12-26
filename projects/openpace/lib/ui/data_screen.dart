@@ -136,7 +136,7 @@ class _DataScreenState extends ConsumerState<DataScreen> {
           Text('Your data', style: text.titleLarge),
           SizedBox(height: k.xs),
           Text(
-            'Everything stays on this phone. Take it with you as GPX files any other app can read.',
+            'Your activities stay on this phone. Take them with you as GPX files any other app can read.',
             style: muted,
           ),
           SizedBox(height: k.md),

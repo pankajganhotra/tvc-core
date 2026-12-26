@@ -15,7 +15,8 @@ def keys(*kv, ease=EASE):
     out = [{"t": t, "s": v if isinstance(v, list) else [v], **ease} for t, v in kv]
     del out[-1]["i"], out[-1]["o"]; return {"a": 1, "k": out}
 def pop(t, big=112): return keys((t, [0, 0, 100]), (t + 16, [big, big, 100]), (t + 26, [100, 100, 100]), ease=EASE3)
-def rgb(name): v = GREY[name]; return still([v, v, v, 1])
+COLOUR = {}  # real colours, for a page that does not paint the groups itself
+def rgb(name): v = GREY[name]; return still(COLOUR.get(name) or [v, v, v, 1])
 def fill(name, o=100): return {"ty": "fl", "nm": "fill", "c": rgb(name), "o": still(o), "r": 1}
 def stroke(name, w, dash=None):
     s = {"ty": "st", "nm": "stroke", "c": rgb(name), "o": still(100), "w": still(w), "lc": 2, "lj": 2}
@@ -86,5 +87,38 @@ def openpace(out):
         layer("shackle", [group("accent", poly([(178, 262), (178, 246)]), stroke("accent", 11)), group("accent", arc(200, 246, 22, 180, 360), stroke("accent", 11)), group("accent", poly([(222, 262), (222, 246)]), stroke("accent", 11))], at=(200, 262), pos=keys((84, [200, 246, 0]), (106, [200, 246, 0]), (118, [200, 264, 0]), ease={"i": {"x": .2, "y": 1}, "o": {"x": .3, "y": 0}}), opacity=keys((82, 0), (92, 100))),
         layer("lock", [group("paper", oval(200, 276, 13), fill("paper")), group("accent", rect(200, 278, 72, 54, 15), fill("accent"))], at=(200, 278), scale=pop(80))])
 
+def reelfarm(out):
+    """One small picture for each step of "Set up a channel". The website is light only, so its real colours are baked in."""
+    for name, h in {"brand": "7a1fd1", "tint": "efe9fd", "ink": "1b1a2b", "line": "c9b8f2", "accent": "d92a8c", "paper": "ffffff"}.items(): COLOUR[name] = [round(int(h[i:i + 2], 16) / 255, 3) for i in (0, 2, 4)] + [1]
+    disc = lambda: layer("disc", [group("tint", oval(200, 200, 370), fill("tint"))], scale=keys((0, [86, 86, 100]), (24, [100, 100, 100]), ease=EASE3))
+    play = lambda x, y, r, c="paper": group(c, poly([(x - r * .55, y - r * .8), (x + r * .85, y), (x - r * .55, y + r * .8)], True), fill(c), stroke(c, r * .35))
+    leaf = lambda side: group("accent", curve([(200, 268), (200 + side * 44, 222), (200 + side * 92, 222), (200 + side * 62, 266)], True, .6), fill("accent"))
+    grow = lambda t: keys((t, [0, 0, 100]), (t + 26, [100, 100, 100]), ease=EASE3)
+    # 1. niche: a seed grows into a reel
+    save(out, "niche", [disc(), layer("stem", [group("ink", curve([(200, 334), (196, 280), (200, 200)]), trim(12, 48), stroke("ink", 12))]),
+        *[layer(f"leaf {s}", [leaf(s)], at=(200, 268), scale=grow(34 + 8 * (s > 0))) for s in (-1, 1)],
+        layer("ground", [group("ink", poly([(96, 336), (304, 336)]), trim(0, 24), stroke("ink", 14))]),
+        layer("reel", [play(200, 136, 30), group("brand", rect(200, 136, 112, 156, 26), fill("brand"))], at=(200, 212), scale=pop(48, 108))], 110)
+    # 2. voice: a microphone, and the sound beside it
+    bars = [layer(f"sound {x}", [group("accent", rect(200 + x, 170, 20, h, 10), fill("accent"))], at=(200 + x, 170), scale=keys((26 + abs(x) // 8, [100, 0, 100]), (42 + abs(x) // 8, [100, 100, 100]), (58 + abs(x) // 8, [100, 45, 100]), (74 + abs(x) // 8, [100, 118, 100]), (92 + abs(x) // 8, [100, 100, 100]), ease=EASE3)) for x, h in ((-142, 52), (-106, 104), (106, 104), (142, 52))]
+    save(out, "voice", [disc(), *bars, layer("stand", [group("ink", arc(200, 186, 68, 0, 180), trim(10, 40), stroke("ink", 13)), group("ink", poly([(200, 256), (200, 312)]), trim(30, 48), stroke("ink", 13)), group("ink", poly([(156, 314), (244, 314)]), trim(40, 58), stroke("ink", 13))]),
+        layer("microphone", [group("paper", poly([(180, 132), (220, 132)]), stroke("paper", 9)), group("paper", poly([(180, 160), (220, 160)]), stroke("paper", 9)), group("brand", rect(200, 158, 88, 148, 44), fill("brand"))], at=(200, 170), scale=pop(4, 108))], 120)
+    # 3. captions: the words light up as they are said
+    words = [(162, 250, 52), (232, 250, 60), (174, 288, 76), (246, 288, 40)]
+    save(out, "captions", [disc(), layer("reel", [group("brand", rect(200, 200, 204, 300, 38), fill("brand"))], scale=pop(0, 105)),
+        layer("person", [group("line", oval(200, 128, 62), fill("line")), group("line", curve([(140, 212), (158, 176), (200, 166), (242, 176), (260, 212)]), fill("line"))], at=(200, 170), scale=grow(16)),
+        *[layer(f"said {k}", [group("accent", rect(x, y, w + 14, 34, 17), fill("accent"))], at=(x, y), scale=keys((46 + 16 * k, [70, 70, 100]), (56 + 16 * k, [100, 100, 100]), ease=EASE3), opacity=keys((45 + 16 * k, 0), (49 + 16 * k, 100), *([] if k == 3 else [(60 + 16 * k, 100), (66 + 16 * k, 0)]))) for k, (x, y, w) in enumerate(words)],
+        *[layer(f"word {k}", [group("paper", rect(x, y, w, 22, 11), fill("paper"))], at=(x, y), opacity=keys((26 + 4 * k, 0), (34 + 4 * k, 100))) for k, (x, y, w) in enumerate(words)]], 125)
+    # 4. connect and schedule: posts drop into the days
+    days = [(134 + c * 66, 198 + r * 62) for r in range(2) for c in range(3)]; posts = (0, 2, 4)
+    save(out, "schedule", [disc(), layer("page", [group("ink", rect(200, 206, 236, 224, 34), stroke("ink", 12)), group("paper", rect(200, 206, 236, 224, 34), fill("paper"))], scale=pop(0, 105)),
+        layer("top", [group("ink", poly([(90, 154), (310, 154)]), trim(14, 36), stroke("ink", 12)), group("ink", poly([(148, 78), (148, 112)]), stroke("ink", 14)), group("ink", poly([(252, 78), (252, 112)]), stroke("ink", 14))], opacity=keys((12, 0), (18, 100))),
+        *[layer(f"day {k}", [group("line", oval(x, y, 20), fill("line"))], at=(x, y), scale=grow(20 + 3 * k)) for k, (x, y) in enumerate(days)],
+        *[layer(f"post {k}", [play(x, y, 11), group("brand" if n % 2 == 0 else "accent", rect(x, y, 46, 50, 14), fill("brand" if n % 2 == 0 else "accent"))], at=(x, y), scale=pop(46 + 14 * n)) for n, k in enumerate(posts) for x, y in [days[k]]]], 115)
+    # 5. ready: the finished reel is ticked, with two more behind it
+    side = lambda s: layer(f"next {s}", [group("line", rect(200, 200, 142, 208, 30), fill("line"))], pos=keys((20, [200, 200, 0]), (48, [200 + s * 72, 206, 0]), ease={"i": {"x": .2, "y": 1}, "o": {"x": .3, "y": 0}}), rot=keys((20, 0), (48, s * 11)))
+    save(out, "ready", [disc(), side(-1), side(1), layer("reel", [play(200, 186, 38), group("brand", rect(200, 196, 164, 238, 34), fill("brand"))], scale=pop(0, 106)),
+        layer("tick", [group("paper", poly([(246, 292), (264, 310), (298, 272)]), trim(66, 86), stroke("paper", 14)), group("accent", oval(272, 290, 98), fill("accent")), group("tint", oval(272, 290, 120), fill("tint"))], at=(272, 290), scale=pop(48))], 110)
+
 if __name__ == "__main__":
-    {"openpace": openpace}[sys.argv[1]](sys.argv[2])
+    {"openpace": openpace, "reelfarm": reelfarm}[sys.argv[1]](sys.argv[2])

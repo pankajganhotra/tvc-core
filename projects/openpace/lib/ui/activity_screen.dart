@@ -9,6 +9,7 @@ import '../domain/splits.dart' as sp;
 import '../domain/track_point.dart';
 import 'data_screen.dart' show shareActivityGpx;
 import 'history_screen.dart' show formatDate, sportLabel;
+import 'map_screen.dart';
 import 'providers.dart';
 import 'route_view.dart';
 import 'scrub_chart.dart';
@@ -123,6 +124,16 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           const TvcCard(
             child: Text('No route was recorded for this activity.'),
           ),
+        if (s.length >= 2) ...[
+          SizedBox(height: k.sm),
+          TvcButton(
+            label: 'See it on a street map',
+            icon: Icons.map_outlined,
+            kind: TvcButtonKind.tonal,
+            expand: true,
+            onPressed: () => openStreetMap(context, ref, s),
+          ),
+        ],
         if (sel != null) ...[
           SizedBox(height: k.sm),
           Text(

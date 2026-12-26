@@ -53,7 +53,8 @@ class Shoes extends Table {
 @DriftDatabase(tables: [Activities, Points, Shoes])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(driftDatabase(name: 'openpace'));
-  AppDatabase.forTesting(super.e);
+  /// Streams end at once here: the short wait drift normally adds never passes in a widget test's fake time.
+  AppDatabase.forTesting(QueryExecutor e) : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
   int get schemaVersion => 2;
