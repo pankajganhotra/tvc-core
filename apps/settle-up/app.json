@@ -7,8 +7,7 @@
   "description": "Split expenses and settle balances with friends and groups.",
   "category": "Finance",
   "platforms": [
-    "android",
-    "web"
+    "android"
   ],
   "repo": "https://github.com/pankajganhotra/settle-up.git",
   "privacy": {
@@ -57,7 +56,7 @@
     "subdomain": false,
     "vercelProject": "",
     "url": "",
-    "appProject": "settle-up-web",
+    "appProject": "",
     "appUrl": "https://settle-up.thevibecoder.co.in"
   },
   "kpiTargets": {

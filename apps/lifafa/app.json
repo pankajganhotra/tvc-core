@@ -64,8 +64,8 @@
     "subdomain": false,
     "vercelProject": "lifafa",
     "url": "https://www.thevibecoder.co.in/lifafa",
-    "appProject": "lifafa-app",
-    "appUrl": "https://app.lifafa.thevibecoder.co.in"
+    "appProject": "",
+    "appUrl": "https://lifafa.thevibecoder.co.in"
   },
   "kpiTargets": {
     "rating": 4.3,
