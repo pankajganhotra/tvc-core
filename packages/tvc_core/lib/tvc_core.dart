@@ -14,3 +14,4 @@ export 'src/ui/tvc_progress_ring.dart';
 export 'src/ui/tvc_section_header.dart';
 export 'src/ui/tvc_sheet.dart';
 export 'src/ui/tvc_stat_tile.dart';
+export 'src/mobile/tvc_feedback.dart';
