@@ -108,8 +108,9 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                           '${e.key}',
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
-                        const Spacer(),
-                        Column(
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
@@ -126,6 +127,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                                   ),
                             ),
                           ],
+                        ),
                         ),
                       ],
                     ),
