@@ -5,6 +5,7 @@ import 'package:tvc_core/tvc_core.dart';
 import 'ui/activity_screen.dart';
 import 'ui/history_screen.dart';
 import 'ui/palette.dart';
+import 'ui/progress_screen.dart';
 import 'ui/record_screen.dart';
 
 void main() {
@@ -24,6 +25,7 @@ class OpenPaceApp extends StatelessWidget {
       routes: {
         '/': (_) => const HistoryScreen(),
         '/record': (_) => const RecordScreen(),
+        '/progress': (_) => const ProgressScreen(),
       },
       onGenerateRoute: (settings) {
         final name = settings.name ?? '';
