@@ -6,10 +6,14 @@ import 'package:openpace/domain/track_point.dart';
 import 'package:openpace/ui/history_screen.dart';
 import 'package:openpace/ui/palette.dart';
 import 'package:openpace/ui/providers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tvc_core/tvc_core.dart';
 
 Widget host(List<ActivitySummary> items) => ProviderScope(
-  overrides: [historyProvider.overrideWith((ref) => Stream.value(items))],
+  overrides: [
+    historyProvider.overrideWith((ref) => Stream.value(items)),
+    thumbProvider.overrideWith((ref, id) async => const []),
+  ],
   child: MaterialApp(
     theme: tvcTheme(openPaceLight),
     home: HistoryScreen(clock: () => DateTime(2026, 10, 20, 12)),
@@ -17,6 +21,8 @@ Widget host(List<ActivitySummary> items) => ProviderScope(
 );
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   testWidgets('empty state', (tester) async {
     await tester.pumpWidget(host([]));
     await tester.pump();
@@ -53,5 +59,44 @@ void main() {
     expect(find.text('This week'), findsOneWidget);
     expect(find.textContaining('25.00 km'), findsWidgets);
     expect(find.textContaining('2 activities'), findsOneWidget);
+  });
+
+  testWidgets(
+    'goal: set from the card, ring and percent appear, saved on the phone',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final run = ActivitySummary(
+        id: 'r1',
+        sport: Sport.run,
+        startedAt: DateTime(2026, 10, 20, 7).toUtc(),
+        distanceMeters: 5000,
+        movingSeconds: 1500,
+        avgSpeedMps: 5000 / 1500,
+        title: 'Morning run',
+      );
+      await tester.pumpWidget(host([run]));
+      await tester.pump();
+      expect(find.text('Set goal'), findsOneWidget);
+      expect(find.text('Last 12 weeks'), findsOneWidget);
+      await tester.tap(find.text('Set goal'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), '20');
+      await tester.tap(find.text('Save goal'));
+      await tester.pumpAndSettle();
+      expect(find.text('25%'), findsOneWidget);
+      expect(find.text('Set goal'), findsNothing);
+      expect(
+        (await SharedPreferences.getInstance()).getDouble('weekly_goal_m'),
+        20000,
+      );
+    },
+  );
+
+  testWidgets('empty state starts the first recording', (tester) async {
+    await tester.pumpWidget(host([]));
+    await tester.pump();
+    expect(find.text('Start your first activity'), findsOneWidget);
   });
 }

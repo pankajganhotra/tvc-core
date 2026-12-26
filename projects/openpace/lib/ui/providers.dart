@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../data/activity_repository.dart';
 import '../data/db.dart';
 import '../domain/series.dart';
@@ -48,4 +50,42 @@ final activityDetailProvider = FutureProvider.autoDispose
       if (a == null) return null;
       final pts = filterTrack(await repo.points(id), a.sport);
       return ActivityDetail(a, buildSeries(pts), computeSplits(pts));
+    });
+
+/// Weekly distance goal in metres; 0 = not set. Kept on the phone.
+class GoalNotifier extends Notifier<double> {
+  static const _key = 'weekly_goal_m';
+
+  @override
+  double build() {
+    SharedPreferences.getInstance().then((p) {
+      final v = p.getDouble(_key);
+      if (v != null && v != state) state = v;
+    });
+    return 0;
+  }
+
+  Future<void> set(double metres) async {
+    state = metres;
+    final p = await SharedPreferences.getInstance();
+    if (metres <= 0) {
+      await p.remove(_key);
+    } else {
+      await p.setDouble(_key, metres);
+    }
+  }
+}
+
+final goalProvider = NotifierProvider<GoalNotifier, double>(GoalNotifier.new);
+
+/// A short route for the small picture on a list row.
+final thumbProvider = FutureProvider.autoDispose
+    .family<List<SeriesPoint>, String>((ref, id) async {
+      final repo = ref.watch(repositoryProvider);
+      final a = await repo.byId(id);
+      if (a == null) return const [];
+      return buildSeries(
+        filterTrack(await repo.points(id), a.sport),
+        maxPoints: 48,
+      );
     });
