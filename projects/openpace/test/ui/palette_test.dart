@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:openpace/ui/hold_button.dart';
 import 'package:openpace/ui/palette.dart';
 
 double _lum(Color c) {
@@ -31,6 +32,9 @@ void main() {
       expect(contrast(p.secondary, p.surface), greaterThanOrEqualTo(4.5));
       expect(contrast(p.onPrimary, p.primary), greaterThanOrEqualTo(4.5));
       expect(contrast(p.onError, p.error), greaterThanOrEqualTo(4.5));
+      final held = holdFill(p.primary, p.onPrimary);
+      expect(contrast(p.onPrimary, held), greaterThanOrEqualTo(4.5));
+      expect(contrast(p.primary, held), greaterThan(1.3));
     });
   }
 }

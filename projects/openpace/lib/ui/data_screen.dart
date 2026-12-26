@@ -18,9 +18,12 @@ Future<GpxTrack> _track(ActivityRepository repo, ActivitySummary a) async {
   return GpxTrack(a.title, a.sport, pts);
 }
 
-void _say(BuildContext context, String m) => ScaffoldMessenger.of(context)
-  ..hideCurrentSnackBar()
-  ..showSnackBar(SnackBar(content: Text(m)));
+void _say(BuildContext context, String m) {
+  if (m.isEmpty) return; // the share sheet opened, or nothing was picked
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(m)));
+}
 
 /// Writes one activity as a GPX file and opens the share sheet.
 Future<void> shareActivityGpx(
@@ -102,7 +105,7 @@ class _DataScreenState extends ConsumerState<DataScreen> {
       color: Theme.of(context).colorScheme.onSurfaceVariant,
     );
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings and data')),
+      appBar: AppBar(title: const Text('Settings')),
       body: ListView(
         padding: EdgeInsets.fromLTRB(k.gutter, k.md, k.gutter, k.xl),
         children: [

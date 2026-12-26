@@ -1,16 +1,17 @@
-# openpace
+# OpenPace
 
-A new Flutter project.
+Records runs, rides, walks and hikes. No account: every route stays on the phone and leaves it only as GPX files.
 
-## Getting Started
+- `lib/domain` plain Dart: distances, splits, personal bests, GPX. No Flutter.
+- `lib/data` the database on the phone (drift). After a change to the tables: `dart run build_runner build`.
+- `lib/recording` GPS, permissions, the recorder and its automatic pause.
+- `lib/ui` screens. `first_run.dart` is the first launch, `home_shell.dart` the bottom bar.
+- `assets/lottie` our own animations, drawn by `python3 tools/lottie/make.py openpace projects/openpace/assets/lottie` (from the repository root) and coloured by the theme.
 
-This project is a starting point for a Flutter application.
+## Checks
 
-A few resources to get you started if this is your first Flutter project:
+- `flutter analyze` and `flutter test`
+- `flutter test test/shots` writes phone pictures to `build/shots`
+- `tool/e2e.sh` runs the whole app on an Android emulator while the phone moves
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+GitHub runs all of them on every pull request. A tag `openpace-v*` sends a release to Google Play (internal testing).

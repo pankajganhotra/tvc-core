@@ -16,7 +16,7 @@ class TvcOnboardingPage {
   final String title;
   final String body;
 
-  /// Replaces the big icon when you have real artwork.
+  /// Replaces the big icon when you have real artwork, for example a [TvcLottie].
   final Widget? illustration;
 }
 
@@ -222,8 +222,10 @@ class _TvcOnboardingState extends State<TvcOnboarding> {
 
 Widget _illustration(BuildContext context, TvcOnboardingPage page, double size) {
   final scheme = Theme.of(context).colorScheme;
-  return page.illustration ??
-      Container(
+  final art = page.illustration;
+  // Artwork gets more room than the plain icon, and never pushes the words off the page.
+  if (art != null) return ConstrainedBox(constraints: BoxConstraints.loose(Size.square(size * 1.6)), child: art);
+  return Container(
         width: size,
         height: size,
         decoration: BoxDecoration(color: scheme.primaryContainer, shape: BoxShape.circle),

@@ -65,14 +65,9 @@ class HistoryScreen extends ConsumerWidget {
         title: const Text('OpenPace'),
         actions: [
           IconButton(
-            tooltip: 'Settings and data',
+            tooltip: 'Settings',
             icon: const Icon(Icons.tune),
-            onPressed: () => Navigator.pushNamed(context, '/data'),
-          ),
-          IconButton(
-            tooltip: 'Progress',
-            icon: const Icon(Icons.emoji_events_outlined),
-            onPressed: () => Navigator.pushNamed(context, '/progress'),
+            onPressed: () => Navigator.pushNamed(context, '/settings'),
           ),
         ],
       ),
@@ -84,10 +79,9 @@ class HistoryScreen extends ConsumerWidget {
         ),
         data: (items) => items.isEmpty
             ? TvcEmptyState(
-                illustration: Icon(
-                  Icons.directions_run,
-                  size: 64,
-                  color: Theme.of(context).colorScheme.primary,
+                illustration: const SizedBox.square(
+                  dimension: 200,
+                  child: TvcLottie('assets/lottie/route.json'),
                 ),
                 title: 'No activities yet',
                 body: 'Your first run, ride, walk or hike starts here. It is saved on this phone.',
@@ -96,7 +90,7 @@ class HistoryScreen extends ConsumerWidget {
               )
             : ListView.builder(
                 padding: EdgeInsets.only(
-                  bottom: 96,
+                  bottom: 32,
                   left: k.gutter,
                   right: k.gutter,
                 ),
@@ -108,11 +102,6 @@ class HistoryScreen extends ConsumerWidget {
                         child: _Row(items[i - 1]),
                       ),
               ),
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.pushNamed(context, '/record'),
-        icon: const Icon(Icons.fiber_manual_record),
-        label: const Text('Record'),
       ),
     );
   }

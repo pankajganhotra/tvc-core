@@ -28,6 +28,12 @@ final locationSourceProvider = Provider<LocationSource>(
   (ref) => GeolocatorLocationSource(),
 );
 
+/// A recording the phone cut short, so the home screen can offer to go on with it.
+final unfinishedProvider = FutureProvider.autoDispose<ActivitySummary?>((ref) {
+  ref.watch(historyProvider); // speaks up on every change to the activities
+  return ref.watch(repositoryProvider).unfinished();
+}, retry: (_, _) => null);
+
 final permissionGateProvider = Provider<LocationPermissionGate>(
   (ref) => LocationPermissionGate(),
 );

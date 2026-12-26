@@ -16,6 +16,7 @@ export 'src/mobile/tvc_states.dart';
 export 'src/ui/tvc_bottom_bar.dart';
 export 'src/ui/tvc_card.dart';
 export 'src/ui/tvc_empty_state.dart';
+export 'src/ui/tvc_lottie.dart';
 export 'src/ui/tvc_pill_button.dart';
 export 'src/ui/tvc_progress_ring.dart';
 export 'src/ui/tvc_section_header.dart';
