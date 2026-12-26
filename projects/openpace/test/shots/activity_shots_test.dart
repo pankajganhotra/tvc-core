@@ -89,6 +89,13 @@ void main() {
           for (final p in pts) TrackPoint(timeMs: t0 + ((p.timeMs - pts.first.timeMs) * slow).round(), lat: p.lat, lng: p.lng, altitude: p.altitude, accuracy: 4),
         ]));
       }
+      // Before any page is open: a list the page also watches would wait for the test's fake time.
+      await repo.addShoe('Blue road pair', 700000);
+      await repo.addShoe('Old trail pair', 15000);
+      final old = (await repo.watchShoes().first).firstWhere((s) => s.name.startsWith('Old')).id;
+      for (final a in await repo.watchHistory().first) {
+        await repo.setShoe(a.id, old);
+      }
       return id;
     }))!;
     Future<void> load(WidgetTester t) async {
@@ -105,14 +112,6 @@ void main() {
       expect(find.textContaining('2nd fastest'), findsWidgets);
     });
     await shootAll(t, 'routes', () => app(const RoutesScreen()), before: load);
-    await t.runAsync(() async {
-      await repo.addShoe('Blue road pair', 700000);
-      await repo.addShoe('Old trail pair', 15000);
-      final shoes = await repo.watchShoes().first;
-      for (final a in await repo.watchHistory().first) {
-        await repo.setShoe(a.id, shoes.firstWhere((s) => s.name.startsWith('Old')).id);
-      }
-    });
     await shootAll(t, 'shoes', () => app(const ShoesScreen()), before: load);
     final detail = ActivityDetail((await t.runAsync(() async => (await repo.byId(id))!))!, buildSeries(filterTrack((await t.runAsync(() => repo.points(id)))!, Sport.run)), const []);
     await shootAll(t, 'share', () => app(ShareScreen(detail: detail)), before: (t) async => t.pumpAndSettle());
