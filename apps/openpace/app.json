@@ -11,39 +11,15 @@
   ],
   "repo": "",
   "privacy": {
-    "accounts": true,
+    "accounts": false,
     "ads": false,
     "analytics": false,
-    "crashReporting": true,
+    "crashReporting": false,
     "purchases": false,
     "childDirected": false,
-    "dataCollected": [
-      {
-        "type": "Precise location (your activities)",
-        "purpose": "Recording and displaying your runs, rides and other activities",
-        "shared": false,
-        "optional": false
-      },
-      {
-        "type": "Name and email (your account)",
-        "purpose": "Creating and managing your account",
-        "shared": false,
-        "optional": false
-      }
-    ],
-    "thirdParties": [
-      "firebase-auth",
-      "firebase-firestore",
-      "firebase-storage",
-      "firebase-crashlytics"
-    ],
-    "extra": ""
-  },
-  "signing": {
-    "uploadKeySha1": "D0:CB:4C:03:42:64:E1:52:86:6B:DB:D9:6C:B3:B0:1F:AB:AB:38:83",
-    "uploadKeySha256": "FE:8F:DE:24:8A:0E:ED:F3:CF:72:E4:37:51:DF:41:C4:61:9A:A5:0C:8A:6E:D8:25:1D:31:DD:52:44:3E:F6:C2",
-    "keyAlias": "upload",
-    "createdAt": "2026-10-20"
+    "dataCollected": [],
+    "thirdParties": [],
+    "extra": "OpenPace keeps your activities on your phone. Location is read only while you record. Nothing is sent to us; GPX files leave the phone only when you share them."
   },
   "appLinks": false,
   "web": {
@@ -55,5 +31,11 @@
     "rating": 4.3,
     "crashRate": 0.0109,
     "anrRate": 0.0047
+  },
+  "signing": {
+    "uploadKeySha1": "19:1F:D0:04:50:84:A4:01:56:40:FE:64:04:F3:3C:A9:BE:C7:16:E8",
+    "uploadKeySha256": "B6:BC:F7:DC:1E:E7:92:63:09:F7:1C:4E:73:26:53:A5:C5:7D:C5:99:F4:12:4D:18:79:8A:E1:F9:0D:B6:E6:B8",
+    "keyAlias": "upload",
+    "createdAt": "2026-12-26"
   }
 }
