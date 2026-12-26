@@ -8,6 +8,7 @@ export 'src/theme.dart';
 export 'src/web_frame.dart';
 export 'src/mobile/mobile.dart';
 export 'src/mobile/tvc_button.dart';
+export 'src/mobile/tvc_feedback.dart';
 export 'src/mobile/tvc_list_row.dart';
 export 'src/mobile/tvc_sheets.dart';
 export 'src/mobile/tvc_shell.dart';

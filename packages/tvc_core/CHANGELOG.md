@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 (TVC-292): feedback and form helpers
+
+- `TvcFeedback.done/failed/run` snack bars, `tvcFriendlyError`, `TvcForm` + `TvcFormField` + `TvcRules`; `TvcTextField.focusNode`.
+
 ## 0.5.0 (TVC-78): mobile design standard
 
 Phone-first standard, documented in `docs/mobile-standard.md`.

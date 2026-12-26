@@ -167,8 +167,10 @@ class TvcTextField extends StatefulWidget {
     this.autofocus = false,
     this.inputFormatters,
     this.maxLines = 1,
+    this.focusNode,
   });
 
+  final FocusNode? focusNode;
   final String label;
   final TextEditingController? controller;
   final String? hint, helper, errorText;
@@ -206,6 +208,7 @@ class _TvcTextFieldState extends State<TvcTextField> {
         ),
         TextField(
           controller: widget.controller,
+          focusNode: widget.focusNode,
           keyboardType: widget.keyboardType,
           textInputAction: widget.textInputAction,
           onChanged: widget.onChanged,
