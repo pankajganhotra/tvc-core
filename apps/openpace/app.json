@@ -19,7 +19,7 @@
     "childDirected": false,
     "dataCollected": [],
     "thirdParties": [],
-    "extra": "OpenPace keeps your activities on your phone. Location is read only while you record. Nothing is sent to us; GPX files leave the phone only when you share them."
+    "extra": "OpenPace keeps your activities on your phone. Location is read only while you record. Nothing is sent to us; pictures and GPX files leave the phone only when you share them. The street map loads from OpenFreeMap after you agree, which shows them your internet address and the area you look at."
   },
   "appLinks": false,
   "web": {

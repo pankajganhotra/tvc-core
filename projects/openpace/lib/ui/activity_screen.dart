@@ -391,6 +391,7 @@ class SplitBars extends StatelessWidget {
                       ),
                     ),
                   ),
+                  const SizedBox(width: 8),
                   SizedBox(
                     width: 76,
                     child: i == fastest

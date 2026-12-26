@@ -133,6 +133,7 @@ class SharePicture extends StatelessWidget {
                 Expanded(child: CustomPaint(size: Size.infinite, painter: _Line(series, line))),
                 const SizedBox(height: 8),
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     fact('Distance', formatDistance(a.distanceMeters)),
                     const SizedBox(width: 10),

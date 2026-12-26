@@ -61,7 +61,7 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   void _wait() => _timer = Timer(const Duration(seconds: 15), () {
-    if (mounted && !_ready) setState(() => _late = true);
+    if (mounted && !_drawn) setState(() => _late = true);
   });
 
   LatLngBounds get _bounds {
@@ -83,7 +83,6 @@ class _MapScreenState extends State<MapScreen> {
       await m.addCircle(CircleOptions(geometry: at, circleRadius: 7, circleColor: _hex(c), circleStrokeColor: _hex(s.surface), circleStrokeWidth: 3));
     }
     await m.moveCamera(CameraUpdate.newLatLngBounds(_bounds, left: 48, top: 48, right: 48, bottom: 48));
-    _timer?.cancel();
     if (mounted) setState(() => _ready = true);
   }
 
@@ -125,6 +124,8 @@ class _MapScreenState extends State<MapScreen> {
                           if (_ready && !_drawn && mounted) setState(() => _drawn = true);
                         },
                       ),
+                      // Covers the black of a map that has nothing to show yet; a slow connection gets to see it fill in.
+                      if (!_drawn && !_late) Positioned.fill(child: ColoredBox(color: s.surfaceContainerLow)),
                       if (!_drawn) const Positioned(left: 0, right: 0, top: 0, child: LinearProgressIndicator(semanticsLabel: 'Loading the street map')),
                     ],
                   ),
