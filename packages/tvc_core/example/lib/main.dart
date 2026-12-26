@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tvc_core/tvc_core.dart';
 
+import 'ledger/food.dart';
+import 'ledger/money.dart';
+import 'ledger/states.dart';
 import 'palettes.dart';
 import 'specs/specs.dart';
 
@@ -18,18 +21,21 @@ class GalleryApp extends StatefulWidget {
 class _GalleryAppState extends State<GalleryApp> {
   AppPalettes palettes = AppPalettes.plateWise;
   ThemeMode mode = ThemeMode.system;
+  TvcDirection? direction;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'tvc_core gallery',
       debugShowCheckedModeBanner: false,
-      theme: tvcTheme(palettes.light),
-      darkTheme: tvcTheme(palettes.dark),
+      theme: direction?.theme(Brightness.light) ?? tvcTheme(palettes.light),
+      darkTheme: direction?.theme(Brightness.dark) ?? tvcTheme(palettes.dark),
       themeMode: mode,
       home: GalleryHome(
         palettes: palettes,
         mode: mode,
+        direction: direction,
+        onDirection: (d) => setState(() => direction = d),
         onPalettes: (p) => setState(() => palettes = p),
         onMode: (m) => setState(() => mode = m),
       ),
@@ -42,12 +48,16 @@ class GalleryHome extends StatelessWidget {
     super.key,
     required this.palettes,
     required this.mode,
+    required this.direction,
+    required this.onDirection,
     required this.onPalettes,
     required this.onMode,
   });
 
   final AppPalettes palettes;
   final ThemeMode mode;
+  final TvcDirection? direction;
+  final ValueChanged<TvcDirection?> onDirection;
   final ValueChanged<AppPalettes> onPalettes;
   final ValueChanged<ThemeMode> onMode;
 
@@ -58,12 +68,14 @@ class GalleryHome extends StatelessWidget {
         TvcDestination(icon: Icons.widgets_outlined, selectedIcon: Icons.widgets, label: 'Widgets'),
         TvcDestination(icon: Icons.layers_outlined, selectedIcon: Icons.layers, label: 'States'),
         TvcDestination(icon: Icons.phone_android_outlined, selectedIcon: Icons.phone_android, label: 'Apps'),
+        TvcDestination(icon: Icons.auto_stories_outlined, selectedIcon: Icons.auto_stories, label: 'Looks'),
         TvcDestination(icon: Icons.tune, label: 'Theme'),
       ],
       tabs: [
         const _WidgetsTab(),
         const _StatesTab(),
         const _AppsTab(),
+        _LooksTab(direction: direction, onDirection: onDirection),
         _ThemeTab(palettes: palettes, mode: mode, onPalettes: onPalettes, onMode: onMode),
       ],
     );
@@ -352,6 +364,52 @@ class _ThemeTab extends StatelessWidget {
               ),
           ],
         ),
+      ],
+    );
+  }
+}
+
+/// Whole-app looks (TVC-268). Pick one and every screen below, and the rest of the gallery, wears it.
+class _LooksTab extends StatelessWidget {
+  const _LooksTab({required this.direction, required this.onDirection});
+  final TvcDirection? direction;
+  final ValueChanged<TvcDirection?> onDirection;
+
+  void _open(BuildContext context, Widget page) => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
+
+  @override
+  Widget build(BuildContext context) {
+    final on = direction != null;
+    final t = Theme.of(context).textTheme;
+    return _Page(
+      title: 'Looks',
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: context.tvc.gutter),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 12, children: [
+            Text('Ledger & Larder: warm editorial for money, budgeting, food and recipes.', style: t.bodyLarge),
+            TvcButton(
+              label: on ? 'Back to the default look' : 'Wear Ledger & Larder',
+              kind: on ? TvcButtonKind.outline : TvcButtonKind.primary,
+              expand: true,
+              onPressed: () => onDirection(on ? null : LedgerLarder.direction),
+            ),
+          ]),
+        ),
+        if (on) ...[
+          TvcRowGroup(title: 'Money and budgeting', children: [
+            TvcListRow(title: 'Budget home', onTap: () => _open(context, const MoneyHome())),
+            TvcListRow(title: 'Category detail', onTap: () => _open(context, BudgetDetail(category: categories[2]))),
+            TvcListRow(title: 'Split a trip', onTap: () => _open(context, const SplitUp())),
+            TvcListRow(title: 'Error state', onTap: () => _open(context, const LedgerError())),
+          ]),
+          TvcRowGroup(title: 'Food and recipes', children: [
+            TvcListRow(title: 'Food home', onTap: () => _open(context, const FoodHome())),
+            TvcListRow(title: 'Recipe detail', onTap: () => _open(context, const RecipeDetail())),
+            TvcListRow(title: 'Meal plan', onTap: () => _open(context, const MealPlan())),
+            TvcListRow(title: 'Empty state', onTap: () => _open(context, const LedgerEmpty())),
+          ]),
+        ],
       ],
     );
   }

@@ -30,6 +30,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   fonts:
+    - family: Fraunces
+      fonts:
+        - asset: fonts/Fraunces-Variable.ttf
     - family: PlusJakartaSans
       fonts:
         - asset: fonts/PlusJakartaSans-SemiBold.ttf

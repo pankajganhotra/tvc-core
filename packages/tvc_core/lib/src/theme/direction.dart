@@ -18,6 +18,10 @@ class TvcDirection {
     this.radii = const TvcRadii(),
     this.enter = Curves.easeOutCubic,
     this.motionScale = 1,
+    this.shape = TvcShape.uniform,
+    this.signature = TvcSignatureMotion.none,
+    this.adjustText,
+    this.adjustTokens,
   });
 
   final String id, name;
@@ -29,13 +33,22 @@ class TvcDirection {
   final Curve enter;
   final double motionScale;
 
+  /// How cards and media are cut (asymmetric corners etc.) and the signature motion.
+  final TvcShape shape;
+  final TvcSignatureMotion signature;
+
+  /// Hooks for what the radii and the standard text scale cannot say (display sizes and
+  /// variations, flat elevation).
+  final TextTheme Function(TextTheme base)? adjustText;
+  final TvcTokens Function(TvcTokens base, Brightness b)? adjustTokens;
+
   TvcPalette palette(Brightness b) => b == Brightness.dark ? dark : light;
 
   /// Tokens for [b]: the palette's colours and shadows with this direction's shape and motion.
   TvcTokens tokens(Brightness b) {
     final base = TvcTokens.fromPalette(palette(b));
     Duration d(Duration x) => Duration(microseconds: (x.inMicroseconds * motionScale).round());
-    return base.copyWith(
+    final t = base.copyWith(
       radiusSm: radii.sm,
       radiusMd: radii.md,
       radiusLg: radii.lg,
@@ -46,6 +59,7 @@ class TvcDirection {
       slow: d(base.slow),
       entrance: d(base.entrance),
     );
+    return adjustTokens?.call(t, b) ?? t;
   }
 
   ThemeData theme(Brightness b) => tvcTheme(
@@ -55,6 +69,8 @@ class TvcDirection {
         displayPackage: displayPackage,
         bodyFamily: bodyFamily,
         bodyPackage: bodyPackage,
+        shape: shape,
+        adjustText: adjustText,
       );
 }
 

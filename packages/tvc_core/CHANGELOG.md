@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased (TVC-297): direction 1, Ledger & Larder
+
+- `LedgerLarder.direction` (`TvcDirection`): 20 palette roles light + dark, Fraunces (variable, OFL) over Inter, flat paper elevation.
+- `TvcShape` ("folio" cards: top 22, bottom 8; media bleeds in), `TvcSignatureMotion.inkSettle` (480 ms, easeOutQuart; skipped with reduced motion).
+- Widgets: `TvcFolioCard`, `TvcReceiptDivider`, `TvcInkAmount`, `TvcHeroHeader`, `TvcCardStack`, `TvcPermissionPrimer`, `TvcMoney.inr`.
+- Gallery: "Looks" tab with 3 money and 3 food screens, an empty and an error state; goldens in `example/test/ledger/goldens`.
+- Labels are 16 px, not the spec's 14 px: library floor (owner readable-type rule).
+
 ## 0.5.0 (TVC-78): mobile design standard
 
 Phone-first standard, documented in `docs/mobile-standard.md`.

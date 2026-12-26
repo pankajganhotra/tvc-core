@@ -11,6 +11,7 @@ import '../theme.dart';
 
 const _fonts = {
   'packages/tvc_core/Inter': ['Inter-Regular', 'Inter-Medium', 'Inter-SemiBold'],
+  'packages/tvc_core/Fraunces': ['Fraunces-Variable'],
   'packages/tvc_core/PlusJakartaSans': ['PlusJakartaSans-SemiBold', 'PlusJakartaSans-Bold', 'PlusJakartaSans-ExtraBold'],
 };
 
@@ -55,6 +56,7 @@ Future<void> pumpThemed(
   Widget widget, {
   Brightness brightness = Brightness.light,
   TvcPalette? palette,
+  TvcDirection? direction,
   double textScale = 1.0,
   Size size = const Size(390, 844),
   bool scaffold = true,
@@ -77,7 +79,7 @@ Future<void> pumpThemed(
   final p = palette ?? (brightness == Brightness.dark ? TvcPalette.freshDark : TvcPalette.freshLight);
   await tester.pumpWidget(MaterialApp(
     debugShowCheckedModeBanner: false,
-    theme: tvcTheme(p),
+    theme: direction?.theme(brightness) ?? tvcTheme(p),
     builder: (context, child) => MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
       child: child!,
