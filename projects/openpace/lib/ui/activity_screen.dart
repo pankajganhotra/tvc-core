@@ -6,6 +6,7 @@ import '../data/activity_repository.dart';
 import '../domain/format.dart';
 import '../domain/splits.dart' as sp;
 import '../domain/track_point.dart';
+import 'data_screen.dart' show shareActivityGpx;
 import 'history_screen.dart' show formatDate, sportLabel;
 import 'providers.dart';
 import 'route_view.dart';
@@ -24,6 +25,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(unitsProvider);
     final detail = ref.watch(activityDetailProvider(widget.id));
     return Scaffold(
       appBar: AppBar(
@@ -34,6 +36,15 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
         ),
         actions: [
           if (detail.value != null) ...[
+            IconButton(
+              tooltip: 'Share GPX',
+              icon: const Icon(Icons.ios_share),
+              onPressed: () => shareActivityGpx(
+                context,
+                ref,
+                detail.value!.summary,
+              ),
+            ),
             IconButton(
               tooltip: 'Edit',
               icon: const Icon(Icons.edit_outlined),
@@ -85,7 +96,12 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
         ),
         SizedBox(height: k.md),
         if (s.length >= 2)
-          RouteView(series: s, selected: _selected)
+          RouteView(
+            series: s,
+            selected: _selected,
+            markEvery: unitMeters,
+            markLabel: unitName,
+          )
         else
           const TvcCard(
             child: Text('No route was recorded for this activity.'),
@@ -217,7 +233,7 @@ class SplitBars extends StatelessWidget {
     final speeds = [for (final p in splits) speed(p)];
     final full = [
       for (var i = 0; i < splits.length; i++)
-        if (splits[i].meters >= 999) i,
+        if (splits[i].meters >= unitMeters * 0.999) i,
     ];
     final pool = full.isEmpty ? List.generate(splits.length, (i) => i) : full;
     var fastest = pool.first;
@@ -269,7 +285,7 @@ class SplitBars extends StatelessWidget {
                     child: Text(
                       isRide
                           ? formatSpeed(speeds[i])
-                          : formatPace(speeds[i]).replaceAll(' /km', ''),
+                          : formatPace(speeds[i]).replaceAll(' /$unitName', ''),
                       textAlign: TextAlign.end,
                       style: text.titleSmall?.copyWith(
                         color: i == fastest ? s.primary : null,

@@ -5,11 +5,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/activity_repository.dart';
 import '../data/db.dart';
+import '../domain/format.dart' as fmt;
 import '../domain/records.dart';
 import '../domain/series.dart';
 import '../domain/splits.dart';
 import '../domain/track_filter.dart';
 import '../recording/announce.dart';
+import 'data_io.dart';
 import '../recording/location_source.dart';
 import '../recording/permissions.dart';
 import '../recording/recorder.dart';
@@ -48,10 +50,15 @@ class ActivityDetail {
 final activityDetailProvider = FutureProvider.autoDispose
     .family<ActivityDetail?, String>((ref, id) async {
       final repo = ref.watch(repositoryProvider);
+      ref.watch(unitsProvider);
       final a = await repo.byId(id);
       if (a == null) return null;
       final pts = filterTrack(await repo.points(id), a.sport);
-      return ActivityDetail(a, buildSeries(pts), computeSplits(pts));
+      return ActivityDetail(
+        a,
+        buildSeries(pts),
+        computeSplits(pts, splitMeters: fmt.unitMeters),
+      );
     });
 
 /// Weekly distance goal in metres; 0 = not set. Kept on the phone.
@@ -139,3 +146,30 @@ final recordsProvider = FutureProvider.autoDispose<Map<Sport, SportRecords>>((
   }
   return out;
 });
+
+/// Kilometres or miles, across the whole app. Format helpers read `units`.
+class UnitsNotifier extends Notifier<fmt.Units> {
+  static const _key = 'units';
+
+  @override
+  fmt.Units build() {
+    SharedPreferences.getInstance().then((p) {
+      final v = p.getString(_key);
+      final u = v == 'mi' ? fmt.Units.mi : fmt.Units.km;
+      if (u != state) set(u, save: false);
+    });
+    return fmt.units;
+  }
+
+  Future<void> set(fmt.Units u, {bool save = true}) async {
+    fmt.units = u;
+    state = u;
+    if (save) (await SharedPreferences.getInstance()).setString(_key, u.name);
+  }
+}
+
+final unitsProvider = NotifierProvider<UnitsNotifier, fmt.Units>(
+  UnitsNotifier.new,
+);
+
+final dataIoProvider = Provider<DataIo>((ref) => PlatformDataIo());
