@@ -2,6 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:openpace/domain/format.dart';
 
 void main() {
+  tearDown(() => units = Units.km);
+  test('miles', () {
+    units = Units.mi;
+    expect(formatDistance(1609.344), '1.00 mi');
+    expect(formatPace(1609.344 / 480), '8:00 /mi');
+    expect(formatSpeed(10 * 1609.344 / 3600), '10.0 mph');
+    expect(unitName, 'mi');
+  });
   test('pace', () {
     expect(formatPace(1000 / 330), '5:30 /km');
     expect(formatPace(1000 / 305), '5:05 /km');

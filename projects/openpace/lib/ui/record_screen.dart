@@ -157,8 +157,9 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
       lastKm: _lastKm,
       seconds: r.live.movingSeconds,
       ride: (r.sport ?? _sport) == Sport.ride,
+      miles: units == Units.mi,
     );
-    _lastKm = (r.live.distanceMeters / 1000).floor();
+    _lastKm = (r.live.distanceMeters / unitMeters).floor();
     if (say != null) ref.read(announcerProvider).speak(say);
   }
 
@@ -202,6 +203,7 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(unitsProvider);
     final recorder = ref.watch(recorderProvider);
     ref.listen(recorderProvider, (_, r) => _onTick(r));
     final idle = recorder.state == RecorderState.idle;
@@ -269,8 +271,10 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
           ),
         SizedBox(height: k.lg),
         SwitchListTile(
-          title: const Text('Spoken km updates'),
-          subtitle: const Text('Time and pace at every kilometre'),
+          title: Text('Spoken $unitName updates'),
+          subtitle: Text(
+            'Time and pace at every ${units == Units.km ? 'kilometre' : 'mile'}',
+          ),
           value: voice,
           onChanged: (v) => ref.read(voiceProvider.notifier).set(v),
         ),
@@ -292,13 +296,14 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
   }
 
   Widget _active(BuildContext context, Recorder r) {
+    ref.watch(unitsProvider);
     final live = r.live;
     final isRide = (r.sport ?? _sport) == Sport.ride;
     final paused = r.state == RecorderState.paused;
     final k = context.tvc;
     final s = Theme.of(context).colorScheme;
     final series = buildSeries(r.livePoints, maxPoints: 120);
-    final splitMeters = live.distanceMeters % 1000;
+    final splitMeters = live.distanceMeters % unitMeters;
     final splitSeconds = live.distanceMeters <= 0
         ? 0
         : (live.movingSeconds * splitMeters / live.distanceMeters).round();
@@ -337,6 +342,8 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
                 series: series,
                 selected: series.length - 1,
                 aspect: 1.6,
+                markEvery: unitMeters,
+                markLabel: unitName,
               ),
             ),
           )
@@ -367,7 +374,7 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
         ),
         SizedBox(height: k.sm),
         Text(
-          'Current km: ${formatDistance(splitMeters)} · ${formatDuration(splitSeconds)}',
+          'Current $unitName: ${formatDistance(splitMeters)} · ${formatDuration(splitSeconds)}',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.titleMedium
               ?.copyWith(color: s.onSurfaceVariant),

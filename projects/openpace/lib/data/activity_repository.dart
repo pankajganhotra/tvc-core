@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
+import '../domain/gpx.dart';
 import '../domain/track_filter.dart';
 import '../domain/track_point.dart';
 import '../domain/track_stats.dart';
@@ -208,6 +209,40 @@ class ActivityRepository {
             );
       }
     });
+  }
+
+  /// Saves a track read from a GPX file as a finished activity. Returns the new
+  /// id, or null if an activity that started at the same moment already exists.
+  Future<String?> importTrack(GpxTrack t) async {
+    final first = t.points.first.timeMs;
+    final dup =
+        await (_db.select(_db.activities)
+              ..where((a) => a.startedAt.equals(BigInt.from(first))))
+            .get();
+    if (dup.isNotEmpty) return null;
+    final started = DateTime.fromMillisecondsSinceEpoch(first, isUtc: true);
+    final stats = computeStats(filterTrack(t.points, t.sport));
+    final id = _uuid.v4();
+    await restore(
+      ActivitySummary(
+        id: id,
+        sport: t.sport,
+        startedAt: started,
+        endedAt: DateTime.fromMillisecondsSinceEpoch(
+          t.points.last.timeMs,
+          isUtc: true,
+        ),
+        movingSeconds: stats.movingSeconds,
+        elapsedSeconds: stats.elapsedSeconds,
+        distanceMeters: stats.distanceMeters,
+        elevationGainMeters: stats.elevationGainMeters,
+        avgSpeedMps: stats.avgSpeedMps,
+        maxSpeedMps: stats.maxSpeedMps,
+        title: t.name.isEmpty ? _defaultTitle(t.sport, started) : t.name,
+      ),
+      t.points,
+    );
+    return id;
   }
 
   Future<void> delete(String id) {

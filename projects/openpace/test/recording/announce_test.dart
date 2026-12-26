@@ -41,4 +41,16 @@ void main() {
       startsWith('3 kilometres.'),
     );
   });
+
+  test('miles wording', () {
+    final t = kmAnnouncement(
+      meters: 1700,
+      lastKm: 0,
+      seconds: 480,
+      ride: false,
+      miles: true,
+    );
+    expect(t, contains('1 mile.'));
+    expect(t, contains('per mile'));
+  });
 }

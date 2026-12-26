@@ -57,12 +57,18 @@ class HistoryScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(unitsProvider);
     final history = ref.watch(historyProvider);
     final k = context.tvc;
     return Scaffold(
       appBar: AppBar(
         title: const Text('OpenPace'),
         actions: [
+          IconButton(
+            tooltip: 'Settings and data',
+            icon: const Icon(Icons.tune),
+            onPressed: () => Navigator.pushNamed(context, '/data'),
+          ),
           IconButton(
             tooltip: 'Progress',
             icon: const Icon(Icons.emoji_events_outlined),
@@ -322,7 +328,7 @@ class _GoalSheet extends ConsumerStatefulWidget {
 class _GoalSheetState extends ConsumerState<_GoalSheet> {
   late final _c = TextEditingController(
     text: ref.read(goalProvider) > 0
-        ? (ref.read(goalProvider) / 1000).toStringAsFixed(0)
+        ? toUnit(ref.read(goalProvider)).toStringAsFixed(0)
         : '',
   );
   String? _err;
@@ -336,13 +342,13 @@ class _GoalSheetState extends ConsumerState<_GoalSheet> {
   Future<void> _save() async {
     final v = double.tryParse(_c.text.trim());
     if (v == null || v <= 0 || v > 1000) {
-      setState(() => _err = 'Enter a distance between 1 and 1000 km, like 30');
+      setState(() => _err = 'Enter a distance between 1 and 1000 $unitName, like 30');
       return;
     }
     final nav = Navigator.of(context);
     ref
         .read(goalProvider.notifier)
-        .set(v * 1000); // state updates now; saving continues behind
+        .set(v * unitMeters); // state updates now; saving continues behind
     nav.pop();
   }
 
@@ -363,7 +369,7 @@ class _GoalSheetState extends ConsumerState<_GoalSheet> {
           Text('Weekly goal', style: Theme.of(context).textTheme.titleLarge),
           SizedBox(height: k.lg),
           TvcTextField(
-            label: 'Distance per week (km)',
+            label: 'Distance per week ($unitName)',
             controller: _c,
             keyboardType: TextInputType.number,
             inputFormatters: [
@@ -378,7 +384,7 @@ class _GoalSheetState extends ConsumerState<_GoalSheet> {
             children: [
               for (final v in [10, 20, 30, 50])
                 ActionChip(
-                  label: Text('$v km'),
+                  label: Text('$v $unitName'),
                   onPressed: () => setState(() => _c.text = '$v'),
                 ),
             ],
@@ -430,7 +436,7 @@ class _Row extends ConsumerWidget {
                       painter: RoutePainter(
                         series: thumb,
                         selected: null,
-                        markEvery: 1000,
+                        markEvery: unitMeters,
                         line: s.primary,
                         start: s.onSurface,
                         ink: s.onSurface,

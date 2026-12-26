@@ -3,6 +3,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:openpace/data/activity_repository.dart';
 import 'package:openpace/data/db.dart';
+import 'package:openpace/domain/gpx.dart';
 import 'package:openpace/domain/track_point.dart';
 
 TrackPoint pt(int i) => TrackPoint(
@@ -149,5 +150,18 @@ void main() {
     await repo.restore(edited, pts);
     expect((await repo.byId(id))!.title, 'Park loop');
     expect(await repo.points(id), pts);
+  });
+
+  test('import saves a finished activity once, skips a repeat', () async {
+    final t = GpxTrack('Loop', Sport.run, [for (var i = 0; i < 20; i++) pt(i)]);
+    final id = await repo.importTrack(t);
+    expect(id, isNotNull);
+    final a = (await repo.byId(id!))!;
+    expect(a.title, 'Loop');
+    expect(a.sport, Sport.run);
+    expect(a.distanceMeters, greaterThan(500));
+    expect(a.endedAt, isNotNull);
+    expect(await repo.points(id), hasLength(20));
+    expect(await repo.importTrack(t), isNull);
   });
 }

@@ -8,17 +8,20 @@ String? kmAnnouncement({
   required int lastKm,
   required int seconds,
   required bool ride,
+  bool miles = false,
 }) {
-  final km = (meters / 1000).floor();
+  final len = miles ? 1609.344 : 1000.0;
+  final km = (meters / len).floor();
   if (km <= lastKm || km < 1) return null;
-  final unit = km == 1 ? 'kilometre' : 'kilometres';
+  final one = miles ? 'mile' : 'kilometre';
+  final unit = km == 1 ? one : '${one}s';
   final t = _spokenTime(seconds);
   if (ride) {
-    final avg = seconds == 0 ? 0.0 : meters / seconds * 3.6;
-    return '$km $unit. Time $t. Average ${avg.toStringAsFixed(1)} kilometres per hour.';
+    final avg = seconds == 0 ? 0.0 : meters / seconds * 3.6 / (len / 1000);
+    return '$km $unit. Time $t. Average ${avg.toStringAsFixed(1)} ${one}s per hour.';
   }
-  final p = seconds == 0 ? 0 : (seconds / (meters / 1000)).round();
-  return '$km $unit. Time $t. Pace ${p ~/ 60} minutes ${p % 60} per kilometre.';
+  final p = seconds == 0 ? 0 : (seconds / (meters / len)).round();
+  return '$km $unit. Time $t. Pace ${p ~/ 60} minutes ${p % 60} per $one.';
 }
 
 String _spokenTime(int s) {
