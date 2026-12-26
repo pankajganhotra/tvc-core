@@ -1,0 +1,39 @@
+# Builds the tvc_core gallery APK (debug-signed, for looking at the designs on a phone) and
+# attaches it to a pre-release `tvc-core-gallery`. Manual, or when the gallery changes on the
+# design-library branch. The VM cannot build it: its aarch64 aapt2 cannot link compileSdk 36.
+name: tvc_core gallery APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [tvc268-flutter-library]
+    paths: ["packages/tvc_core/**", ".github/workflows/tvc-core-gallery-apk.yml"]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: packages/tvc_core/example
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - name: Publish to the tvc-core-gallery pre-release
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp packages/tvc_core/example/build/app/outputs/flutter-apk/app-release.apk tvc-core-gallery-${GITHUB_SHA::7}.apk
+          gh release view tvc-core-gallery >/dev/null 2>&1 || gh release create tvc-core-gallery --prerelease --title "tvc_core gallery (design library)" --notes "Latest gallery build of packages/tvc_core/example. Install on Android to review the designs."
+          gh release upload tvc-core-gallery tvc-core-gallery-${GITHUB_SHA::7}.apk --clobber
+          echo "https://github.com/${GITHUB_REPOSITORY}/releases/download/tvc-core-gallery/tvc-core-gallery-${GITHUB_SHA::7}.apk" >> "$GITHUB_STEP_SUMMARY"
