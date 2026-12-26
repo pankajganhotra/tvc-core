@@ -48,6 +48,9 @@ void main() {
       avgSpeedMps: 20000 / 3600,
       title: 'Evening ride',
     );
+    tester.view.physicalSize = const Size(400, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(host([run, ride]));
     await tester.pump();
     expect(find.text('Morning run'), findsOneWidget);

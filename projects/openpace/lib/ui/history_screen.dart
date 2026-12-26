@@ -182,14 +182,14 @@ class _Summary extends ConsumerWidget {
                           child: TvcProgressRing(
                             value: totals.distanceMeters,
                             target: goal,
-                            size: 112,
+                            size: 124,
                             stroke: 12,
                             semanticsLabel:
                                 '${(totals.distanceMeters / goal * 100).round()} percent of your ${formatDistance(goal)} weekly goal. Tap to change.',
-                            centre: Text(
+                            centre: FittedBox(fit: BoxFit.scaleDown, child: Text(
                               '${(totals.distanceMeters / goal * 100).round()}%',
                               style: text.titleLarge,
-                            ),
+                            )),
                           ),
                         )
                       : TvcButton(
@@ -250,22 +250,11 @@ class WeekBars extends StatelessWidget {
                 for (var i = 0; i < weeks.length; i++) ...[
                   if (i > 0) const SizedBox(width: 5),
                   Expanded(
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: FractionallySizedBox(
-                        heightFactor: top == 0
-                            ? 0.04
-                            : (weeks[i] / top).clamp(0.04, 1.0),
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: i == weeks.length - 1
-                                ? s.primary
-                                : s.primary.withValues(alpha: 0.3),
-                            borderRadius: const BorderRadius.vertical(
-                              top: Radius.circular(5),
-                            ),
-                          ),
-                        ),
+                    child: Container(
+                      height: 96 * (top == 0 ? 0.04 : (weeks[i] / top).clamp(0.04, 1.0)),
+                      decoration: BoxDecoration(
+                        color: i == weeks.length - 1 ? s.primary : s.primary.withValues(alpha: 0.3),
+                        borderRadius: const BorderRadius.vertical(top: Radius.circular(5)),
                       ),
                     ),
                   ),
@@ -279,10 +268,11 @@ class WeekBars extends StatelessWidget {
             children: [
               Text(
                 '12 weeks ago',
+                overflow: TextOverflow.ellipsis,
                 style: text.labelMedium?.copyWith(color: s.onSurfaceVariant),
-              ),
+              )),
               Text(
-                'This week',
+                'Now',
                 style: text.labelMedium?.copyWith(color: s.onSurfaceVariant),
               ),
             ],
