@@ -1,0 +1,13 @@
+# Analyze + test OpenPace when it or tvc_core changes.
+name: OpenPace CI
+on:
+  pull_request:
+    paths: ["projects/openpace/**", "packages/tvc_core/**", ".github/workflows/openpace-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["projects/openpace/**", "packages/tvc_core/**"]
+jobs:
+  check:
+    uses: ./.github/workflows/flutter-ci.yml
+    with:
+      working-directory: projects/openpace

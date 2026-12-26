@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:openpace/data/activity_repository.dart';
@@ -18,7 +18,7 @@ void main() {
     await tester.pumpWidget(host([]));
     await tester.pump();
     expect(
-      find.text('No activities yet — tap Record to start'),
+      find.text('No activities yet'),
       findsOneWidget,
     );
   });
