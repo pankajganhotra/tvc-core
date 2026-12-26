@@ -68,6 +68,9 @@ void main() {
   );
 
   Future<void> open(WidgetTester t, String id) async {
+    t.view.physicalSize = const Size(400, 2600);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     await t.pumpWidget(host(id));
     await t.tap(find.text('open'));
     await t.pumpAndSettle();
