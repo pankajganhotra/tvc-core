@@ -70,30 +70,34 @@ class ScrubChart extends StatelessWidget {
           label: '$title chart. Drag to read values along the route.',
           child: LayoutBuilder(
             builder: (context, c) {
-              return GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onHorizontalDragStart: (d) =>
-                    _touch(d.localPosition, c.maxWidth),
-                onHorizontalDragUpdate: (d) =>
-                    _touch(d.localPosition, c.maxWidth),
-                onHorizontalDragEnd: (_) => onSelect(null),
-                onHorizontalDragCancel: () => onSelect(null),
-                child: SizedBox(
-                  height: height,
-                  width: double.infinity,
-                  child: CustomPaint(
-                    painter: _ChartPainter(
-                      xs: xs,
-                      values: values,
-                      selected: sel,
-                      line: s.primary,
-                      fill: s.primary.withValues(alpha: 0.14),
-                      grid: s.outlineVariant,
-                      marker: s.secondary,
-                      labelStyle: (text.labelSmall ?? const TextStyle())
-                          .copyWith(color: s.onSurfaceVariant),
-                      formatY: formatY,
-                      invertLabels: invertLabels,
+              return Listener(
+                onPointerUp: (_) => onSelect(null),
+                onPointerCancel: (_) => onSelect(null),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onHorizontalDragStart: (d) =>
+                      _touch(d.localPosition, c.maxWidth),
+                  onHorizontalDragUpdate: (d) =>
+                      _touch(d.localPosition, c.maxWidth),
+                  onHorizontalDragEnd: (_) => onSelect(null),
+                  onHorizontalDragCancel: () => onSelect(null),
+                  child: SizedBox(
+                    height: height,
+                    width: double.infinity,
+                    child: CustomPaint(
+                      painter: _ChartPainter(
+                        xs: xs,
+                        values: values,
+                        selected: sel,
+                        line: s.primary,
+                        fill: s.primary.withValues(alpha: 0.14),
+                        grid: s.outlineVariant,
+                        marker: s.secondary,
+                        labelStyle: (text.labelSmall ?? const TextStyle())
+                            .copyWith(color: s.onSurfaceVariant),
+                        formatY: formatY,
+                        invertLabels: invertLabels,
+                      ),
                     ),
                   ),
                 ),
