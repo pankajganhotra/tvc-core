@@ -115,7 +115,9 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('Sunday long'), findsOneWidget);
 
-    await t.tap(find.byTooltip('Delete'));
+    await t.tap(find.byTooltip('More'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Delete'));
     await t.pumpAndSettle();
     expect(find.text('open'), findsOneWidget);
     expect(find.text('Activity deleted'), findsOneWidget);

@@ -29,9 +29,11 @@ class TvcCard extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: radius,
-        child: onTap == null
-            ? inner
-            : Material(type: MaterialType.transparency, child: InkWell(onTap: onTap, child: inner)),
+        // Always a Material, so list tiles and switches inside a card can show their press effect.
+        child: Material(
+          type: MaterialType.transparency,
+          child: onTap == null ? inner : InkWell(onTap: onTap, child: inner),
+        ),
       ),
     );
   }

@@ -45,4 +45,18 @@ int streakDays(List<ActivitySummary> items, DateTime now) {
   return n;
 }
 
+/// Activities of one calendar month (local time) by day of the month.
+Map<int, List<ActivitySummary>> monthDays(
+  List<ActivitySummary> items,
+  int year,
+  int month,
+) {
+  final out = <int, List<ActivitySummary>>{};
+  for (final a in items) {
+    final t = a.startedAt.toLocal();
+    if (t.year == year && t.month == month) (out[t.day] ??= []).add(a);
+  }
+  return out;
+}
+
 DateTime _day(DateTime l) => DateTime(l.year, l.month, l.day);

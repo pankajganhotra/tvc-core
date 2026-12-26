@@ -24,7 +24,7 @@ const openPacePages = [
     icon: Icons.lock_outline,
     illustration: TvcLottie('assets/lottie/yours.json'),
     title: 'Your routes stay yours',
-    body: 'There is no account. Everything is kept on this phone, and you can take it with you as files.',
+    body: 'There is no account. Your activities are kept on this phone, and you can take them with you as files.',
   ),
 ];
 

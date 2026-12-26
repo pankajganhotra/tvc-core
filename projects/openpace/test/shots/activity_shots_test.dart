@@ -1,11 +1,18 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openpace/data/activity_repository.dart';
 import 'package:openpace/data/db.dart';
+import 'package:openpace/domain/gpx.dart';
+import 'package:openpace/domain/series.dart';
+import 'package:openpace/domain/track_filter.dart';
 import 'package:openpace/domain/track_point.dart';
 import 'package:openpace/ui/activity_screen.dart';
 import 'package:openpace/ui/providers.dart';
+import 'package:openpace/ui/routes_screen.dart';
+import 'package:openpace/ui/share_screen.dart';
+import 'package:openpace/ui/shoes_screen.dart';
 
 import 'shot.dart';
 
@@ -67,5 +74,46 @@ void main() {
         await t.pumpAndSettle();
       },
     );
+  });
+
+  testWidgets('third time on the same loop: medals and the route compared', (t) async {
+    final db = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repo = ActivityRepository(db);
+    final id = (await t.runAsync(() async {
+      final id = await seedLoop(repo);
+      final a = (await repo.byId(id))!, pts = await repo.points(id);
+      for (final (n, slow) in [1.06, 0.98].indexed) {
+        final t0 = pts.first.timeMs - (n + 1) * 7 * 86400000;
+        await repo.importTrack(GpxTrack('Lake loop', a.sport, [
+          for (final p in pts) TrackPoint(timeMs: t0 + ((p.timeMs - pts.first.timeMs) * slow).round(), lat: p.lat, lng: p.lng, altitude: p.altitude, accuracy: 4),
+        ]));
+      }
+      // Before any page is open: a list the page also watches would wait for the test's fake time.
+      await repo.addShoe('Blue road pair', 700000);
+      await repo.addShoe('Old trail pair', 15000);
+      final old = (await repo.watchShoes().first).firstWhere((s) => s.name.startsWith('Old')).id;
+      for (final a in await repo.watchHistory().first) {
+        await repo.setShoe(a.id, old);
+      }
+      return id;
+    }))!;
+    Future<void> load(WidgetTester t) async {
+      for (var i = 0; i < 4; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+        await t.pumpAndSettle();
+      }
+    }
+
+    Widget app(Widget home) => ProviderScope(key: UniqueKey(), overrides: [repositoryProvider.overrideWithValue(repo)], child: home);
+    await shootAll(t, 'again', () => app(ActivityScreen(id: id)), height: 2900, before: (t) async {
+      await load(t);
+      expect(find.text('This route'), findsOneWidget);
+      expect(find.textContaining('2nd fastest'), findsWidgets);
+    });
+    await shootAll(t, 'routes', () => app(const RoutesScreen()), before: load);
+    await shootAll(t, 'shoes', () => app(const ShoesScreen()), before: load);
+    final detail = ActivityDetail((await t.runAsync(() async => (await repo.byId(id))!))!, buildSeries(filterTrack((await t.runAsync(() => repo.points(id)))!, Sport.run)), const []);
+    await shootAll(t, 'share', () => app(ShareScreen(detail: detail)), before: (t) async => t.pumpAndSettle());
   });
 }

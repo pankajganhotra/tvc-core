@@ -50,13 +50,20 @@ IconData sportIcon(Sport s) => switch (s) {
   Sport.hike => Icons.hiking,
 };
 
-class HistoryScreen extends ConsumerWidget {
+class HistoryScreen extends ConsumerStatefulWidget {
   /// Injectable clock for tests.
   final DateTime Function() clock;
   const HistoryScreen({super.key, this.clock = DateTime.now});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HistoryScreen> createState() => _HistoryScreenState();
+}
+
+class _HistoryScreenState extends ConsumerState<HistoryScreen> {
+  Sport? _only;
+
+  @override
+  Widget build(BuildContext context) {
     ref.watch(unitsProvider);
     final history = ref.watch(historyProvider);
     final k = context.tvc;
@@ -77,7 +84,11 @@ class HistoryScreen extends ConsumerWidget {
           body: tvcFriendlyError(e, action: 'load your activities'),
           onRetry: () => ref.invalidate(historyProvider),
         ),
-        data: (items) => items.isEmpty
+        data: (items) {
+          final sports = [for (final s in Sport.values) if (items.any((a) => a.sport == s)) s];
+          final only = sports.contains(_only) ? _only : null;
+          final shown = [for (final a in items) if (only == null || a.sport == only) a];
+          return items.isEmpty
             ? TvcEmptyState(
                 illustration: const SizedBox.square(
                   dimension: 200,
@@ -94,14 +105,32 @@ class HistoryScreen extends ConsumerWidget {
                   left: k.gutter,
                   right: k.gutter,
                 ),
-                itemCount: items.length + 1,
+                itemCount: shown.length + 1,
                 itemBuilder: (context, i) => i == 0
-                    ? _Summary(items: items, now: clock())
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _Summary(items: items, now: widget.clock()),
+                          if (sports.length > 1)
+                            Padding(
+                              padding: EdgeInsets.only(top: k.sm),
+                              child: Wrap(
+                                spacing: 8,
+                                children: [
+                                  ChoiceChip(label: const Text('All'), selected: only == null, onSelected: (_) => setState(() => _only = null)),
+                                  for (final s in sports)
+                                    ChoiceChip(label: Text(sportLabel(s)), selected: only == s, onSelected: (_) => setState(() => _only = s)),
+                                ],
+                              ),
+                            ),
+                        ],
+                      )
                     : Padding(
                         padding: EdgeInsets.only(top: k.sm),
-                        child: _Row(items[i - 1]),
+                        child: _Row(shown[i - 1]),
                       ),
-              ),
+              );
+        },
       ),
     );
   }

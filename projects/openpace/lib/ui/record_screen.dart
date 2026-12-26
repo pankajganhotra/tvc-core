@@ -15,6 +15,7 @@ import '../recording/recorder.dart';
 import 'hold_button.dart';
 import 'providers.dart';
 import 'route_view.dart';
+import 'workout.dart';
 
 String _sportName(Sport s) => switch (s) {
   Sport.run => 'Run',
@@ -110,6 +111,8 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
         if (!await _countdownRun()) return;
         _lastKm = 0;
         await ref.read(recorderProvider).start(_sport);
+        final w = ref.read(workoutProvider);
+        if (w != null) ref.read(workoutClockProvider.notifier).start(w);
       case PermissionOutcome.denied:
         setState(() {
           _settingsAction = false;
@@ -236,6 +239,7 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
     final s = Theme.of(context).colorScheme;
     final voice = ref.watch(voiceProvider);
     final awake = ref.watch(keepAwakeProvider);
+    final workout = ref.watch(workoutProvider);
     return ListView(
       children: [
         Wrap(
@@ -281,6 +285,12 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
           ),
           value: voice,
           onChanged: (v) => ref.read(voiceProvider.notifier).set(v),
+        ),
+        ListTile(
+          title: const Text('Intervals'),
+          subtitle: Text(workout == null ? 'Off' : workoutLine(workout)),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => showWorkoutSheet(context),
         ),
         SwitchListTile(
           title: const Text('Keep screen on'),
@@ -353,6 +363,7 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
           )
         else
           const Spacer(),
+        const WorkoutBanner(),
         _big(context, formatDuration(live.elapsedSeconds), 'Time', 76),
         SizedBox(height: k.md),
         Row(

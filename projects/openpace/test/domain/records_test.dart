@@ -69,8 +69,8 @@ void main() {
     );
     final slow = line(List.filled(600, 3.0));
     final fast = line(List.filled(600, 4.0));
-    var r = foldRecords(null, act(1800, 20), slow);
-    r = foldRecords(r, act(2400, 10), fast);
+    var r = foldRecords(null, act(1800, 20), effortsOf(slow));
+    r = foldRecords(r, act(2400, 10), effortsOf(fast));
     expect(r.best[400], closeTo(100, 0.5));
     expect(r.longestMeters, 2400);
     expect(r.highestClimbMeters, 20);
