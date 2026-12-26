@@ -67,7 +67,7 @@ class _DataScreenState extends ConsumerState<DataScreen> {
 
   Future<String> _exportAll() async {
     final repo = ref.read(repositoryProvider);
-    final items = await ref.read(historyProvider.future);
+    final items = ref.read(historyProvider).value ?? const <ActivitySummary>[];
     if (items.isEmpty) return 'There is nothing to export yet.';
     final tracks = [for (final a in items) await _track(repo, a)];
     await ref.read(dataIoProvider).shareGpx('openpace-all.gpx', toGpx(tracks));
@@ -95,6 +95,7 @@ class _DataScreenState extends ConsumerState<DataScreen> {
   @override
   Widget build(BuildContext context) {
     final u = ref.watch(unitsProvider);
+    ref.watch(historyProvider); // keeps the list loaded for Export
     final k = context.tvc;
     final text = Theme.of(context).textTheme;
     final muted = text.bodyMedium?.copyWith(
