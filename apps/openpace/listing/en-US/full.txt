@@ -1,1 +1,20 @@
+OpenPace records your runs and rides and keeps everything on your phone.
 
+Start an activity, and OpenPace tracks your route, distance, time and pace using GPS. It keeps recording with the screen off, so you can put the phone in a pocket or bag. When you finish, the activity is saved in your history, where you can look back at past efforts and see your progress over time.
+
+What you get
+- Record runs and rides with live distance, time and pace
+- Recording continues in the background with a notification while it is active
+- A history of all your activities and a progress view
+- Choose your units, kilometres or miles
+- Export an activity as a GPX file and share it wherever you like
+- Delete your data whenever you want
+
+Private by design
+- No account and no sign in
+- No ads and no analytics
+- Your activities are stored only on your device
+- Location is read only while you are recording an activity
+- Nothing is sent to us. A GPX file leaves your phone only when you choose to share it
+
+OpenPace is free.
