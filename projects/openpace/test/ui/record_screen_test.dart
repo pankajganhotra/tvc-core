@@ -176,6 +176,9 @@ void main() {
         ],
         child: MaterialApp(
           theme: tvcTheme(openPaceLight),
+          onGenerateRoute: (r) => MaterialPageRoute<void>(
+            builder: (_) => Text('PAGE ${r.name}'),
+          ),
           home: const RecordScreen(),
         ),
       ),
@@ -358,6 +361,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(rec.stops, 1);
     expect(repo.deleted, isEmpty);
+    expect(find.text('PAGE /activity/a1'), findsOneWidget);
   });
 
   testWidgets('Finish then Discard discards and returns to idle', (

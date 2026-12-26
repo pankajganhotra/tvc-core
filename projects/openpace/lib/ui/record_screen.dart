@@ -165,7 +165,11 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
 
   Future<void> _stop() async {
     try {
-      await ref.read(recorderProvider).stop();
+      final saved = await ref.read(recorderProvider).stop();
+      // Straight to what was just done, not back to an empty start page.
+      if (mounted) {
+        await Navigator.pushReplacementNamed(context, '/activity/${saved.id}');
+      }
     } on StateError {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

@@ -4,9 +4,9 @@ import 'package:tvc_core/tvc_core.dart';
 
 import 'ui/activity_screen.dart';
 import 'ui/data_screen.dart';
-import 'ui/history_screen.dart';
+import 'ui/first_run.dart';
+import 'ui/home_shell.dart';
 import 'ui/palette.dart';
-import 'ui/progress_screen.dart';
 import 'ui/record_screen.dart';
 
 void main() {
@@ -24,10 +24,9 @@ class OpenPaceApp extends StatelessWidget {
       darkTheme: tvcTheme(openPaceDark),
       themeMode: ThemeMode.system,
       routes: {
-        '/': (_) => const HistoryScreen(),
+        '/': (_) => const FirstRun(child: HomeShell()),
         '/record': (_) => const RecordScreen(),
-        '/progress': (_) => const ProgressScreen(),
-        '/data': (_) => const DataScreen(),
+        '/settings': (_) => const DataScreen(),
       },
       onGenerateRoute: (settings) {
         final name = settings.name ?? '';
