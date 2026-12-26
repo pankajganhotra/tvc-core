@@ -104,7 +104,11 @@ void main() {
     for (var i = 0; i < 5; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
-    expect(io.name, 'openpace-all.gpx');
+    expect(
+      io.name,
+      'openpace-all.gpx',
+      reason: t.widgetList<Text>(find.byType(Text)).map((e) => e.data).join(' | '),
+    );
     expect(io.body, contains('<name>Park</name>'));
   });
 }
