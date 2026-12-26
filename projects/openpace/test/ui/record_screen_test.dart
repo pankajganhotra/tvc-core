@@ -530,6 +530,6 @@ TrackStats _statsAt(double m, int secs) => TrackStats(
   movingSeconds: secs,
   elapsedSeconds: secs,
   elevationGainMeters: 0,
-  avgSpeedMps: m / secs,
+  avgSpeedMps: secs == 0 ? 0 : m / secs,
   maxSpeedMps: 4,
 );

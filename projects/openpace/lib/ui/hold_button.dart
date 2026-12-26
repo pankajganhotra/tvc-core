@@ -57,8 +57,8 @@ class _HoldButtonState extends State<HoldButton>
           HapticFeedback.selectionClick();
           _c.forward(from: 0);
         },
-        onPointerUp: (_) => _c.reverse(),
-        onPointerCancel: (_) => _c.reverse(),
+        onPointerUp: (_) => mounted ? _c.reverse() : null,
+        onPointerCancel: (_) => mounted ? _c.reverse() : null,
         child: SizedBox(
           height: 64,
           child: AnimatedBuilder(

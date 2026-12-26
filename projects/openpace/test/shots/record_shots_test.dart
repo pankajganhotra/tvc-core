@@ -10,7 +10,7 @@ import 'package:openpace/ui/record_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../ui/record_screen_test.dart'
-    show FakeAnnouncer, FakeAwake, FakeRecorder;
+    show FakeAnnouncer, FakeAwake, FakeRecorder, FakeRepo;
 import 'shot.dart';
 
 void main() {
@@ -29,6 +29,7 @@ void main() {
       () => ProviderScope(
         overrides: [
           recorderProvider.overrideWith((ref) => rec),
+          repositoryProvider.overrideWithValue(FakeRepo()),
           countdownProvider.overrideWithValue(0),
           announcerProvider.overrideWithValue(FakeAnnouncer()),
           screenAwakeProvider.overrideWithValue(FakeAwake()),
