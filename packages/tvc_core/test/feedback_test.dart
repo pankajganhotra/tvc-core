@@ -59,7 +59,7 @@ void main() {
     await t.tap(find.text('Undo'));
     expect(undone, isTrue);
     final ok = await TvcFeedback.run(ctx, () async => throw Exception('raw'), success: 'Saved', action: 'save it');
-    await t.pump();
+    await t.pumpAndSettle(const Duration(milliseconds: 100));
     expect(ok, isFalse);
     expect(find.textContaining('raw'), findsNothing);
     expect(find.textContaining("Couldn't save it"), findsOneWidget);
