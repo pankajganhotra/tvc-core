@@ -102,14 +102,30 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                   padding: EdgeInsets.only(bottom: k.sm),
                   child: TvcCard(
                     child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('${e.key}', style: Theme.of(context).textTheme.titleMedium),
+                        Text(
+                          '${e.key}',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
                         const Spacer(),
-                        Flexible(
-                          child: Text(
-                            '${formatDistance(e.value.distanceMeters)} · ${formatDuration(e.value.movingSeconds)} · ${e.value.count}',
-                            textAlign: TextAlign.end,
-                          ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              formatDistance(e.value.distanceMeters),
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            Text(
+                              '${formatDuration(e.value.movingSeconds)} · ${e.value.count} ${e.value.count == 1 ? 'activity' : 'activities'}',
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
+                                  ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -214,9 +230,9 @@ class _MonthBars extends StatelessWidget {
               for (var i = 0; i < 12; i++)
                 Expanded(
                   child: Text(
-                    i % 3 == 0 ? _monthNames[i] : '',
+                    _monthNames[i][0],
+                    textAlign: TextAlign.center,
                     maxLines: 1,
-                    overflow: TextOverflow.clip,
                     style: text.labelMedium?.copyWith(color: s.onSurfaceVariant),
                   ),
                 ),
