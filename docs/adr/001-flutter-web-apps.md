@@ -1,6 +1,6 @@
 # ADR 001: Flutter web builds for PlateWise and Lifafa
 
-Status: proposed (TVCA-63, parent TVCA-57). Date: 2026-11-30. Owner approval needed for the production domains (section 1).
+Status: withdrawn 2026-12-26 by the owner. Apps have no Flutter web version; on the web they have their page on tvc-site.
 
 ## Context
 Both apps are Flutter (`platewise/app`, `lifafa/app`) with no `web/` platform folder. Blockers found in code:

@@ -210,7 +210,6 @@ project, then `./tvc domains <slug> --project <name>` puts it on `<slug>.thevibe
 | `kpis.yml` | daily 03:30 UTC, manual | pulls KPIs, commits `kpis.json` → redeploys dashboard. Secret: `TVC_PLAY_SERVICE_ACCOUNT_JSON` |
 | `android-release.yml` | called by app repos | Flutter/Gradle build → sign → upload AAB to a Play track |
 | `flutter-ci.yml` | called by app repos (PR, main) | `flutter analyze` + `flutter test` |
-| `flutter-web-deploy.yml` | called by app repos (PR, main) | `flutter build web` → Vercel preview (PR) / production (main). Secret `VERCEL_TOKEN` |
 | `flutter-e2e.yml` | called by app repos (PR, main) | `integration_test/` on an Android emulator against Firebase Auth + Firestore emulators (`demo-*` project) |
 
 App repos: copy `templates/app-repo/.github/workflows/release.yml`, then
