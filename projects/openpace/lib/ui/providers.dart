@@ -153,11 +153,13 @@ class UnitsNotifier extends Notifier<fmt.Units> {
 
   @override
   fmt.Units build() {
-    SharedPreferences.getInstance().then((p) {
-      final v = p.getString(_key);
-      final u = v == 'mi' ? fmt.Units.mi : fmt.Units.km;
-      if (u != state) set(u, save: false);
-    });
+    SharedPreferences.getInstance()
+        .then((p) {
+          final v = p.getString(_key);
+          final u = v == 'mi' ? fmt.Units.mi : fmt.Units.km;
+          if (u != state) set(u, save: false);
+        })
+        .catchError((_) {});
     return fmt.units;
   }
 
