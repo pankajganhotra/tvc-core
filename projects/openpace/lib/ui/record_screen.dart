@@ -44,7 +44,7 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
   bool _cancelled = false;
   bool _locked = false;
   int _lastKm = 0;
-  late final ScreenAwake _awake = ref.read(screenAwakeProvider);
+  late final ScreenAwake _awake;
 
   @override
   void dispose() {
@@ -56,6 +56,7 @@ class _RecordScreenState extends ConsumerState<RecordScreen> {
   @override
   void initState() {
     super.initState();
+    _awake = ref.read(screenAwakeProvider);
     WidgetsBinding.instance.addPostFrameCallback((_) => _checkUnfinished());
   }
 

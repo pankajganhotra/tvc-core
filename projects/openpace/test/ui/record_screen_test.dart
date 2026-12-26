@@ -150,6 +150,7 @@ class FakeAwake implements ScreenAwake {
 /// Press and hold Finish until the fill completes.
 Future<void> holdFinish(WidgetTester tester) async {
   final g = await tester.startGesture(tester.getCenter(find.text('Finish')));
+  await tester.pump();
   await tester.pump(const Duration(milliseconds: 1300));
   await g.up();
   await tester.pump();
@@ -247,8 +248,7 @@ void main() {
     expect(find.text('2.50 km'), findsOneWidget);
     expect(find.text('Pace'), findsOneWidget);
     expect(find.text('5:00 /km'), findsOneWidget);
-    expect(find.text('Split'), findsOneWidget);
-    expect(find.text('500 m · 2:30'), findsOneWidget);
+    expect(find.text('Current km: 500 m · 2:30'), findsOneWidget);
   });
 
   testWidgets('ride shows speed instead of pace', (tester) async {
@@ -307,6 +307,7 @@ void main() {
     final g = await tester.startGesture(
       tester.getCenter(find.text('Hold to unlock')),
     );
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 1300));
     await g.up();
     await tester.pump();
@@ -317,7 +318,7 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    rec.set(RecorderState.recording, live: stats);
+    rec.set(RecorderState.recording, live: _statsAt(0, 0));
     await tester.pump();
     rec.set(RecorderState.recording, live: _statsAt(1010, 330));
     await tester.pump();
