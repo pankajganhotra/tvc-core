@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:openpace/data/activity_repository.dart';
 import 'package:openpace/data/db.dart';
+import 'package:openpace/domain/series.dart';
+import 'package:openpace/domain/track_filter.dart';
 import 'package:openpace/domain/track_point.dart';
 import 'package:openpace/ui/history_screen.dart';
 import 'package:openpace/ui/providers.dart';
@@ -54,12 +56,25 @@ void main() {
     addTearDown(db.close);
     final repo = ActivityRepository(db);
     final now = DateTime.now();
-    await t.runAsync(() => seed(repo, now));
+    final items = (await t.runAsync(() async {
+      await seed(repo, now);
+      return repo.watchHistory().first;
+    }))!;
+    final thumbs = <String, List<SeriesPoint>>{
+      for (final a in items)
+        a.id: buildSeries(
+          filterTrack((await t.runAsync(() => repo.points(a.id)))!, a.sport),
+          maxPoints: 48,
+        ),
+    };
     await shootAll(
       t,
       'home',
       () => ProviderScope(
-        overrides: [repositoryProvider.overrideWithValue(repo)],
+        overrides: [
+          historyProvider.overrideWith((ref) => Stream.value(items)),
+          thumbProvider.overrideWith((ref, id) async => thumbs[id] ?? const []),
+        ],
         child: HistoryScreen(clock: () => now),
       ),
       height: 1500,
