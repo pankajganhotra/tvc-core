@@ -22,6 +22,7 @@ jobs:
     with:
       package-name: in.co.thevibecoder.openpace
       framework: flutter
+      java-version: "21"
       working-directory: projects/openpace
       track: ${{ inputs.track || 'internal' }}
       release-notes: ${{ inputs.notes || github.ref_name }}
